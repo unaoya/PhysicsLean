@@ -53,16 +53,16 @@
 
 %% BLOCK id=P4ZN kind=box role=main topic=provenance basis=reading
 \begin{tcolorbox}[colback=white,colframe=gray]
-物理の予備知識を仮定せず、数学の言葉で量子力学を整理する勉強用のノートである。現象を数学に翻訳し、数学として言えることを確かめ、それを現象に戻す、という順で書く。いまは、最初の題材について、数学として言えることまでを書いた。
+物理の予備知識を仮定せず、数学の言葉で量子力学を整理する勉強用のノートである。現象を数学に翻訳し、数学として言えることを確かめ、それを現象に戻す、という順で書く。いまは、最初の題材である Stern--Gerlach の実験と、その背後にある回転の対称性、および時空の対称性による粒子の分類の概略について書いた。
 
-梅崎と Claude の対話をもとに、Claude が文章にした。命題と証明は Claude が計算して確かめたもので、梅崎の確認はこれからである。実験についての記述は、まだ文献と照らしていない。
+梅崎と Claude の対話をもとに、Claude が文章にした。初稿の後、別の回の Claude が全体を点検し、観測量を対称性から導く部分を書き直して、運動量写像と粒子の分類を加えた。証明を付けた命題は Claude が手で計算して確かめ、\ref{sec:theorems} 節から \ref{sec:rotation} 節の主な等式は数値計算でも確かめた。証明を付けずに述べた一般論（表現の分類、ボレル・ヴェイユの定理、粒子の分類など）と、実験や原子についての記述は、まだ文献と照らしていない。梅崎の確認は、全体についてこれからである。
 \end{tcolorbox}
 %% END P4ZN
 
 \section{現象：Stern--Gerlach の実験}\label{sec:phenomenon}
 
 %% BLOCK id=H39T kind=prose role=main topic=sg-device basis=reading
-銀の原子は小さな磁石としてふるまう。磁石の向きと強さを表すベクトルを $\mu\in\mathbb{R}^3$ とする。炉から出した銀の原子のビームを、向きはほぼ $z$ 方向で、強さが高さとともに変わる磁場 $B_z\approx B_0+bz$ の中に通す。原子は $z$ 方向に $b\mu_z$ の力を受けて曲がるので、出てきた位置から $\mu_z$ が読み取れる。この装置を $[z]$ と書く。磁石をビームの軸のまわりに回せば、ほかの方向についての装置、たとえば $[x]$ が得られる。
+銀の原子は小さな磁石としてふるまう。磁石の向きと強さを表すベクトルを $\mu\in\mathbb{R}^3$ とする。炉から出した銀の原子のビームを、向きはほぼ $z$ 方向で、強さが高さとともに変わる磁場 $B_z\approx B_0+\beta z$ の中に通す。原子は $z$ 方向に $\beta\mu_z$ の力を受けて曲がるので、出てきた位置から $\mu_z$ が読み取れる。この磁石を $[z]$ と書く。磁石をビームの軸のまわりに回せば、ほかの方向についての磁石、たとえば左右に分ける $[x]$ が得られる。
 %% END H39T
 
 %% BLOCK id=BWLA kind=remark role=main topic=sg-force basis=hand-calc uses=H39T
@@ -72,7 +72,7 @@
 %% END BWLA
 
 %% BLOCK id=APFQ kind=prose role=main topic=sg-results basis=reading uses=H39T
-結果は次のとおりである。ビームは連続的に広がらず、\textbf{2 本に分かれる}。装置をどの方向に向けても同じである。2 本のそれぞれを $+$ と $-$ と呼ぶ。片方のビームを壁でふさぎ、もう片方だけを次の装置に通すこともできる。最初の $[z]$ で $+$ に出た原子だけを使って、続けて測ると、次のようになる。
+結果は次のとおりである。ビームは連続的に広がらず、\textbf{2 本に分かれる}。磁石をどの方向に向けても同じである。2 本のそれぞれを $+$ と $-$ と呼ぶ。最初に $[z]$ を通し、$-$ の側を壁で止めて、$+$ に出た原子だけを使う。その後の手順と、最後に板で見た結果は、次のようになる。
 %% END APFQ
 
 %% BLOCK id=VVPQ kind=table role=main topic=sg-sequence basis=reading uses=APFQ
@@ -83,8 +83,9 @@
 \midrule
 A & もう一度 $[z]$ に通す & すべて $+$ \\
 B & $[x]$ に通す & $+$ と $-$ が半分ずつ \\
-C & $[x]$ に通し、$+$ の側だけを $[z]$ に通す & $+$ と $-$ が半分ずつ \\
-D & $[x]$ で分け、どちらもふさがずに合流させて、$[z]$ に通す & すべて $+$ \\
+C & $[x]$ で分け、$-$ の側を壁で止めて、$[z]$ に通す & $+$ と $-$ が半分ずつ \\
+D & $[x]$ で分け、止めずに 1 本に合流させて、$[z]$ に通す & すべて $+$ \\
+E & $[x]$ で分け、止めも合流もさせず、それぞれを $[z]$ に通す & $+$ と $-$ が半分ずつ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -92,7 +93,7 @@ D & $[x]$ で分け、どちらもふさがずに合流させて、$[z]$ に通�
 
 %% BLOCK id=J5WJ kind=remark role=main topic=sg-idealization basis=reading uses=VVPQ
 \begin{remark}[理想化]
-実際の跡には幅があるが、間が埋まらずに 2 つに分かれる。A から D は理想化した形で述べた。
+実際の跡には幅があるが、間が埋まらずに 2 つに分かれる。A から E は理想化した形で述べた。
 \end{remark}
 %% END J5WJ
 
@@ -105,7 +106,7 @@ D & $[x]$ で分け、どちらもふさがずに合流させて、$[z]$ に通�
 \section{数学への翻訳}\label{sec:translation}
 
 %% BLOCK id=WCRL kind=prose role=main topic=translation-policy basis=reading
-この節の定義は、証明するものではなく、現象をこのように表すという約束である。空間は $\mathcal{H}=\mathbb{C}^2$ とし、標準的なエルミート内積 $\langle\ ,\ \rangle$ を入れる。内積は第 2 の変数について線型とする。標準基底を $e_1,e_2$ と書く。
+この節の定義は、証明するものではなく、現象をこのように表すという約束である。空間は $\mathcal{H}=\mathbb{C}^2$ とし、標準的なエルミート内積 $\langle\ ,\ \rangle$ を入れる。内積は第 2 の変数について線型とする。標準基底を $e_1,e_2$ と書く。何を測るか（観測量）、ビームを分けること（磁石）、結果を得ること（測定）を区別する。
 %% END WCRL
 
 %% BLOCK id=W2EP kind=def topic=state basis=reading uses=WCRL
@@ -115,26 +116,37 @@ D & $[x]$ で分け、どちらもふさがずに合流させて、$[z]$ に通�
 %% END W2EP
 
 %% BLOCK id=HNF5 kind=def topic=device basis=reading uses=WCRL
-\begin{definition}[装置]\label{def:device}
-結果が $+$ と $-$ の 2 つである装置を、直交直和分解 $\mathcal{H}=L_+\oplus L_-$ で表す。$L_\pm$ はどちらも 1 次元とする。$L_\pm$ への直交射影を $P_\pm$ とする。
+\begin{definition}[観測量]\label{def:observable}
+値が $+$ と $-$ の 2 つである観測量を、1 次元の部分空間への直交直和分解 $\mathcal{H}=L_+\oplus L_-$ で表す。$L_\pm$ への直交射影を $P_\pm$ とする。
 \end{definition}
 %% END HNF5
 
-%% BLOCK id=CMX8 kind=def topic=measurement basis=reading uses=W2EP,HNF5
-\begin{definition}[測定]\label{def:measurement}
-状態 $\psi$ の原子を装置 $\mathcal{H}=L_+\oplus L_-$ に通すと、確率 $\|P_\pm\psi\|^2$ で結果 $\pm$ が出る。結果が $\pm$ であった原子の状態は、$P_\pm\psi$ の張る直線になる。
-\end{definition}
-%% END CMX8
-
 %% BLOCK id=5FMT kind=interp role=main topic=device-data basis=hand-calc uses=HNF5
-\begin{interpretation}[装置を表す三つの方法]
-装置を与えることは、直交直和分解 $\mathcal{H}=L_+\oplus L_-$、直交射影の組 $(P_+,P_-)$、固有値が $1$ と $-1$ のエルミート行列 $A=P_+-P_-$ のどれを与えることとも同じである。$L_\pm$ は $A$ の固有値 $\pm1$ の固有空間である。
+\begin{interpretation}[観測量を表す三つの方法]
+観測量を与えることは、直交直和分解 $\mathcal{H}=L_+\oplus L_-$、直交射影の組 $(P_+,P_-)$、固有値が $1$ と $-1$ のエルミート行列 $A=P_+-P_-$ のどれを与えることとも同じである。$L_\pm$ は $A$ の固有値 $\pm1$ の固有空間である。磁石 $[z]$ や $[x]$ を置くと、観測量が一つ決まる。
 \end{interpretation}
 %% END 5FMT
 
+%% BLOCK id=CMX8 kind=def topic=measurement basis=reading uses=W2EP,HNF5
+\begin{definition}[測定]\label{def:measurement}
+観測量 $(P_+,P_-)$ の測定とは、状態に、結果と新しい状態の組についての確率測度を対応させる、次の確率核 $M$ のことである。
+\begin{gather*}
+M\colon \mathbb{P}(\mathcal{H})\longrightarrow \mathrm{Prob}\bigl(\{+,-\}\times\mathbb{P}(\mathcal{H})\bigr),\\
+M([\psi])=\|P_+\psi\|^2\,\delta_{(+,[P_+\psi])}+\|P_-\psi\|^2\,\delta_{(-,[P_-\psi])}.
+\end{gather*}
+$\delta$ は 1 点に集中した確率測度を表す。係数が $0$ の項は $0$ とする。
+\end{definition}
+%% END CMX8
+
+%% BLOCK id=SWNR kind=interp role=main topic=kernel-reading basis=hand-calc uses=CMX8
+\begin{interpretation}[測定の読み方]
+確率 $\|P_\pm\psi\|^2$ で結果 $\pm$ が出て、そのとき状態は $[P_\pm\psi]=L_\pm$ に変わる。測定の前の状態が何であっても、結果が $+$ なら測定の後の状態は $L_+$ である。状態が変わらないのは、はじめから $L_+$ か $L_-$ であった場合に限る。
+\end{interpretation}
+%% END SWNR
+
 %% BLOCK id=Q9P4 kind=remark role=main topic=probability-analogy basis=reading uses=W2EP,HNF5,CMX8
-\begin{remark}[状態と装置の役割の違い]
-装置は $\mathcal{H}$ の元ではない。確率論でいえば、状態は確率測度、装置は確率変数にあたる。結果の分布は、状態だけでも装置だけでも決まらず、\textbf{状態と装置の組}に対して決まる。$L_+$ の元は、装置そのものではなく、その装置で確実に $+$ が出る状態である。
+\begin{remark}[状態と観測量の役割の違い]
+観測量は $\mathcal{H}$ の元ではない。確率論でいえば、状態は確率測度、観測量は確率変数にあたる。結果の分布は、状態だけでも観測量だけでも決まらず、\textbf{状態と観測量の組}に対して決まる。$L_+$ は、結果が確実に $+$ となる状態である。
 \end{remark}
 %% END Q9P4
 
@@ -144,9 +156,25 @@ $\psi$ は、$\mathbb{R}^3$ のベクトル $\mu$ とは別のものである。
 \end{remark}
 %% END ZKA4
 
+%% BLOCK id=NHU8 kind=def topic=magnet basis=reading uses=HNF5
+\begin{definition}[磁石と合流]\label{def:magnet}
+分かれた 2 本のビームの位置を、2 次元のヒルベルト空間 $\mathcal{K}$ の正規直交基底 $u_+,u_-$ で表す。観測量 $(P_+,P_-)$ に対応する磁石を、線型写像
+\[
+V\colon\mathcal{H}\longrightarrow\mathcal{H}\otimes\mathcal{K},\qquad V\psi=P_+\psi\otimes u_++P_-\psi\otimes u_-
+\]
+で表す。$V$ は単射である。分かれたビームを 1 本に合流させる操作を、$V$ の像の上で定まる逆写像 $V^{-1}$ で表す。
+\end{definition}
+%% END NHU8
+
+%% BLOCK id=RKAT kind=remark role=main topic=position-space basis=reading uses=NHU8
+\begin{remark}[位置の空間]
+位置の空間は、本来は $L^2(\mathbb{R}^3)$ である。必要なのは分かれた先の区別だけなので、互いに直交する 2 つのベクトルで代表させた。合流させずに磁石を続けるときは、磁石 1 個につき $\mathcal{K}$ を 1 つずつテンソルする。
+\end{remark}
+%% END RKAT
+
 %% BLOCK id=SEW8 kind=def topic=pauli basis=reading uses=HNF5
-\begin{definition}[$z$, $x$, $y$ 方向の装置]\label{def:pauli}
-三つの方向の装置を、次のエルミート行列で表す。
+\begin{definition}[$z$, $x$, $y$ 方向の観測量]\label{def:pauli}
+三つの方向の観測量を、次のエルミート行列で表す。
 \[
 \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
 \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
@@ -158,27 +186,27 @@ $\psi$ は、$\mathbb{R}^3$ のベクトル $\mu$ とは別のものである。
 
 %% BLOCK id=9XWS kind=interp role=main topic=pauli-choice basis=hand-calc uses=SEW8,VVPQ
 \begin{interpretation}[行列の選び方]
-$[z]$ で $+$ に出た状態を $e_1$ とする。$[x]$ の固有ベクトル $(e_1\pm e_2)/\sqrt2$ は、実験 B の「半分ずつ」に合うように選んだ。$[y]$ も同じで、$z$ と $x$ のどちらに対しても半分ずつになる。一般の方向の装置をどう決めるかは、まだ扱っていない。
+$[z]$ で $+$ に出た状態を $e_1$ とする。$\sigma_x$ の固有ベクトル $(e_1\pm e_2)/\sqrt2$ は、実験 B の「半分ずつ」に合うように選んだ。$\sigma_y$ も同じで、$z$ と $x$ のどちらに対しても半分ずつになる。$e_2$ の位相の取り方などの自由は残っており、その中で標準的なものを選んだ。一般の方向の観測量が、回転の作用から決まることは \ref{sec:rotation} 節で述べる。
 \end{interpretation}
 %% END 9XWS
 
 \section{数学として言えること}\label{sec:theorems}
 
 %% BLOCK id=TWJB kind=thm topic=probability-welldefined basis=hand-calc uses=CMX8
-\begin{proposition}[確率が定まること]\label{prop:probability}
-単位ベクトル $\psi$ に対して $\|P_+\psi\|^2+\|P_-\psi\|^2=1$ が成り立つ。それぞれの値は、$\psi$ の張る直線だけで決まる。
+\begin{proposition}[測定が定まること]\label{prop:probability}
+単位ベクトル $\psi$ に対して $\|P_+\psi\|^2+\|P_-\psi\|^2=1$ が成り立つ。$M([\psi])$ は確率測度であり、$\psi$ の張る直線だけで決まる。
 \end{proposition}
 %% END TWJB
 
 %% BLOCK id=UEZN kind=proof topic=probability-welldefined basis=hand-calc uses=TWJB
 \begin{proof}
-$\psi=P_+\psi+P_-\psi$ は直交する分解なので、前半は三平方の定理である。同じ直線を張る単位ベクトルは絶対値 $1$ の定数倍だけ違い、$\|P_\pm\psi\|$ はそれで変わらない。
+$\psi=P_+\psi+P_-\psi$ は直交する分解なので、等式は三平方の定理である。同じ直線を張る単位ベクトルは絶対値 $1$ の定数倍だけ違い、$\|P_\pm\psi\|$ と $[P_\pm\psi]$ はそれで変わらない。
 \end{proof}
 %% END UEZN
 
 %% BLOCK id=NUWH kind=thm topic=certain-result basis=hand-calc uses=CMX8,SEW8
 \begin{proposition}[結果が確実に決まる状態]\label{prop:certain}
-状態 $\psi$ で結果が確実に $\pm$ となるのは、$\psi\in L_\pm$ のとき、かつそのときに限る。特に、$[x]$, $[y]$, $[z]$ のうち二つ以上の結果が確実に決まる状態は存在しない。
+状態 $\psi$ で結果が確実に $\pm$ となるのは、$\psi\in L_\pm$ のとき、かつそのときに限る。特に、$\sigma_x$, $\sigma_y$, $\sigma_z$ のうち二つ以上の結果が確実に決まる状態は存在しない。
 \end{proposition}
 %% END NUWH
 
@@ -202,21 +230,21 @@ $\mathcal{H}=\mathbb{C}^2$ 上のエルミート行列 $A$ は、スカラー行
 
 %% BLOCK id=CS8Y kind=interp role=main topic=eigenvalue-label basis=reading uses=NE8S,HNF5
 \begin{interpretation}[固有値の意味]
-固有値は測定結果の値を表す。確率を決めるのは固有空間への分解のほうであり、$\pm1$ は二つの結果に付けた目盛りである。スカラー行列は、どの状態でも同じ値が出る装置にあたる。2 本に分かれるという実験結果は、$\mathcal{H}$ が 2 次元であることに対応している。
+固有値は測定結果の値を表す。確率を決めるのは固有空間への分解のほうであり、$\pm1$ は二つの結果に付けた目盛りである。スカラー行列は、どの状態でも同じ値が出る観測量にあたる。2 本に分かれるという実験結果は、$\mathcal{H}$ が 2 次元であることに対応している。
 \end{interpretation}
 %% END CS8Y
 
 %% BLOCK id=5S3W kind=thm topic=probability-table basis=hand-calc uses=CMX8,SEW8
 \begin{proposition}[三つの方向の確率]\label{prop:table}
-$\psi=ae_1+be_2$, $|a|^2+|b|^2=1$ とする。各装置で $+$ が出る確率は次のとおりである。
+$\psi=ae_1+be_2$, $|a|^2+|b|^2=1$ とする。各観測量の測定で $+$ が出る確率は次のとおりである。
 \begin{center}
 \begin{tabular}{ccc}
 \toprule
-装置 & $L_\pm$ を張るベクトル & $+$ の確率 \\
+観測量 & $L_\pm$ を張るベクトル & $+$ の確率 \\
 \midrule
-$[z]$ & $e_1,\ e_2$ & $|a|^2$ \\
-$[x]$ & $(e_1\pm e_2)/\sqrt2$ & $|a+b|^2/2$ \\
-$[y]$ & $(e_1\pm ie_2)/\sqrt2$ & $|a-ib|^2/2$ \\
+$\sigma_z$ & $e_1,\ e_2$ & $|a|^2$ \\
+$\sigma_x$ & $(e_1\pm e_2)/\sqrt2$ & $|a+b|^2/2$ \\
+$\sigma_y$ & $(e_1\pm ie_2)/\sqrt2$ & $|a-ib|^2/2$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -225,13 +253,13 @@ $[y]$ & $(e_1\pm ie_2)/\sqrt2$ & $|a-ib|^2/2$ \\
 
 %% BLOCK id=2PH7 kind=proof topic=probability-table basis=hand-calc uses=5S3W
 \begin{proof}
-$L_+$ を張る単位ベクトルを $f$ とすると $P_+\psi=\langle f,\psi\rangle f$ なので、確率は $|\langle f,\psi\rangle|^2$ である。内積が第 1 の変数について共役線型であることに注意して計算すればよい。
+$L_+$ を張る単位ベクトルを $\varphi$ とすると $P_+\psi=\langle\varphi,\psi\rangle\varphi$ なので、確率は $|\langle\varphi,\psi\rangle|^2$ である。内積が第 1 の変数について共役線型であることに注意して計算すればよい。
 \end{proof}
 %% END 2PH7
 
 %% BLOCK id=U857 kind=thm topic=expectation basis=hand-calc uses=CMX8,5FMT
 \begin{proposition}[期待値]\label{prop:expectation}
-装置を $A=P_+-P_-$ で表し、結果を $\pm1$ とみなすと、状態 $\psi$ での期待値は $\langle\psi,A\psi\rangle$ である。
+観測量を $A=P_+-P_-$ で表し、結果を $\pm1$ とみなすと、状態 $\psi$ での期待値は $\langle\psi,A\psi\rangle$ である。
 \end{proposition}
 %% END U857
 
@@ -240,5 +268,495 @@ $L_+$ を張る単位ベクトルを $f$ とすると $P_+\psi=\langle f,\psi\ra
 $P_\pm$ は直交射影なので $\|P_\pm\psi\|^2=\langle\psi,P_\pm\psi\rangle$ であり、$\|P_+\psi\|^2-\|P_-\psi\|^2=\langle\psi,(P_+-P_-)\psi\rangle$ となる。
 \end{proof}
 %% END 8WLK
+
+%% BLOCK id=B9MN kind=thm topic=kernel-linear basis=hand-calc uses=CMX8
+\begin{proposition}[射影で書いた測定]\label{prop:linear}
+状態 $[\psi]$ を、$\psi$ の張る直線への射影 $\rho$ で表す。このとき $\|P_\pm\psi\|^2=\operatorname{tr}(P_\pm\rho P_\pm)$ であり、この値が $0$ でなければ、新しい状態 $[P_\pm\psi]$ への射影は $P_\pm\rho P_\pm/\operatorname{tr}(P_\pm\rho P_\pm)$ である。特に、測定は線型写像 $\rho\mapsto(P_+\rho P_+,\,P_-\rho P_-)$ で決まる。
+\end{proposition}
+%% END B9MN
+
+%% BLOCK id=2MXW kind=proof topic=kernel-linear basis=hand-calc uses=B9MN
+\begin{proof}
+$\rho\varphi=\langle\psi,\varphi\rangle\psi$ なので、$P_\pm\rho P_\pm\varphi=\langle P_\pm\psi,\varphi\rangle P_\pm\psi$ である。これは $P_\pm\psi$ の張る直線への射影の $\|P_\pm\psi\|^2$ 倍である。
+\end{proof}
+%% END 2MXW
+
+%% BLOCK id=HFS8 kind=thm topic=sequential basis=hand-calc uses=CMX8
+\begin{proposition}[続けて測るとき]\label{prop:sequential}
+状態 $\psi$ に対して、観測量 $(Q_+,Q_-)$ を測定し、続けて $(P_+,P_-)$ を測定する。結果が順に $s,t$ となる確率は $\|P_tQ_s\psi\|^2$ である。
+\end{proposition}
+%% END HFS8
+
+%% BLOCK id=PQNE kind=proof topic=sequential basis=hand-calc uses=HFS8
+\begin{proof}
+$Q_s\psi=0$ なら両辺とも $0$ である。そうでなければ、最初の結果が $s$ となる確率は $\|Q_s\psi\|^2$、その後の状態を表す単位ベクトルは $Q_s\psi/\|Q_s\psi\|$ であり、次の結果が $t$ となる確率は $\|P_tQ_s\psi\|^2/\|Q_s\psi\|^2$ である。二つの確率を掛ければよい。
+\end{proof}
+%% END PQNE
+
+%% BLOCK id=FN6E kind=thm topic=magnet-measurement basis=hand-calc uses=NHU8,CMX8
+\begin{proposition}[磁石と測定の関係]\label{prop:magnet}
+観測量 $(P_+,P_-)$ に対応する磁石 $V$ は内積を保つ。また、$V\psi$ に対して位置が $u_+$ か $u_-$ かを測定すると、位置が $u_\pm$ となる確率は $\|P_\pm\psi\|^2$、その後の状態は $[P_\pm\psi\otimes u_\pm]$ である。
+\end{proposition}
+%% END FN6E
+
+%% BLOCK id=GPXF kind=proof topic=magnet-measurement basis=hand-calc uses=FN6E
+\begin{proof}
+$u_+$ と $u_-$ は正規直交なので、$\langle V\varphi,V\psi\rangle=\langle P_+\varphi,P_+\psi\rangle+\langle P_-\varphi,P_-\psi\rangle=\langle\varphi,\psi\rangle$ である。位置の測定は、$\mathcal{H}\otimes\mathcal{K}=(\mathcal{H}\otimes u_+)\oplus(\mathcal{H}\otimes u_-)$ という分解による測定であり、$V\psi$ の各成分は $P_\pm\psi\otimes u_\pm$ である。
+\end{proof}
+%% END GPXF
+
+%% BLOCK id=G7FG kind=interp role=main topic=magnet-reading basis=reading uses=FN6E
+\begin{interpretation}[測定は、磁石と位置の測定を合わせたもの]
+磁石はスピン、すなわち $\mathcal{H}$ の状態と、位置とを結びつける。磁石を通した後に位置を測れば、スピンを測定したことになる。磁石を通しただけでは測定ではなく、状態は二つの成分の和 $V\psi$ に確定的に変わる。そこから合流させれば、$V^{-1}V\psi=\psi$ なので、もとの状態に戻る。
+\end{interpretation}
+%% END G7FG
+
+\section{現象に戻す}\label{sec:back}
+
+%% BLOCK id=T6HY kind=prose role=main topic=back-setting basis=hand-calc uses=SEW8,SWNR
+$\sigma_z$ の射影を $P_\pm$、$\sigma_x$ の射影を $Q_\pm$ と書き、$g_\pm=(e_1\pm e_2)/\sqrt2$ とおく。最初の $[z]$ は、$-$ の側を壁で止めるので測定であり、残った原子の状態はすべて $e_1$ にそろう。したがって、どの実験も状態 $e_1$ から始まる。
+%% END T6HY
+
+%% BLOCK id=D3RQ kind=thm topic=four-vectors basis=hand-calc uses=T6HY
+\begin{proposition}[四つの成分]\label{prop:four}
+次が成り立つ。
+\[
+P_+Q_+e_1=\tfrac12e_1,\qquad P_+Q_-e_1=\tfrac12e_1,\qquad
+P_-Q_+e_1=\tfrac12e_2,\qquad P_-Q_-e_1=-\tfrac12e_2.
+\]
+\end{proposition}
+%% END D3RQ
+
+%% BLOCK id=83J2 kind=proof topic=four-vectors basis=hand-calc uses=D3RQ
+\begin{proof}
+$e_1=(g_++g_-)/\sqrt2$ なので、$Q_\pm e_1=g_\pm/\sqrt2=(e_1\pm e_2)/2$ である。これに $P_\pm$ を施せばよい。
+\end{proof}
+%% END 83J2
+
+%% BLOCK id=ACD9 kind=table role=main topic=back-results basis=hand-calc uses=D3RQ,HFS8,FN6E,VVPQ
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+ & $[x]$ の後 & 最後の結果が $-$ となる確率 \\
+\midrule
+A & （使わない） & $\|P_-e_1\|^2=0$ \\
+B & （最後に使う） & $\|Q_-e_1\|^2=\frac12$ \\
+C & 測定し、$+$ を選ぶ & $\|P_-Q_+e_1\|^2/\|Q_+e_1\|^2=\frac12$ \\
+D & 合流させる & $\|P_-Q_+e_1+P_-Q_-e_1\|^2=0$ \\
+E & そのまま、それぞれを $[z]$ に通す & $\|P_-Q_+e_1\|^2+\|P_-Q_-e_1\|^2=\frac12$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+%% END ACD9
+
+%% BLOCK id=CY5H kind=prose role=main topic=back-derivation basis=hand-calc uses=ACD9,NHU8
+どれも実験の結果と一致する。C は、$[x]$ の結果が $+$ であったという条件のもとでの確率である。D では、$[x]$ の磁石を $V$ とすると、合流の後の状態は $V^{-1}Ve_1=e_1=Q_+e_1+Q_-e_1$ である。E では、二つめの磁石を通した後の状態は $\sum_{s,t}P_tQ_se_1\otimes u_s\otimes u'_t$ である。四つの成分は位置が異なるので互いに直交し、板で位置を見ると、$x$ と $z$ の結果が両方わかる。
+%% END CY5H
+
+%% BLOCK id=S9D8 kind=interp role=main topic=interference basis=hand-calc uses=ACD9,D3RQ
+\begin{interpretation}[三つの違いと干渉]
+C と E は本質的に同じである。E で $[x]$ の $+$ の側に来た原子だけを数えれば、C になる。D だけが異なる。E では\textbf{2 乗してから足し}、D では\textbf{足してから 2 乗する}ので、$\frac12e_2$ と $-\frac12e_2$ が打ち消し合う。これを干渉という。どちらになるかは、人が道を見たかどうかではなく、最後に道の区別が残っているかどうかで決まる。
+\end{interpretation}
+%% END S9D8
+
+%% BLOCK id=GKVF kind=remark role=main topic=sum-not-mixture basis=hand-calc uses=ACD9,G7FG
+\begin{remark}[和の状態は、混ざった状態ではない]
+D で $[x]$ の磁石を通した原子は、半分が $g_+$、残り半分が $g_-$ になったのではない。もしそうなら、合流させても最後は半分ずつになる。すべての原子が、同じ一つの和の状態にある。
+\end{remark}
+%% END GKVF
+
+%% BLOCK id=B9Y4 kind=remark role=main topic=not-explained basis=reading uses=CMX8,NHU8
+\begin{remark}[説明していないこと]
+磁石が写像 $V$ で表されることは、シュレーディンガー方程式から導かれるはずだが、このノートではまだ約束として置いている。位置を確かめると結果が一つに決まることは、理論の出発点に置く約束である。
+\end{remark}
+%% END B9Y4
+
+\section{全方向の観測量と回転}\label{sec:rotation}
+
+%% BLOCK id=FML3 kind=prose role=main topic=tilted-experiment basis=reading uses=VVPQ
+磁石は、ビームの軸のまわりに回し、必要ならビームの進む向きも変えれば、どの方向にも向けられる。$[z]$ で $+$ に出た原子を、$z$ 軸から角 $\theta$ だけ傾けた磁石に通すと、$+$ となる割合は $\cos^2(\theta/2)$ である。$\theta=0$ が実験 A、$\theta=\pi/2$ が実験 B にあたる。
+%% END FML3
+
+%% BLOCK id=SRNZ kind=def topic=direction-observable basis=reading uses=SEW8
+\begin{definition}[方向 $n$ の観測量]\label{def:direction}
+$v=(v_1,v_2,v_3)\in\mathbb{R}^3$ に対して $\sigma_v=v_1\sigma_x+v_2\sigma_y+v_3\sigma_z$ とおく。単位ベクトル $n$ の方向の観測量を $\sigma_n$ で表す。この定め方が、対称性からほかに選びようのないものであることは、命題 \ref{prop:unique} で示す。
+\end{definition}
+%% END SRNZ
+
+%% BLOCK id=9PP2 kind=thm topic=pauli-product basis=hand-calc uses=SRNZ
+\begin{proposition}[積の公式]\label{prop:product}
+$v,w\in\mathbb{R}^3$ に対して $\sigma_v\sigma_w=(v\cdot w)\,1+i\,\sigma_{v\times w}$ が成り立つ。特に、$[\sigma_v,\sigma_w]=2i\,\sigma_{v\times w}$ である。また、単位ベクトル $n$ に対して $\sigma_n^2=1$ であり、$\sigma_n$ の固有値は $1$ と $-1$ である。
+\end{proposition}
+%% END 9PP2
+
+%% BLOCK id=FF6V kind=proof topic=pauli-product basis=hand-calc uses=9PP2
+\begin{proof}
+両辺は $v,w$ について双線型なので、基底で確かめればよい。それは $\sigma_x^2=\sigma_y^2=\sigma_z^2=1$, $\sigma_x\sigma_y=i\sigma_z=-\sigma_y\sigma_x$ と、これを巡回させた式である。$\sigma_n$ は $\sigma_n^2=1$ を満たし、跡が $0$ なので、固有値は $1$ と $-1$ である。
+\end{proof}
+%% END FF6V
+
+%% BLOCK id=2Y25 kind=thm topic=two-directions basis=hand-calc uses=9PP2,B9MN
+\begin{proposition}[二つの方向の間の確率]\label{prop:angle}
+$m,n$ を単位ベクトルとする。$\sigma_m$ の測定で $+$ となった原子について $\sigma_n$ を測定すると、$+$ となる確率は $(1+m\cdot n)/2$ である。$m$ と $n$ のなす角を $\theta$ とすれば、これは $\cos^2(\theta/2)$ に等しい。
+\end{proposition}
+%% END 2Y25
+
+%% BLOCK id=MXM2 kind=proof topic=two-directions basis=hand-calc uses=2Y25
+\begin{proof}
+$\sigma_n$ の固有値 $1$ の固有空間への射影は $(1+\sigma_n)/2$ である。測定の前の状態を表す射影は $(1+\sigma_m)/2$ なので、確率は
+\[
+\operatorname{tr}\Bigl(\frac{1+\sigma_m}{2}\cdot\frac{1+\sigma_n}{2}\Bigr)=\frac{2+2\,m\cdot n}{4}=\frac{1+m\cdot n}{2}
+\]
+である。$\sigma_m$, $\sigma_n$, $\sigma_{m\times n}$ の跡が $0$ であることを使った。
+\end{proof}
+%% END MXM2
+
+%% BLOCK id=ZPSC kind=thm topic=lie-algebra basis=hand-calc uses=9PP2
+\begin{proposition}[リー代数の同型]\label{prop:lie}
+外積を括弧積とするリー代数 $(\mathbb{R}^3,\times)$ から、二つの同型
+\[
+\mathfrak{so}(3)\longleftarrow(\mathbb{R}^3,\times)\longrightarrow\mathfrak{su}(2),\qquad
+(w\mapsto v\times w)\longleftarrow v\longmapsto-\tfrac{i}{2}\sigma_v
+\]
+がある。
+\end{proposition}
+%% END ZPSC
+
+%% BLOCK id=D35M kind=proof topic=lie-algebra basis=hand-calc uses=ZPSC
+\begin{proof}
+左の写像が括弧積を保つことは、外積のヤコビ恒等式である。右の写像については、積の公式から $[-\frac i2\sigma_v,-\frac i2\sigma_w]=-\frac14\cdot2i\,\sigma_{v\times w}=-\frac i2\sigma_{v\times w}$ となる。どちらも 3 次元の空間の間の単射である。
+\end{proof}
+%% END D35M
+
+%% BLOCK id=NE54 kind=thm topic=double-cover basis=hand-calc uses=9PP2
+\begin{proposition}[二重被覆]\label{prop:cover}
+$U\in SU(2)$ に対して、$U\sigma_vU^{-1}=\sigma_{Rv}$ がすべての $v\in\mathbb{R}^3$ で成り立つような $R\in SO(3)$ がただ一つ存在する。$U\mapsto R$ は全射準同型 $SU(2)\to SO(3)$ であり、核は $\{1,-1\}$ である。$U=\exp(-\frac{i\theta}{2}\sigma_n)$ は、$n$ を軸とする角 $\theta$ の回転に対応する。
+\end{proposition}
+%% END NE54
+
+%% BLOCK id=UYK6 kind=proof topic=double-cover basis=hand-calc uses=NE54
+\begin{proof}
+$v\mapsto\sigma_v$ は、$\mathbb{R}^3$ から跡 $0$ のエルミート行列全体への同型であり、$\det\sigma_v=-|v|^2$ である。$U$ による共役は跡と行列式とエルミート性を保つので、直交変換 $R$ を定める。$SU(2)$ は連結なので $R\in SO(3)$ である。$U\mapsto R$ が準同型であることは定義からわかる。$[-\frac i2\sigma_n,\sigma_v]=\sigma_{n\times v}$ なので、$\exp(-\frac{i\theta}2\sigma_n)$ に対応する $R$ は $v\mapsto n\times v$ の生成する回転であり、最後の主張が従う。どの回転もこの形なので全射である。核の元は、すべてのエルミート行列と可換なのでスカラー行列であり、行列式が $1$ であることから $\pm1$ である。
+\end{proof}
+%% END UYK6
+
+%% BLOCK id=X6NY kind=interp role=main topic=two-representations basis=hand-calc uses=NE54,W2EP
+\begin{interpretation}[二つの表現]
+$SU(2)$ の二つの表現が現れている。状態は標準表現 $\mathbb{C}^2$ に属し、方向 $n$ や磁場は随伴表現 $\mathbb{R}^3\cong\mathfrak{su}(2)$ に属する。$\mathbb{C}^2$ を考えているのに三つの観測量が現れるのは、$3$ が状態の空間の次元ではなく、そこに作用するリー代数の次元だからである。
+\end{interpretation}
+%% END X6NY
+
+%% BLOCK id=6YD4 kind=remark role=main topic=why-su2 basis=hand-calc uses=NE54,W2EP
+\begin{remark}[$SO(3)$ ではなく $SU(2)$ であること]
+角 $2\pi$ の回転に対応する $\exp(-i\pi\sigma_n)$ は $-1$ であり、$1$ ではない。そのため $\mathbb{C}^2$ は $SO(3)$ の表現ではない。しかし、$\psi$ と $-\psi$ は同じ状態を表すので、状態の空間 $\mathbb{P}(\mathbb{C}^2)$ には $SO(3)$ が作用する。状態が直線であることから、$SU(2)$ の表現が許される。
+\end{remark}
+%% END 6YD4
+
+%% BLOCK id=JEWH kind=prose role=main topic=covariance basis=reading uses=NE54,HNF5,FML3
+方向 $n$ の磁石が測る観測量を、固有値が $1$ と $-1$ のエルミート行列 $A_n$ で表す。$A_n$ について、次の二つを物理の仮定として置く。第一に、$A_n$ は方向 $n$ だけで決まる。第二に、磁石を回転 $R$ で回すことは、$R$ に対応する $U\in SU(2)$ による共役で表される。すなわち、
+\[
+A_{Rn}=U A_n U^{-1}\tag{$\bigstar$}
+\]
+が、すべての単位ベクトル $n$ と $U$ について成り立つ。$R$ に対応する $U$ は符号の違う 2 つがあるが、共役は $R$ だけで決まるので、これは $SO(3)$ の作用についての条件である。$A_n$ 自身は、$SU(2)$ の元でも $\mathfrak{su}(2)$ の元でもなく、エルミート行列である。$(\bigstar)$ は、状態と磁石を一緒に回しても結果の確率が変わらないことと整合する。実際、$P$ を $A_n$ の固有空間への射影とすると、$\|(UPU^{-1})U\psi\|=\|P\psi\|$ である。
+%% END JEWH
+
+%% BLOCK id=MVPK kind=thm topic=uniqueness basis=hand-calc uses=JEWH,NE54
+\begin{proposition}[観測量は対称性で決まる]\label{prop:unique}
+単位ベクトル $n$ にエルミート行列 $A_n$ を対応させる写像が $(\bigstar)$ を満たすなら、$n$ によらない実数 $a,b$ によって $A_n=a+b\sigma_n$ と書ける。逆に、この形の写像は $(\bigstar)$ を満たす。特に、$A_n$ の固有値が $1$ と $-1$ であれば、すべての $n$ で $A_n=\sigma_n$ であるか、すべての $n$ で $A_n=-\sigma_n$ である。
+\end{proposition}
+%% END MVPK
+
+%% BLOCK id=G4CA kind=proof topic=uniqueness basis=hand-calc uses=MVPK,NE54
+\begin{proof}
+$\hat z=(0,0,1)$ とおく。まず $A_{\hat z}$ を決める。$R$ が $\hat z$ を軸とする回転なら $R\hat z=\hat z$ なので、$(\bigstar)$ から $A_{\hat z}$ は $U=\operatorname{diag}(e^{-i\theta/2},e^{i\theta/2})$ のすべてと可換である。軸を決めても、角 $\theta$ の自由度が残るからである。したがって $A_{\hat z}$ は対角行列であり、実数 $a,b$ によって $a+b\sigma_z$ と書ける。
+
+次に、ほかの方向へ運ぶ。$n$ に対して $R\hat z=n$ となる回転 $R$ をとり、対応する $U$ をとると、$(\bigstar)$ と命題 \ref{prop:cover} から
+\[
+A_n=U(a+b\sigma_z)U^{-1}=a+b\sigma_{R\hat z}=a+b\sigma_n
+\]
+となる。$R$ の選び方の違いは、$\hat z$ を軸とする回転を先に施すことの違いなので、結果に影響しない。逆は $U\sigma_nU^{-1}=\sigma_{Rn}$ から従う。最後に、$a+b\sigma_n$ の固有値は $a\pm b$ なので、それが $1$ と $-1$ になるのは $a=0$, $b=\pm1$ のときである。
+\end{proof}
+%% END G4CA
+
+%% BLOCK id=WLB4 kind=interp role=main topic=symmetry-principle basis=hand-calc uses=MVPK,JEWH,SRNZ,2Y25,FML3
+\begin{interpretation}[物理の仮定と数学の結論]
+仮定したのは、状態の空間が $SU(2)$ の標準表現 $\mathbb{C}^2$ であることと、$(\bigstar)$ である。$A_n=\pm\sigma_n$ は、そこから出る数学の結論である。残った符号は全方向に共通で、磁石の二つの出口のどちらを $+$ と呼ぶかの約束にすぎない。定義 \ref{def:direction} では $\sigma_n$ のほうを選んだ。現象に戻すと、傾けた磁石の実験で得られる割合 $\cos^2(\theta/2)$ は、この二つの仮定と、測定の確率の約束だけから、命題 \ref{prop:angle} によって決まる。
+
+証明は、等質空間からの同変写像についての一般論の例である。$S^2=SO(3)/SO(2)$ なので、同変写像 $S^2\to\mathrm{Herm}(\mathbb{C}^2)$ は、$\mathrm{Herm}(\mathbb{C}^2)$ の $SO(2)$ 不変元と一対一に対応する。フロベニウスの相互律と同じ形である。$\mathrm{Herm}(\mathbb{C}^2)$ は、スカラー行列のなす自明表現と、$\sigma_v$ のなす $\mathbb{R}^3$ との直和であり、不変元はそれぞれに 1 次元ずつある。それが $a$ と $b\sigma_z$ である。
+\end{interpretation}
+%% END WLB4
+
+%% BLOCK id=7FQ2 kind=remark role=main topic=magnet-asymmetry basis=reading uses=JEWH
+\begin{remark}[磁石そのものは軸対称ではない]
+ビームの進む向きがあるので、実際の磁石は $n$ を軸として回すと別の配置になる。それでも同じ観測量を測る、というのが第一の仮定の内容であり、装置の形からは出てこない。
+\end{remark}
+%% END 7FQ2
+
+%% BLOCK id=AVPZ kind=remark role=main topic=field-energy basis=reading uses=SRNZ,ZPSC,BWLA
+\begin{remark}[磁場との関係]
+磁場 $B$ の中での磁石のエネルギーは、古典的には $-\mu\cdot B$ であり、量子力学では、原子ごとに決まる実数の定数 $\mu_0\ne0$ を使って $-\mu_0\sigma_B$ と表す。磁場が方向 $n$ を向き、その強さが場所によって変わるなら、エネルギーは場所の関数と $\sigma_n$ の積なので、$\sigma_n$ の固有ベクトルごとに異なる力を受けて分かれる。方向 $n$ の磁石が $\sigma_n$ を測るのは、このためである。
+\end{remark}
+%% END AVPZ
+
+%% BLOCK id=ZG4Q kind=interp role=main topic=sl2-triple basis=hand-calc uses=ZPSC,NE54
+\begin{interpretation}[$\mathfrak{sl}_2$ の標準的な基底との関係]
+$\mathfrak{su}(2)$ の複素化は $\mathfrak{sl}_2(\mathbb{C})$ である。その標準的な基底は、
+\[
+h=\sigma_z,\qquad e=\tfrac12(\sigma_x+i\sigma_y),\qquad f=\tfrac12(\sigma_x-i\sigma_y)
+\]
+と書ける。パウリ行列は三つの軸を対等に扱う基底、$e,h,f$ は $z$ 軸を選んで $\sigma_z$ を対角化した基底である。どの $\sigma_n$ を $h$ に選んでもよく、それらは $SU(2)$ の共役で移り合う。
+\end{interpretation}
+%% END ZG4Q
+
+%% BLOCK id=R5P3 kind=def topic=spin basis=reading uses=NE54
+\begin{definition}[スピン]\label{def:spin}
+$SU(2)$ の既約ユニタリ表現は、次元ごとに同型を除いて一つであり、$(k+1)$ 次元のものは $\operatorname{Sym}^k\mathbb{C}^2$ である。内部の状態の空間がこの表現であるとき、スピンが $k/2$ であるという。
+\end{definition}
+%% END R5P3
+
+%% BLOCK id=UVTM kind=interp role=main topic=spin-reading basis=reading uses=R5P3
+\begin{interpretation}[スピンとは何か]
+スピンは、方向ごとに別々にあるものではなく、回転が作用する内部の状態の空間である。方向ごとにあるのは観測量 $\sigma_n$ のほうである。銀の原子は $k=1$ で、スピンは $1/2$ である。スピン $k/2$ の粒子が、スピンに比例する $0$ でない磁気モーメントを持てば、ビームは $k+1$ 本に分かれる。
+\end{interpretation}
+%% END UVTM
+
+%% BLOCK id=8MGW kind=prose role=main topic=moment-intro basis=reading uses=ZKA4,UVTM
+状態 $\psi$ は、$\mathbb{R}^3$ のベクトル $\mu$ とは別のものであった。それでも、多数の原子についての平均をとれば、磁石の向きにあたるベクトルが得られる。状態からこのベクトルを取り出す写像は、古典力学で回転の対称性から角運動量を作る仕組み、すなわち運動量写像と同じものである。以下、プランク定数は $\hbar=1$ とする。
+%% END 8MGW
+
+%% BLOCK id=RLS7 kind=def topic=moment-map basis=reading
+\begin{definition}[運動量写像]\label{def:moment}
+リー群 $G$ が、シンプレクティック多様体 $(Y,\omega)$ に $\omega$ を保って作用しているとする。$\mathfrak{g}$ の元 $X$ に対し、$X_Y(y)=\frac{d}{dt}\big|_{t=0}\exp(tX)y$ とおく。同変な写像 $J\colon Y\to\mathfrak{g}^*$ で、関数 $J_X(y)=\langle J(y),X\rangle$ が
+\[
+dJ_X=\omega(X_Y,\ \cdot\ )
+\]
+を満たすものを、運動量写像という。$\mathfrak{g}^*$ には余随伴作用を入れる。
+\end{definition}
+%% END RLS7
+
+%% BLOCK id=CNXF kind=interp role=main topic=moment-convention basis=hand-calc uses=RLS7,ZPSC
+\begin{interpretation}[符号の約束と、古典の例]
+$J_X$ は、$X$ の生む流れのハミルトン関数である。符号は、$\omega=\sum_i dq_i\wedge dp_i$ のときに、ハミルトンの方程式 $\dot q_i=\partial J_X/\partial p_i$, $\dot p_i=-\partial J_X/\partial q_i$ となるように決めた。$\mathfrak{so}(3)$ と $\mathfrak{su}(2)$ は命題 \ref{prop:lie} によって $\mathbb{R}^3$ と同一視し、双対も標準的な内積で $\mathbb{R}^3$ と同一視する。
+
+$G$ が多様体 $Q$ に作用するとき、$T^*Q$ への作用の運動量写像は $J_X(q,p)=p(X_Q(q))$ である。$X_Q(q)$ は、$q$ での無限小の動きを表す。$Q=\mathbb{R}^3$ への平行移動の作用では、$a\in\mathbb{R}^3$ の無限小の動きは $a$ なので $J=p$ となる。これが運動量であり、名前の由来である。回転の作用では、$v$ の無限小の動きは $v\times q$ であり、$p\cdot(v\times q)=v\cdot(q\times p)$ なので $J=q\times p$ となる。これが角運動量である。エネルギーの関数が $G$ の作用で変わらなければ、$J$ は時間がたっても変わらない（ネーターの定理）。
+
+また、$\mathbb{R}^3$ の中の原点を中心とする半径 $r$ の球面に、点 $y$ で $\omega_y(\xi,\eta)=y\cdot(\xi\times\eta)/r^2$ という形式を入れると、$J$ は包含写像になる。このとき球面の全面積は $4\pi r$ である。
+\end{interpretation}
+%% END CNXF
+
+%% BLOCK id=U09Z kind=thm topic=moment-quantum basis=hand-calc uses=RLS7
+\begin{proposition}[状態の空間の運動量写像]\label{prop:moment}
+有限次元のヒルベルト空間 $\mathcal{H}$ に、$G$ がユニタリに作用しているとする。単位ベクトル $\psi$ をとり、$\mathbb{P}(\mathcal{H})$ の $[\psi]$ での接空間を $\psi$ の直交補空間と同一視して、$\omega(\xi,\eta)=2\operatorname{Im}\langle\xi,\eta\rangle$ とおく。このとき、
+\[
+J_X([\psi])=i\langle\psi,X\psi\rangle\qquad(X\in\mathfrak{g})
+\]
+は運動量写像を定める。
+\end{proposition}
+%% END U09Z
+
+%% BLOCK id=D2R7 kind=proof topic=moment-quantum basis=hand-calc uses=U09Z
+\begin{proof}
+$\omega$ はフビニ・スタディ計量から定まる、$\mathbb{P}(\mathcal{H})$ の標準的なシンプレクティック形式の定数倍である。$X$ は歪エルミートなので $J_X$ は実数値であり、$\psi$ の位相によらない。$\psi$ に直交する $\eta$ の方向の微分は
+\[
+i\langle\eta,X\psi\rangle+i\langle\psi,X\eta\rangle
+=i\bigl(\langle\eta,X\psi\rangle-\langle X\psi,\eta\rangle\bigr)
+=2\operatorname{Im}\langle X\psi,\eta\rangle
+\]
+である。$X$ の作用が $[\psi]$ で定める接ベクトルは、$X\psi$ から $\psi$ 方向の成分を除いたものであり、$\eta$ は $\psi$ に直交するので、これは $\omega(X_Y,\eta)$ に等しい。同変性は、$g\in G$ に対して $\langle g\psi,Xg\psi\rangle=\langle\psi,(g^{-1}Xg)\psi\rangle$ となることである。
+\end{proof}
+%% END D2R7
+
+%% BLOCK id=RS6K kind=interp role=main topic=schrodinger-hamilton basis=hand-calc uses=U09Z
+\begin{interpretation}[期待値は、流れを生む関数である]
+エルミート行列 $A$ に対して $X=-iA$ とおくと、$J_X([\psi])=\langle\psi,A\psi\rangle$ は $A$ の期待値であり、その流れは $\psi\mapsto e^{-itA}\psi$ の定めるものである。特に $A$ がエネルギーを表すとき、この流れはシュレーディンガー方程式 $\dot\psi=-iA\psi$ による時間発展である。すなわち、シュレーディンガー方程式は $\mathbb{P}(\mathcal{H})$ の上のハミルトンの方程式である。
+\end{interpretation}
+%% END RS6K
+
+%% BLOCK id=Q5DT kind=thm topic=moment-half basis=hand-calc uses=U09Z,ZPSC,NE54,2Y25
+\begin{proposition}[$k=1$ の場合]\label{prop:moment-half}
+$SU(2)$ の $\mathbb{C}^2$ への作用について、$J\colon\mathbb{P}(\mathbb{C}^2)\to\mathbb{R}^3$ は
+\[
+J([\psi])\cdot v=\tfrac12\langle\psi,\sigma_v\psi\rangle\qquad(v\in\mathbb{R}^3)
+\]
+で与えられる。$J$ は、$\sigma_m$ の測定で確実に $+$ となる状態を $m/2$ に送り、$\mathbb{P}(\mathbb{C}^2)$ から半径 $1/2$ の球面への、$SU(2)$ 同変な微分同相である。
+\end{proposition}
+%% END Q5DT
+
+%% BLOCK id=URJA kind=proof topic=moment-half basis=hand-calc uses=Q5DT
+\begin{proof}
+$v$ に対応する $\mathfrak{su}(2)$ の元は $-\frac i2\sigma_v$ なので、前の命題から式が従う。$\sigma_m$ の測定で確実に $+$ となる状態の射影は $(1+\sigma_m)/2$ であり、$J\cdot v=\frac12\operatorname{tr}\bigl(\frac{1+\sigma_m}2\sigma_v\bigr)=\frac12m\cdot v$ となる。1 次元の部分空間への射影は、跡が $1$ のエルミート行列なので $\frac12(1+\sigma_w)$ と書け、行列式が $0$ であることから $|w|=1$ である。よって、どの状態もただ一つの単位ベクトル $m$ についてこの形になり、$J$ は球面への全単射である。$m$ から射影への対応も滑らかなので、微分同相である。
+\end{proof}
+%% END URJA
+
+%% BLOCK id=ZJV6 kind=thm topic=moment-higher basis=hand-calc uses=U09Z,Q5DT,R5P3
+\begin{proposition}[$k\ge2$ の場合]\label{prop:moment-higher}
+$k\ge2$ とする。$SU(2)$ の $\operatorname{Sym}^k\mathbb{C}^2$ への作用について、$J$ の像は、半径 $k/2$ の中身の詰まった球の全体である。像の次元は $3$、$\mathbb{P}(\operatorname{Sym}^k\mathbb{C}^2)$ の実次元は $2k\ge4$ であり、$J$ は単射ではない。
+\end{proposition}
+%% END ZJV6
+
+%% BLOCK id=PV32 kind=proof topic=moment-higher basis=hand-calc uses=ZJV6
+\begin{proof}
+単位ベクトル $v$ に対して、$-\frac i2\sigma_v$ の作用の $i$ 倍を $S_v$ と書くと、$J([\psi])\cdot v=\langle\psi,S_v\psi\rangle$ である。$S_v$ の固有値は $-\frac k2,-\frac k2+1,\dots,\frac k2$ なので、$|J([\psi])|\le k/2$ となる。次に、$e_1^k$ と $e_2^k$ の長さが $1$ になる不変な内積をとり、
+\[
+\psi_{t,\alpha}=\cos t\,e_1^k+e^{i\alpha}\sin t\,e_2^k
+\]
+とおく。$S_x$ と $S_y$ は $S_z$ の固有値を $\pm1$ だけずらす成分しか持たない。$e_1^k$ と $e_2^k$ の $S_z$ の固有値は $k\ge2$ だけ離れているので、$J([\psi_{t,\alpha}])=(0,0,\frac k2\cos2t)$ となる。$t$ を動かすと長さは $0$ から $k/2$ までのすべての値をとり、同変性によって、球のすべての点が像に入る。また、この値は $\alpha$ によらないので、$J$ は単射ではない。
+\end{proof}
+%% END PV32
+
+%% BLOCK id=38QE kind=interp role=main topic=moment-reading basis=hand-calc uses=Q5DT,ZJV6,AVPZ,2Y25
+\begin{interpretation}[量子の状態から、古典の磁石の向きを取り出す]
+$J([\psi])\cdot v$ は、方向 $v$ のスピンの期待値である。$k=1$ では、状態と単位ベクトル $m$ が一対一に対応し、この $m$ を状態の向きと呼んでよい。磁気モーメントの期待値は $2\mu_0J([\psi])=\mu_0m$ である。しかし、これは古典的な説明が正しかったという意味ではない。$\sigma_n$ を 1 回測った結果は $m\cdot n$ ではなく、いつも $1$ か $-1$ である。多数の原子の平均が $2J([\psi])\cdot n=m\cdot n$ となり、割合 $\cos^2(\theta/2)$, $\sin^2(\theta/2)$ から計算した平均 $\cos\theta$ と一致する。ベクトル $\mu$ は、期待値としてだけ残る。
+
+$k\ge2$ では、ベクトルだけから状態は決まらない。たとえば $J=0$ となる状態があり、どの方向でも平均は $0$ であるが、測定の結果が $0$ に決まるわけではない。向きだけで状態が決まるのは、$k=1$ の特別な事情である。
+\end{interpretation}
+%% END 38QE
+
+%% BLOCK id=CHME kind=remark role=main topic=borel-weil basis=reading uses=CNXF,Q5DT,R5P3
+\begin{remark}[逆向き：球面から表現を作る]
+$J$ は、量子の状態の空間から古典の相空間への写像である。逆向きとは、$J$ の逆写像のことではなく、古典の相空間から量子の状態の空間を作ること、すなわち量子化をいう。ここでの半径 $r$ の球面は、大きさ $r$ の角運動量を持つ古典的な磁石の、向きの全体という相空間である。これが $\mathbb{P}(\mathbb{C}^2)$ と同じ形になるのは、$k=1$ の場合だけの事情である。
+
+球面の全面積 $4\pi r$ が $2\pi$ の整数倍 $2\pi k$ であるとき、すなわち $r=k/2$ のとき、球面を $\mathbb{P}^1$ とみなすと、次数 $k$ の直線束 $\mathcal{O}(k)$ が対応する。その正則な切断の空間 $H^0(\mathbb{P}^1,\mathcal{O}(k))$ は、$\operatorname{Sym}^k\mathbb{C}^2$ と同型な表現になる（ボレル・ヴェイユの定理）。$T^*\mathbb{R}^3$ から $L^2(\mathbb{R}^3)$ を作ることにあたる。半径が $\frac12$ の整数倍に限られるのは、直線束の次数が整数であることの現れである。次元 $k+1$ は、面積を $2\pi$ で割った $k$ にほぼ等しい。
+\end{remark}
+%% END CHME
+
+%% BLOCK id=DKH4 kind=remark role=pointer topic=wigner basis=reading uses=R5P3,L853
+\begin{remark}[より大きな対称性へ]
+回転に平行移動や速度の変更を合わせた、時空の対称性の群を考えると、粒子の種類が質量とスピンで分類される。その概略を \ref{sec:particles} 節で述べる。
+\end{remark}
+%% END DKH4
+
+\section{なぜ銀なのか}\label{sec:silver}
+
+%% BLOCK id=NY7D kind=prose role=main topic=silver-intro basis=reading uses=R5P3
+銀の原子は 47 個の電子を持つが、磁石としての状態の空間は $\mathbb{C}^2$ である。その理由は、回転の表現で説明できる。原子では、電子のスピンだけでなく、電子の位置の空間にも回転が作用するので、両方をテンソルして考える。原子核の磁石としての働きは弱いので、無視する。各電子は、原子核とほかの電子が平均して作る球対称な場の中にあると近似する。
+%% END NY7D
+
+%% BLOCK id=PQU9 kind=prose role=main topic=orbital-decomposition basis=reading uses=NY7D
+電子 1 個の位置の空間は、動径方向と球面の方向に分かれる。
+\[
+L^2(\mathbb{R}^3)=L^2(\mathbb{R}_{>0},r^2\,dr)\otimes L^2(S^2),\qquad L^2(S^2)=\widehat{\bigoplus_{l\ge0}}\,H_l.
+\]
+$H_l$ は $l$ 次の球面調和関数の空間であり、$SO(3)$ の $2l+1$ 次元の既約表現である。動径方向の空間には、回転は自明に作用する。
+%% END PQU9
+
+%% BLOCK id=PX6E kind=interp role=main topic=orbital-names basis=reading uses=PQU9
+\begin{interpretation}[軌道の名前]\label{int:orbital}
+球対称な場でのエネルギーの作用素は回転と可換なので、$l$ ごとに動径方向だけの作用素になる。原子核に束縛された電子の状態は、その負の固有値に対応し、固有値はとびとびである。軌道は、$l$ と、固有値の順番を表す整数 $N\ge l+1$ の組で決まる。$l=0,1,2,3$ をそれぞれ s, p, d, f と書き、$N$ を前に付けて、4s, 3d のように呼ぶ。$N=1,2,3$ の全体が、それぞれ K 殻、L 殻、M 殻である。1s, 2s, 3s は、回転の表現としてはどれも $H_0$ であり、動径方向の関数が異なる。
+\end{interpretation}
+%% END PX6E
+
+%% BLOCK id=SNLF kind=def topic=shell-space basis=reading uses=PQU9
+\begin{definition}[1 種類の軌道の空間]\label{def:shell}
+$W_l=H_l\otimes\mathbb{C}^2$ とおく。電子は反対称なので、同じ種類の軌道に電子が $j$ 個入った状態の空間は $\Lambda^jW_l$ である。
+\end{definition}
+%% END SNLF
+
+%% BLOCK id=6ZN8 kind=table role=main topic=shell-table basis=hand-calc uses=SNLF
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$l$ & 名前 & $\dim H_l=2l+1$ & 入る電子の最大数 $\dim W_l=2(2l+1)$ \\
+\midrule
+$0$ & s & $1$ & $2$ \\
+$1$ & p & $3$ & $6$ \\
+$2$ & d & $5$ & $10$ \\
+$3$ & f & $7$ & $14$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+%% END 6ZN8
+
+%% BLOCK id=WR35 kind=remark role=main topic=periodic-table basis=reading uses=6ZN8,PX6E
+\begin{remark}[周期表]
+K 殻には $2$ 個、L 殻には $2+6=8$ 個、M 殻には $2+6+10=18$ 個の電子が入る。入る個数は球面の側の既約表現の次元で決まり、埋まる順番は動径方向のエネルギーで決まる。4s が 3d より先に埋まるように、順番は殻の順と少しずれる。
+\end{remark}
+%% END WR35
+
+%% BLOCK id=PE57 kind=thm topic=closed-shell basis=hand-calc uses=SNLF
+\begin{proposition}[埋まった軌道は回転で変わらない]\label{prop:closed}
+$\Lambda^{\dim W_l}W_l$ は、$SU(2)$ の自明な 1 次元表現である。
+\end{proposition}
+%% END PE57
+
+%% BLOCK id=VPHX kind=proof topic=closed-shell basis=hand-calc uses=PE57
+\begin{proof}
+最高次の外積は 1 次元である。$SU(2)$ の 1 次元表現は可換群への準同型であり、$SU(2)$ は交換子群と一致するので、自明である。
+\end{proof}
+%% END VPHX
+
+%% BLOCK id=T32Q kind=interp role=main topic=silver-answer basis=reading uses=PE57,PX6E
+\begin{interpretation}[銀の場合]
+銀の 47 個の電子のうち、46 個はいくつかの軌道をちょうど埋めており、回転に対して自明である。残る 1 個は 5s の軌道にあり、その空間は $W_0=H_0\otimes\mathbb{C}^2=\mathbb{C}^2$ である。こうして、全体としても $\mathbb{C}^2$ となる。
+\end{interpretation}
+%% END T32Q
+
+%% BLOCK id=5E34 kind=remark role=main topic=two-electrons basis=hand-calc uses=SNLF,R5P3
+\begin{remark}[外側に電子が 2 個ある場合]
+同じ s の軌道に 2 個あれば、空間は $\Lambda^2\mathbb{C}^2$ で自明なので、ビームは分かれない。異なる s の軌道に 1 個ずつあれば、空間は $\mathbb{C}^2\otimes\mathbb{C}^2=\operatorname{Sym}^2\mathbb{C}^2\oplus\Lambda^2\mathbb{C}^2$ である。$\operatorname{Sym}^2\mathbb{C}^2$ の状態にある原子のビームは 3 本に分かれ、中央の 1 本は曲がらない。一般には、軌道とスピンを合わせた空間を既約分解し、そのうちどの成分にあるかで本数が決まる。
+\end{remark}
+%% END 5E34
+
+%% BLOCK id=A7PG kind=remark role=main topic=radial-symmetry basis=reading uses=PX6E
+\begin{remark}[動径方向の対称性]
+動径方向の空間は、回転の表現としては重複度の空間であり、回転群では分解されない。電子が 1 個の水素原子では、束縛状態の動径方向の固有関数はラゲール多項式を使って書ける。このときは、より大きな対称性 $SO(4)$ があり、$N$ を決めたときの空間 $\bigoplus_{l=0}^{N-1}H_l$ は、その $N^2$ 次元の既約表現になる。詳しくは水素原子のところで扱う。
+\end{remark}
+%% END A7PG
+
+\section{粒子の種類と時空の対称性}\label{sec:particles}
+
+%% BLOCK id=QAQC kind=prose role=main topic=particle-question basis=reading uses=RKAT,R5P3
+銀の原子の位置とスピンは、$L^2(\mathbb{R}^3)\otimes\mathbb{C}^2$ で表してきた。この形は、時空の対称性から説明できる。この節は概略であり、一般論の証明は述べない。引き続き $\hbar=1$ とし、光の速さを $c$ と書く。
+%% END QAQC
+
+%% BLOCK id=KC6P kind=def topic=spacetime-groups basis=reading uses=QAQC
+\begin{definition}[ガリレイ群とポアンカレ群]\label{def:spacetime}
+$R\in SO(3)$, $v,a\in\mathbb{R}^3$, $\tau\in\mathbb{R}$ による時空 $\mathbb{R}^3\times\mathbb{R}$ の変換
+\[
+(x,t)\longmapsto(Rx+vt+a,\ t+\tau)
+\]
+の全体をガリレイ群という。ローレンツ群の単位元の連結成分 $SO^+(1,3)$ と平行移動の半直積 $\mathbb{R}^4\rtimes SO^+(1,3)$ をポアンカレ群という。
+\end{definition}
+%% END KC6P
+
+%% BLOCK id=B5Y4 kind=interp role=main topic=groups-reading basis=reading uses=KC6P
+\begin{interpretation}[二つの群の違い]
+どちらも 10 次元で、回転に 3、速度の変更に 3、空間の平行移動に 3、時間の平行移動に 1 次元を使う。違いは速度の変更の仕方である。ポアンカレ群ではローレンツ変換になり、$c\to\infty$ の極限でガリレイ群の変換に移る。
+\end{interpretation}
+%% END B5Y4
+
+%% BLOCK id=L853 kind=prose role=main topic=wigner basis=reading uses=KC6P,W2EP
+\textbf{翻訳。} これらの群が、確率を保って状態の空間 $\mathbb{P}(\mathcal{H})$ に作用しているとする。ウィグナーの定理により、この作用は射影ユニタリ表現で表される。そのうち既約なものを、一種類の粒子とみなす。粒子の種類を数えることは、既約な射影ユニタリ表現を分類することになる。
+%% END L853
+
+%% BLOCK id=R1FQ kind=prose role=main topic=galilei-mass basis=reading uses=L853,R5P3
+\textbf{ガリレイ群の場合。} 平行移動の生成元を $p_j$、速度の変更の生成元を $D_i$ とする。射影表現なので、群では可換なこれらの変換が、表現の上では可換とは限らず、
+\[
+[D_i,p_j]=i\,m_0\,\delta_{ij}
+\]
+となる。符号は約束による。実数 $m_0$ は表現ごとに決まる定数で、これが質量である。$m_0>0$ のとき $x_i=D_i/m_0$ とおくと $[x_i,p_j]=i\delta_{ij}$ となる。これは位置と運動量の交換関係であり、ストーン・フォンノイマンの定理により、表現の空間は $L^2(\mathbb{R}^3)$ と、ある重複度の空間とのテンソル積になる。全体が既約なので、重複度の空間は $SU(2)$ の既約表現 $\operatorname{Sym}^k\mathbb{C}^2$ である。こうして
+\[
+\mathcal{H}=L^2(\mathbb{R}^3)\otimes\operatorname{Sym}^k\mathbb{C}^2
+\]
+となり、エネルギーは $\frac{1}{2m_0}\sum_jp_j^2$ と定数の和になる。質量が正の表現は、$m_0$ と $k$ とこの定数とで分類される。
+%% END R1FQ
+
+%% BLOCK id=KSBZ kind=prose role=main topic=poincare-spin basis=reading uses=L853,R5P3
+\textbf{ポアンカレ群の場合。} ここでは $SO^+(1,3)$ の二重被覆 $SL_2(\mathbb{C})$ を使う。平行移動は可換なので、エネルギーと運動量を合わせた $\mathbb{R}^4$ の点で表現を同時に対角化できる。既約なら、その点は一つの軌道の上を動く。質量 $m_0$ が正でエネルギーが正の軌道には、静止した粒子を表す点 $(m_0c,0,0,0)$ があり、$SL_2(\mathbb{C})$ の中でこの点を動かさない部分群が $SU(2)$ である。表現は、この点の上にある $SU(2)$ の既約表現 $\operatorname{Sym}^k\mathbb{C}^2$ から誘導される。質量が $0$ のときは、動かさない部分群が変わり、分類も変わる。
+%% END KSBZ
+
+%% BLOCK id=RMEB kind=remark role=main topic=classification-reading basis=reading uses=R1FQ,KSBZ
+\begin{remark}[分類と分解の違い]
+$m_0$ は連続的に動くが、これは既約表現の一覧にパラメータがあるということで、一つの表現が分解されるということではない。一種類の粒子には、一つの $m_0$ と一つの $k$ が決まっている。質量は表現を区別する数であり、位置はその表現の空間の中の変数である。連続的な分解が現れるのは、可約な表現を分けるときである。たとえば $L^2(\mathbb{R}^3)$ を平行移動だけの表現とみると、フーリエ変換により、運動量についての直積分に分かれる。
+\end{remark}
+%% END RMEB
+
+%% BLOCK id=WDZB kind=interp role=main topic=particle-back basis=reading uses=R1FQ,KSBZ,T32Q,RKAT
+\begin{interpretation}[現象に戻す]
+内部の変化を無視して銀の原子を一つの粒子とみなすと、その状態の空間 $L^2(\mathbb{R}^3)\otimes\mathbb{C}^2$ は、質量が正で $k=1$ の既約表現である。位置とスピンをテンソルすることは、この分類から出てくる。
+
+スピンはガリレイ群の分類にも現れるので、相対論に特有のものではない。この実験を扱うのに相対論は要らない。炉の温度を $1300$ K 程度とすると、原子の速さは毎秒 $500$ m ほどで、光の速さの $2\times10^{-6}$ 倍ほどである。補正の大きさの目安はその 2 乗で、$10^{-12}$ の程度である。相対論が必要になるのは、光や高エネルギーの粒子、重い原子の内側の電子などを扱うときである。
+\end{interpretation}
+%% END WDZB
 
 \end{document}

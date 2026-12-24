@@ -3,50 +3,55 @@
 <title>1 現象：Stern–Gerlach の実験 — 量子力学</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">量子力学</a><ol><li><a href="sec-phenomenon.html" class="cur"><span class="no">1</span>現象：Stern–Gerlach の実験</a></li><li><a href="sec-classical.html" class=""><span class="no">2</span>古典的な説明ではうまくいかないこと</a></li><li><a href="sec-translation.html" class=""><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-theorems.html" class=""><span class="no">4</span>数学として言えること</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">量子力学</a><ol><li><a href="sec-phenomenon.html" class="cur"><span class="no">1</span>現象：Stern–Gerlach の実験</a></li><li><a href="sec-classical.html" class=""><span class="no">2</span>古典的な説明ではうまくいかないこと</a></li><li><a href="sec-translation.html" class=""><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-theorems.html" class=""><span class="no">4</span>数学として言えること</a></li><li><a href="sec-back.html" class=""><span class="no">5</span>現象に戻す</a></li><li><a href="sec-rotation.html" class=""><span class="no">6</span>全方向の観測量と回転</a></li><li><a href="sec-silver.html" class=""><span class="no">7</span>なぜ銀なのか</a></li><li><a href="sec-particles.html" class=""><span class="no">8</span>粒子の種類と時空の対称性</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a></div>
 <h1 id="sec:phenomenon"><span class="secno" data-lv="0">1</span> 現象：Stern–Gerlach の実験</h1>
 <p><span class="anchor"></span></p>
-<p>銀の原子は小さな磁石としてふるまう。磁石の向きと強さを表すベクトルを <span class="math inline">\(\mu\in\mathbb{R}^3\)</span> とする。炉から出した銀の原子のビームを、向きはほぼ <span class="math inline">\(z\)</span> 方向で、強さが高さとともに変わる磁場 <span class="math inline">\(B_z\approx B_0+bz\)</span> の中に通す。原子は <span class="math inline">\(z\)</span> 方向に <span class="math inline">\(b\mu_z\)</span> の力を受けて曲がるので、出てきた位置から <span class="math inline">\(\mu_z\)</span> が読み取れる。この装置を <span class="math inline">\([z]\)</span> と書く。磁石をビームの軸のまわりに回せば、ほかの方向についての装置、たとえば <span class="math inline">\([x]\)</span> が得られる。</p>
+<p>銀の原子は小さな磁石としてふるまう。磁石の向きと強さを表すベクトルを <span class="math inline">\(\mu\in\mathbb{R}^3\)</span> とする。炉から出した銀の原子のビームを、向きはほぼ <span class="math inline">\(z\)</span> 方向で、強さが高さとともに変わる磁場 <span class="math inline">\(B_z\approx B_0+\beta z\)</span> の中に通す。原子は <span class="math inline">\(z\)</span> 方向に <span class="math inline">\(\beta\mu_z\)</span> の力を受けて曲がるので、出てきた位置から <span class="math inline">\(\mu_z\)</span> が読み取れる。この磁石を <span class="math inline">\([z]\)</span> と書く。磁石をビームの軸のまわりに回せば、ほかの方向についての磁石、たとえば左右に分ける <span class="math inline">\([x]\)</span> が得られる。</p>
 <div class="env ex" data-num="1"><p class="env-head"><span class="env-name">注意 1</span><span class="env-title">（力が生じる理由）</span></p>
 <p>原子のエネルギーは <span class="math inline">\(-\mu\cdot B\)</span> なので、力はその勾配から決まり、磁場が一様なら <span class="math inline">\(0\)</span> である。原子を曲げるのは、磁場の強さではなく、場所による強さの違いである。</p>
 </div>
-<p>結果は次のとおりである。ビームは連続的に広がらず、<strong>2 本に分かれる</strong>。装置をどの方向に向けても同じである。2 本のそれぞれを <span class="math inline">\(+\)</span> と <span class="math inline">\(-\)</span> と呼ぶ。片方のビームを壁でふさぎ、もう片方だけを次の装置に通すこともできる。最初の <span class="math inline">\([z]\)</span> で <span class="math inline">\(+\)</span> に出た原子だけを使って、続けて測ると、次のようになる。</p>
+<p>結果は次のとおりである。ビームは連続的に広がらず、<strong>2 本に分かれる</strong>。磁石をどの方向に向けても同じである。2 本のそれぞれを <span class="math inline">\(+\)</span> と <span class="math inline">\(-\)</span> と呼ぶ。最初に <span class="math inline">\([z]\)</span> を通し、<span class="math inline">\(-\)</span> の側を壁で止めて、<span class="math inline">\(+\)</span> に出た原子だけを使う。その後の手順と、最後に板で見た結果は、次のようになる。</p>
 <div class="center">
 <div class="tablewrap"><table>
 <thead>
-<tr>
+<tr class="header">
 <th style="text-align: center;"></th>
 <th style="text-align: left;"><span class="math inline">\([z]\)</span> で <span class="math inline">\(+\)</span> に出た後の手順</th>
 <th style="text-align: center;">最後の結果</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td style="text-align: center;">A</td>
 <td style="text-align: left;">もう一度 <span class="math inline">\([z]\)</span> に通す</td>
 <td style="text-align: center;">すべて <span class="math inline">\(+\)</span></td>
 </tr>
-<tr>
+<tr class="even">
 <td style="text-align: center;">B</td>
 <td style="text-align: left;"><span class="math inline">\([x]\)</span> に通す</td>
 <td style="text-align: center;"><span class="math inline">\(+\)</span> と <span class="math inline">\(-\)</span> が半分ずつ</td>
 </tr>
-<tr>
+<tr class="odd">
 <td style="text-align: center;">C</td>
-<td style="text-align: left;"><span class="math inline">\([x]\)</span> に通し、<span class="math inline">\(+\)</span> の側だけを <span class="math inline">\([z]\)</span> に通す</td>
+<td style="text-align: left;"><span class="math inline">\([x]\)</span> で分け、<span class="math inline">\(-\)</span> の側を壁で止めて、<span class="math inline">\([z]\)</span> に通す</td>
 <td style="text-align: center;"><span class="math inline">\(+\)</span> と <span class="math inline">\(-\)</span> が半分ずつ</td>
 </tr>
-<tr>
+<tr class="even">
 <td style="text-align: center;">D</td>
-<td style="text-align: left;"><span class="math inline">\([x]\)</span> で分け、どちらもふさがずに合流させて、<span class="math inline">\([z]\)</span> に通す</td>
+<td style="text-align: left;"><span class="math inline">\([x]\)</span> で分け、止めずに 1 本に合流させて、<span class="math inline">\([z]\)</span> に通す</td>
 <td style="text-align: center;">すべて <span class="math inline">\(+\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">E</td>
+<td style="text-align: left;"><span class="math inline">\([x]\)</span> で分け、止めも合流もさせず、それぞれを <span class="math inline">\([z]\)</span> に通す</td>
+<td style="text-align: center;"><span class="math inline">\(+\)</span> と <span class="math inline">\(-\)</span> が半分ずつ</td>
 </tr>
 </tbody>
 </table></div>
 </div>
 <div class="env ex" data-num="2"><p class="env-head"><span class="env-name">注意 2</span><span class="env-title">（理想化）</span></p>
-<p>実際の跡には幅があるが、間が埋まらずに 2 つに分かれる。A から D は理想化した形で述べた。</p>
+<p>実際の跡には幅があるが、間が埋まらずに 2 つに分かれる。A から E は理想化した形で述べた。</p>
 </div>
 
 <div class="pager"><span><a href="index.html">←  量子力学</a></span><span><a href="sec-classical.html">2 古典的な説明ではうまくいかないこと →</a></span></div></main></div></body></html>

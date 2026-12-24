@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5 現象に戻す — 量子力学</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">量子力学</a><ol><li><a href="sec-phenomenon.html" class=""><span class="no">1</span>現象：Stern–Gerlach の実験</a></li><li><a href="sec-classical.html" class=""><span class="no">2</span>古典的な説明ではうまくいかないこと</a></li><li><a href="sec-translation.html" class=""><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-theorems.html" class=""><span class="no">4</span>数学として言えること</a></li><li><a href="sec-back.html" class="cur"><span class="no">5</span>現象に戻す</a></li><li><a href="sec-rotation.html" class=""><span class="no">6</span>全方向の観測量と回転</a></li><li><a href="sec-silver.html" class=""><span class="no">7</span>なぜ銀なのか</a></li><li><a href="sec-particles.html" class=""><span class="no">8</span>粒子の種類と時空の対称性</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a></div>
+<h1 id="sec:back"><span class="secno" data-lv="0">5</span> 現象に戻す</h1>
+<p><span class="anchor"></span></p>
+<p><span class="math inline">\(\sigma_z\)</span> の射影を <span class="math inline">\(P_\pm\)</span>、<span class="math inline">\(\sigma_x\)</span> の射影を <span class="math inline">\(Q_\pm\)</span> と書き、<span class="math inline">\(g_\pm=(e_1\pm e_2)/\sqrt2\)</span> とおく。最初の <span class="math inline">\([z]\)</span> は、<span class="math inline">\(-\)</span> の側を壁で止めるので測定であり、残った原子の状態はすべて <span class="math inline">\(e_1\)</span> にそろう。したがって、どの実験も状態 <span class="math inline">\(e_1\)</span> から始まる。</p>
+<div class="env thm" data-num="24" id="prop:four"><p class="env-head"><span class="env-name">命題 24</span><span class="env-title">（四つの成分）</span></p>
+<p> 次が成り立つ。 <span class="math display">\[P_+Q_+e_1=\tfrac12e_1,\qquad P_+Q_-e_1=\tfrac12e_1,\qquad
+P_-Q_+e_1=\tfrac12e_2,\qquad P_-Q_-e_1=-\tfrac12e_2.\]</span></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">\(e_1=(g_++g_-)/\sqrt2\)</span> なので、<span class="math inline">\(Q_\pm e_1=g_\pm/\sqrt2=(e_1\pm e_2)/2\)</span> である。これに <span class="math inline">\(P_\pm\)</span> を施せばよい。 ◻</p>
+</div>
+<div class="center">
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: left;"><span class="math inline">\([x]\)</span> の後</th>
+<th style="text-align: left;">最後の結果が <span class="math inline">\(-\)</span> となる確率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: left;">（使わない）</td>
+<td style="text-align: left;"><span class="math inline">\(\|P_-e_1\|^2=0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">（最後に使う）</td>
+<td style="text-align: left;"><span class="math inline">\(\|Q_-e_1\|^2=\frac12\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: left;">測定し、<span class="math inline">\(+\)</span> を選ぶ</td>
+<td style="text-align: left;"><span class="math inline">\(\|P_-Q_+e_1\|^2/\|Q_+e_1\|^2=\frac12\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D</td>
+<td style="text-align: left;">合流させる</td>
+<td style="text-align: left;"><span class="math inline">\(\|P_-Q_+e_1+P_-Q_-e_1\|^2=0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">E</td>
+<td style="text-align: left;">そのまま、それぞれを <span class="math inline">\([z]\)</span> に通す</td>
+<td style="text-align: left;"><span class="math inline">\(\|P_-Q_+e_1\|^2+\|P_-Q_-e_1\|^2=\frac12\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>どれも実験の結果と一致する。C は、<span class="math inline">\([x]\)</span> の結果が <span class="math inline">\(+\)</span> であったという条件のもとでの確率である。D では、<span class="math inline">\([x]\)</span> の磁石を <span class="math inline">\(V\)</span> とすると、合流の後の状態は <span class="math inline">\(V^{-1}Ve_1=e_1=Q_+e_1+Q_-e_1\)</span> である。E では、二つめの磁石を通した後の状態は <span class="math inline">\(\sum_{s,t}P_tQ_se_1\otimes u_s\otimes u&#39;_t\)</span> である。四つの成分は位置が異なるので互いに直交し、板で位置を見ると、<span class="math inline">\(x\)</span> と <span class="math inline">\(z\)</span> の結果が両方わかる。</p>
+<div class="env ex" data-num="25"><p class="env-head"><span class="env-name">解釈 25</span><span class="env-title">（三つの違いと干渉）</span></p>
+<p>C と E は本質的に同じである。E で <span class="math inline">\([x]\)</span> の <span class="math inline">\(+\)</span> の側に来た原子だけを数えれば、C になる。D だけが異なる。E では<strong>2 乗してから足し</strong>、D では<strong>足してから 2 乗する</strong>ので、<span class="math inline">\(\frac12e_2\)</span> と <span class="math inline">\(-\frac12e_2\)</span> が打ち消し合う。これを干渉という。どちらになるかは、人が道を見たかどうかではなく、最後に道の区別が残っているかどうかで決まる。</p>
+</div>
+<div class="env ex" data-num="26"><p class="env-head"><span class="env-name">注意 26</span><span class="env-title">（和の状態は、混ざった状態ではない）</span></p>
+<p>D で <span class="math inline">\([x]\)</span> の磁石を通した原子は、半分が <span class="math inline">\(g_+\)</span>、残り半分が <span class="math inline">\(g_-\)</span> になったのではない。もしそうなら、合流させても最後は半分ずつになる。すべての原子が、同じ一つの和の状態にある。</p>
+</div>
+<div class="env ex" data-num="27"><p class="env-head"><span class="env-name">注意 27</span><span class="env-title">（説明していないこと）</span></p>
+<p>磁石が写像 <span class="math inline">\(V\)</span> で表されることは、シュレーディンガー方程式から導かれるはずだが、このノートではまだ約束として置いている。位置を確かめると結果が一つに決まることは、理論の出発点に置く約束である。</p>
+</div>
+
+<div class="pager"><span><a href="sec-theorems.html">← 4 数学として言えること</a></span><span><a href="sec-rotation.html">6 全方向の観測量と回転 →</a></span></div></main></div></body></html>
