@@ -3,16 +3,16 @@
 <title>7 なぜ銀なのか — 量子力学</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">量子力学</a><ol><li><a href="sec-phenomenon.html" class=""><span class="no">1</span>現象：Stern–Gerlach の実験</a></li><li><a href="sec-classical.html" class=""><span class="no">2</span>古典的な説明ではうまくいかないこと</a></li><li><a href="sec-translation.html" class=""><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-theorems.html" class=""><span class="no">4</span>数学として言えること</a></li><li><a href="sec-back.html" class=""><span class="no">5</span>現象に戻す</a></li><li><a href="sec-rotation.html" class=""><span class="no">6</span>全方向の観測量と回転</a></li><li><a href="sec-silver.html" class="cur"><span class="no">7</span>なぜ銀なのか</a></li><li><a href="sec-particles.html" class=""><span class="no">8</span>粒子の種類と時空の対称性</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">量子力学</a><ol><li><a href="sec-phenomenon.html" class=""><span class="no">1</span>現象：Stern–Gerlach の実験</a></li><li><a href="sec-classical.html" class=""><span class="no">2</span>古典的な説明ではうまくいかないこと</a></li><li><a href="sec-translation.html" class=""><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-theorems.html" class=""><span class="no">4</span>数学として言えること</a></li><li><a href="sec-back.html" class=""><span class="no">5</span>現象に戻す</a></li><li><a href="sec-rotation.html" class=""><span class="no">6</span>全方向の観測量と回転</a></li><li><a href="sec-silver.html" class="cur"><span class="no">7</span>なぜ銀なのか</a></li><li><a href="sec-particles.html" class=""><span class="no">8</span>位置とスピンはどこから来るか</a></li><li><a href="sec-time.html" class=""><span class="no">9</span>波としての粒子と時間発展</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a></div>
 <h1 id="sec:silver"><span class="secno" data-lv="0">7</span> なぜ銀なのか</h1>
 <p><span class="anchor"></span></p>
 <p>銀の原子は 47 個の電子を持つが、磁石としての状態の空間は <span class="math inline">\(\mathbb{C}^2\)</span> である。その理由は、回転の表現で説明できる。原子では、電子のスピンだけでなく、電子の位置の空間にも回転が作用するので、両方をテンソルして考える。原子核の磁石としての働きは弱いので、無視する。各電子は、原子核とほかの電子が平均して作る球対称な場の中にあると近似する。</p>
 <p>電子 1 個の位置の空間は、動径方向と球面の方向に分かれる。 <span class="math display">\[L^2(\mathbb{R}^3)=L^2(\mathbb{R}_{&gt;0},r^2\,dr)\otimes L^2(S^2),\qquad L^2(S^2)=\widehat{\bigoplus_{l\ge0}}\,H_l.\]</span> <span class="math inline">\(H_l\)</span> は <span class="math inline">\(l\)</span> 次の球面調和関数の空間であり、<span class="math inline">\(SO(3)\)</span> の <span class="math inline">\(2l+1\)</span> 次元の既約表現である。動径方向の空間には、回転は自明に作用する。</p>
-<div class="env ex" data-num="51" id="int:orbital"><p class="env-head"><span class="env-name">解釈 51</span><span class="env-title">（軌道の名前）</span></p>
+<div class="env ex" data-num="46" id="int:orbital"><p class="env-head"><span class="env-name">解釈 46</span><span class="env-title">（軌道の名前）</span></p>
 <p> 球対称な場でのエネルギーの作用素は回転と可換なので、<span class="math inline">\(l\)</span> ごとに動径方向だけの作用素になる。原子核に束縛された電子の状態は、その負の固有値に対応し、固有値はとびとびである。軌道は、<span class="math inline">\(l\)</span> と、固有値の順番を表す整数 <span class="math inline">\(N\ge l+1\)</span> の組で決まる。<span class="math inline">\(l=0,1,2,3\)</span> をそれぞれ s, p, d, f と書き、<span class="math inline">\(N\)</span> を前に付けて、4s, 3d のように呼ぶ。<span class="math inline">\(N=1,2,3\)</span> の全体が、それぞれ K 殻、L 殻、M 殻である。1s, 2s, 3s は、回転の表現としてはどれも <span class="math inline">\(H_0\)</span> であり、動径方向の関数が異なる。</p>
 </div>
-<div class="env def" data-num="52" id="def:shell"><p class="env-head"><span class="env-name">定義 52</span><span class="env-title">（1 種類の軌道の空間）</span></p>
+<div class="env def" data-num="47" id="def:shell"><p class="env-head"><span class="env-name">定義 47</span><span class="env-title">（1 種類の軌道の空間）</span></p>
 <p> <span class="math inline">\(W_l=H_l\otimes\mathbb{C}^2\)</span> とおく。電子は反対称なので、同じ種類の軌道に電子が <span class="math inline">\(j\)</span> 個入った状態の空間は <span class="math inline">\(\Lambda^jW_l\)</span> である。</p>
 </div>
 <div class="center">
@@ -53,23 +53,23 @@
 </tbody>
 </table></div>
 </div>
-<div class="env ex" data-num="53"><p class="env-head"><span class="env-name">注意 53</span><span class="env-title">（周期表）</span></p>
+<div class="env ex" data-num="48"><p class="env-head"><span class="env-name">注意 48</span><span class="env-title">（周期表）</span></p>
 <p>K 殻には <span class="math inline">\(2\)</span> 個、L 殻には <span class="math inline">\(2+6=8\)</span> 個、M 殻には <span class="math inline">\(2+6+10=18\)</span> 個の電子が入る。入る個数は球面の側の既約表現の次元で決まり、埋まる順番は動径方向のエネルギーで決まる。4s が 3d より先に埋まるように、順番は殻の順と少しずれる。</p>
 </div>
-<div class="env thm" data-num="54"><p class="env-head"><span class="env-name">命題 54</span><span class="env-title">（埋まった軌道は回転で変わらない）</span></p>
+<div class="env thm" data-num="49"><p class="env-head"><span class="env-name">命題 49</span><span class="env-title">（埋まった軌道は回転で変わらない）</span></p>
 <p><span class="anchor" id="prop:closed"></span> <span class="math inline">\(\Lambda^{\dim W_l}W_l\)</span> は、<span class="math inline">\(SU(2)\)</span> の自明な 1 次元表現である。</p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> 最高次の外積は 1 次元である。<span class="math inline">\(SU(2)\)</span> の 1 次元表現は可換群への準同型であり、<span class="math inline">\(SU(2)\)</span> は交換子群と一致するので、自明である。 ◻</p>
 </div>
-<div class="env ex" data-num="55"><p class="env-head"><span class="env-name">解釈 55</span><span class="env-title">（銀の場合）</span></p>
+<div class="env ex" data-num="50"><p class="env-head"><span class="env-name">解釈 50</span><span class="env-title">（銀の場合）</span></p>
 <p>銀の 47 個の電子のうち、46 個はいくつかの軌道をちょうど埋めており、回転に対して自明である。残る 1 個は 5s の軌道にあり、その空間は <span class="math inline">\(W_0=H_0\otimes\mathbb{C}^2=\mathbb{C}^2\)</span> である。こうして、全体としても <span class="math inline">\(\mathbb{C}^2\)</span> となる。</p>
 </div>
-<div class="env ex" data-num="56"><p class="env-head"><span class="env-name">注意 56</span><span class="env-title">（外側に電子が 2 個ある場合）</span></p>
+<div class="env ex" data-num="51"><p class="env-head"><span class="env-name">注意 51</span><span class="env-title">（外側に電子が 2 個ある場合）</span></p>
 <p>同じ s の軌道に 2 個あれば、空間は <span class="math inline">\(\Lambda^2\mathbb{C}^2\)</span> で自明なので、ビームは分かれない。異なる s の軌道に 1 個ずつあれば、空間は <span class="math inline">\(\mathbb{C}^2\otimes\mathbb{C}^2=\operatorname{Sym}^2\mathbb{C}^2\oplus\Lambda^2\mathbb{C}^2\)</span> である。<span class="math inline">\(\operatorname{Sym}^2\mathbb{C}^2\)</span> の状態にある原子のビームは 3 本に分かれ、中央の 1 本は曲がらない。一般には、軌道とスピンを合わせた空間を既約分解し、そのうちどの成分にあるかで本数が決まる。</p>
 </div>
-<div class="env ex" data-num="57"><p class="env-head"><span class="env-name">注意 57</span><span class="env-title">（動径方向の対称性）</span></p>
+<div class="env ex" data-num="52"><p class="env-head"><span class="env-name">注意 52</span><span class="env-title">（動径方向の対称性）</span></p>
 <p>動径方向の空間は、回転の表現としては重複度の空間であり、回転群では分解されない。電子が 1 個の水素原子では、束縛状態の動径方向の固有関数はラゲール多項式を使って書ける。このときは、より大きな対称性 <span class="math inline">\(SO(4)\)</span> があり、<span class="math inline">\(N\)</span> を決めたときの空間 <span class="math inline">\(\bigoplus_{l=0}^{N-1}H_l\)</span> は、その <span class="math inline">\(N^2\)</span> 次元の既約表現になる。詳しくは水素原子のところで扱う。</p>
 </div>
 
-<div class="pager"><span><a href="sec-rotation.html">← 6 全方向の観測量と回転</a></span><span><a href="sec-particles.html">8 粒子の種類と時空の対称性 →</a></span></div></main></div></body></html>
+<div class="pager"><span><a href="sec-rotation.html">← 6 全方向の観測量と回転</a></span><span><a href="sec-particles.html">8 位置とスピンはどこから来るか →</a></span></div></main></div></body></html>

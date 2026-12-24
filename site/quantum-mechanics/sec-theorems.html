@@ -3,32 +3,32 @@
 <title>4 数学として言えること — 量子力学</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">量子力学</a><ol><li><a href="sec-phenomenon.html" class=""><span class="no">1</span>現象：Stern–Gerlach の実験</a></li><li><a href="sec-classical.html" class=""><span class="no">2</span>古典的な説明ではうまくいかないこと</a></li><li><a href="sec-translation.html" class=""><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-theorems.html" class="cur"><span class="no">4</span>数学として言えること</a></li><li><a href="sec-back.html" class=""><span class="no">5</span>現象に戻す</a></li><li><a href="sec-rotation.html" class=""><span class="no">6</span>全方向の観測量と回転</a></li><li><a href="sec-silver.html" class=""><span class="no">7</span>なぜ銀なのか</a></li><li><a href="sec-particles.html" class=""><span class="no">8</span>粒子の種類と時空の対称性</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">量子力学</a><ol><li><a href="sec-phenomenon.html" class=""><span class="no">1</span>現象：Stern–Gerlach の実験</a></li><li><a href="sec-classical.html" class=""><span class="no">2</span>古典的な説明ではうまくいかないこと</a></li><li><a href="sec-translation.html" class=""><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-theorems.html" class="cur"><span class="no">4</span>数学として言えること</a></li><li><a href="sec-back.html" class=""><span class="no">5</span>現象に戻す</a></li><li><a href="sec-rotation.html" class=""><span class="no">6</span>全方向の観測量と回転</a></li><li><a href="sec-silver.html" class=""><span class="no">7</span>なぜ銀なのか</a></li><li><a href="sec-particles.html" class=""><span class="no">8</span>位置とスピンはどこから来るか</a></li><li><a href="sec-time.html" class=""><span class="no">9</span>波としての粒子と時間発展</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a></div>
 <h1 id="sec:theorems"><span class="secno" data-lv="0">4</span> 数学として言えること</h1>
 <p><span class="anchor"></span></p>
-<div class="env thm" data-num="14" id="prop:probability"><p class="env-head"><span class="env-name">命題 14</span><span class="env-title">（測定が定まること）</span></p>
+<div class="env thm" data-num="15" id="prop:probability"><p class="env-head"><span class="env-name">命題 15</span><span class="env-title">（測定が定まること）</span></p>
 <p> 単位ベクトル <span class="math inline">\(\psi\)</span> に対して <span class="math inline">\(\|P_+\psi\|^2+\|P_-\psi\|^2=1\)</span> が成り立つ。<span class="math inline">\(M([\psi])\)</span> は確率測度であり、<span class="math inline">\(\psi\)</span> の張る直線だけで決まる。</p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> <span class="math inline">\(\psi=P_+\psi+P_-\psi\)</span> は直交する分解なので、等式は三平方の定理である。同じ直線を張る単位ベクトルは絶対値 <span class="math inline">\(1\)</span> の定数倍だけ違い、<span class="math inline">\(\|P_\pm\psi\|\)</span> と <span class="math inline">\([P_\pm\psi]\)</span> はそれで変わらない。 ◻</p>
 </div>
-<div class="env thm" data-num="15" id="prop:certain"><p class="env-head"><span class="env-name">命題 15</span><span class="env-title">（結果が確実に決まる状態）</span></p>
+<div class="env thm" data-num="16" id="prop:certain"><p class="env-head"><span class="env-name">命題 16</span><span class="env-title">（結果が確実に決まる状態）</span></p>
 <p> 状態 <span class="math inline">\(\psi\)</span> で結果が確実に <span class="math inline">\(\pm\)</span> となるのは、<span class="math inline">\(\psi\in L_\pm\)</span> のとき、かつそのときに限る。特に、<span class="math inline">\(\sigma_x\)</span>, <span class="math inline">\(\sigma_y\)</span>, <span class="math inline">\(\sigma_z\)</span> のうち二つ以上の結果が確実に決まる状態は存在しない。</p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> <span class="math inline">\(\|P_\pm\psi\|=1=\|\psi\|\)</span> は <span class="math inline">\(P_\pm\psi=\psi\)</span> と同値である。後半は、三つのパウリ行列の固有空間である 6 本の直線、すなわち <span class="math inline">\(e_1\)</span>, <span class="math inline">\(e_2\)</span>, <span class="math inline">\(e_1\pm e_2\)</span>, <span class="math inline">\(e_1\pm ie_2\)</span> の張る直線が、互いに異なることから従う。 ◻</p>
 </div>
-<div class="env thm" data-num="16" id="prop:two"><p class="env-head"><span class="env-name">命題 16</span><span class="env-title">（結果は高々 2 個）</span></p>
+<div class="env thm" data-num="17" id="prop:two"><p class="env-head"><span class="env-name">命題 17</span><span class="env-title">（結果は高々 2 個）</span></p>
 <p> <span class="math inline">\(\mathcal{H}=\mathbb{C}^2\)</span> 上のエルミート行列 <span class="math inline">\(A\)</span> は、スカラー行列であるか、異なる実数 <span class="math inline">\(a_1,a_2\)</span> と 1 次元の部分空間への直交射影 <span class="math inline">\(P_1,P_2\)</span> によって <span class="math inline">\(A=a_1P_1+a_2P_2\)</span>, <span class="math inline">\(P_1+P_2=1\)</span> と書ける。</p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> エルミート行列は、実数の固有値を持ち、ユニタリ行列で対角化される。二つの固有値が等しければスカラー行列、異なれば固有空間への直交射影を <span class="math inline">\(P_1,P_2\)</span> とすればよい。 ◻</p>
 </div>
-<div class="env ex" data-num="17"><p class="env-head"><span class="env-name">解釈 17</span><span class="env-title">（固有値の意味）</span></p>
+<div class="env ex" data-num="18"><p class="env-head"><span class="env-name">解釈 18</span><span class="env-title">（固有値の意味）</span></p>
 <p>固有値は測定結果の値を表す。確率を決めるのは固有空間への分解のほうであり、<span class="math inline">\(\pm1\)</span> は二つの結果に付けた目盛りである。スカラー行列は、どの状態でも同じ値が出る観測量にあたる。2 本に分かれるという実験結果は、<span class="math inline">\(\mathcal{H}\)</span> が 2 次元であることに対応している。</p>
 </div>
-<div class="env thm" data-num="18"><p class="env-head"><span class="env-name">命題 18</span><span class="env-title">（三つの方向の確率）</span></p>
+<div class="env thm" data-num="19"><p class="env-head"><span class="env-name">命題 19</span><span class="env-title">（三つの方向の確率）</span></p>
 <p><span class="anchor" id="prop:table"></span> <span class="math inline">\(\psi=ae_1+be_2\)</span>, <span class="math inline">\(|a|^2+|b|^2=1\)</span> とする。各観測量の測定で <span class="math inline">\(+\)</span> が出る確率は次のとおりである。</p>
 <div class="center">
 <div class="tablewrap"><table>
@@ -62,31 +62,31 @@
 <div class="proof">
 <p><em>Proof.</em> <span class="math inline">\(L_+\)</span> を張る単位ベクトルを <span class="math inline">\(\varphi\)</span> とすると <span class="math inline">\(P_+\psi=\langle\varphi,\psi\rangle\varphi\)</span> なので、確率は <span class="math inline">\(|\langle\varphi,\psi\rangle|^2\)</span> である。内積が第 1 の変数について共役線型であることに注意して計算すればよい。 ◻</p>
 </div>
-<div class="env thm" data-num="19" id="prop:expectation"><p class="env-head"><span class="env-name">命題 19</span><span class="env-title">（期待値）</span></p>
+<div class="env thm" data-num="20" id="prop:expectation"><p class="env-head"><span class="env-name">命題 20</span><span class="env-title">（期待値）</span></p>
 <p> 観測量を <span class="math inline">\(A=P_+-P_-\)</span> で表し、結果を <span class="math inline">\(\pm1\)</span> とみなすと、状態 <span class="math inline">\(\psi\)</span> での期待値は <span class="math inline">\(\langle\psi,A\psi\rangle\)</span> である。</p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> <span class="math inline">\(P_\pm\)</span> は直交射影なので <span class="math inline">\(\|P_\pm\psi\|^2=\langle\psi,P_\pm\psi\rangle\)</span> であり、<span class="math inline">\(\|P_+\psi\|^2-\|P_-\psi\|^2=\langle\psi,(P_+-P_-)\psi\rangle\)</span> となる。 ◻</p>
 </div>
-<div class="env thm" data-num="20" id="prop:linear"><p class="env-head"><span class="env-name">命題 20</span><span class="env-title">（射影で書いた測定）</span></p>
+<div class="env thm" data-num="21" id="prop:linear"><p class="env-head"><span class="env-name">命題 21</span><span class="env-title">（射影で書いた測定）</span></p>
 <p> 状態 <span class="math inline">\([\psi]\)</span> を、<span class="math inline">\(\psi\)</span> の張る直線への射影 <span class="math inline">\(\rho\)</span> で表す。このとき <span class="math inline">\(\|P_\pm\psi\|^2=\operatorname{tr}(P_\pm\rho P_\pm)\)</span> であり、この値が <span class="math inline">\(0\)</span> でなければ、新しい状態 <span class="math inline">\([P_\pm\psi]\)</span> への射影は <span class="math inline">\(P_\pm\rho P_\pm/\operatorname{tr}(P_\pm\rho P_\pm)\)</span> である。特に、測定は線型写像 <span class="math inline">\(\rho\mapsto(P_+\rho P_+,\,P_-\rho P_-)\)</span> で決まる。</p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> <span class="math inline">\(\rho\varphi=\langle\psi,\varphi\rangle\psi\)</span> なので、<span class="math inline">\(P_\pm\rho P_\pm\varphi=\langle P_\pm\psi,\varphi\rangle P_\pm\psi\)</span> である。これは <span class="math inline">\(P_\pm\psi\)</span> の張る直線への射影の <span class="math inline">\(\|P_\pm\psi\|^2\)</span> 倍である。 ◻</p>
 </div>
-<div class="env thm" data-num="21" id="prop:sequential"><p class="env-head"><span class="env-name">命題 21</span><span class="env-title">（続けて測るとき）</span></p>
+<div class="env thm" data-num="22" id="prop:sequential"><p class="env-head"><span class="env-name">命題 22</span><span class="env-title">（続けて測るとき）</span></p>
 <p> 状態 <span class="math inline">\(\psi\)</span> に対して、観測量 <span class="math inline">\((Q_+,Q_-)\)</span> を測定し、続けて <span class="math inline">\((P_+,P_-)\)</span> を測定する。結果が順に <span class="math inline">\(s,t\)</span> となる確率は <span class="math inline">\(\|P_tQ_s\psi\|^2\)</span> である。</p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> <span class="math inline">\(Q_s\psi=0\)</span> なら両辺とも <span class="math inline">\(0\)</span> である。そうでなければ、最初の結果が <span class="math inline">\(s\)</span> となる確率は <span class="math inline">\(\|Q_s\psi\|^2\)</span>、その後の状態を表す単位ベクトルは <span class="math inline">\(Q_s\psi/\|Q_s\psi\|\)</span> であり、次の結果が <span class="math inline">\(t\)</span> となる確率は <span class="math inline">\(\|P_tQ_s\psi\|^2/\|Q_s\psi\|^2\)</span> である。二つの確率を掛ければよい。 ◻</p>
 </div>
-<div class="env thm" data-num="22" id="prop:magnet"><p class="env-head"><span class="env-name">命題 22</span><span class="env-title">（磁石と測定の関係）</span></p>
+<div class="env thm" data-num="23" id="prop:magnet"><p class="env-head"><span class="env-name">命題 23</span><span class="env-title">（磁石と測定の関係）</span></p>
 <p> 観測量 <span class="math inline">\((P_+,P_-)\)</span> に対応する磁石 <span class="math inline">\(V\)</span> は内積を保つ。また、<span class="math inline">\(V\psi\)</span> に対して位置が <span class="math inline">\(u_+\)</span> か <span class="math inline">\(u_-\)</span> かを測定すると、位置が <span class="math inline">\(u_\pm\)</span> となる確率は <span class="math inline">\(\|P_\pm\psi\|^2\)</span>、その後の状態は <span class="math inline">\([P_\pm\psi\otimes u_\pm]\)</span> である。</p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> <span class="math inline">\(u_+\)</span> と <span class="math inline">\(u_-\)</span> は正規直交なので、<span class="math inline">\(\langle V\varphi,V\psi\rangle=\langle P_+\varphi,P_+\psi\rangle+\langle P_-\varphi,P_-\psi\rangle=\langle\varphi,\psi\rangle\)</span> である。位置の測定は、<span class="math inline">\(\mathcal{H}\otimes\mathcal{K}=(\mathcal{H}\otimes u_+)\oplus(\mathcal{H}\otimes u_-)\)</span> という分解による測定であり、<span class="math inline">\(V\psi\)</span> の各成分は <span class="math inline">\(P_\pm\psi\otimes u_\pm\)</span> である。 ◻</p>
 </div>
-<div class="env ex" data-num="23"><p class="env-head"><span class="env-name">解釈 23</span><span class="env-title">（測定は、磁石と位置の測定を合わせたもの）</span></p>
+<div class="env ex" data-num="24"><p class="env-head"><span class="env-name">解釈 24</span><span class="env-title">（測定は、磁石と位置の測定を合わせたもの）</span></p>
 <p>磁石はスピン、すなわち <span class="math inline">\(\mathcal{H}\)</span> の状態と、位置とを結びつける。磁石を通した後に位置を測れば、スピンを測定したことになる。磁石を通しただけでは測定ではなく、状態は二つの成分の和 <span class="math inline">\(V\psi\)</span> に確定的に変わる。そこから合流させれば、<span class="math inline">\(V^{-1}V\psi=\psi\)</span> なので、もとの状態に戻る。</p>
 </div>
 

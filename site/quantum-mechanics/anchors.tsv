@@ -1,7 +1,7 @@
 def:direction	sec-rotation.html
 def:magnet	sec-translation.html
 def:measurement	sec-translation.html
-def:moment	sec-rotation.html
+def:momentum	sec-particles.html
 def:observable	sec-translation.html
 def:pauli	sec-translation.html
 def:shell	sec-silver.html
@@ -10,6 +10,7 @@ def:spin	sec-rotation.html
 def:state	sec-translation.html
 int:orbital	sec-silver.html
 prop:angle	sec-rotation.html
+prop:boost	sec-particles.html
 prop:certain	sec-theorems.html
 prop:closed	sec-silver.html
 prop:cover	sec-rotation.html
@@ -18,15 +19,16 @@ prop:four	sec-back.html
 prop:lie	sec-rotation.html
 prop:linear	sec-theorems.html
 prop:magnet	sec-theorems.html
-prop:moment	sec-rotation.html
-prop:moment-half	sec-rotation.html
-prop:moment-higher	sec-rotation.html
+prop:particle	sec-particles.html
 prop:probability	sec-theorems.html
 prop:product	sec-rotation.html
+prop:schrodinger	sec-time.html
 prop:sequential	sec-theorems.html
+prop:stone	sec-time.html
 prop:table	sec-theorems.html
 prop:two	sec-theorems.html
 prop:unique	sec-rotation.html
+prop:wave	sec-time.html
 sec:back	sec-back.html
 sec:classical	sec-classical.html
 sec:particles	sec-particles.html
@@ -34,4 +36,6 @@ sec:phenomenon	sec-phenomenon.html
 sec:rotation	sec-rotation.html
 sec:silver	sec-silver.html
 sec:theorems	sec-theorems.html
+sec:time	sec-time.html
 sec:translation	sec-translation.html
+thm:svn	sec-particles.html

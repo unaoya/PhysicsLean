@@ -3,7 +3,7 @@
 <title>3 数学への翻訳 — 量子力学</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">量子力学</a><ol><li><a href="sec-phenomenon.html" class=""><span class="no">1</span>現象：Stern–Gerlach の実験</a></li><li><a href="sec-classical.html" class=""><span class="no">2</span>古典的な説明ではうまくいかないこと</a></li><li><a href="sec-translation.html" class="cur"><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-theorems.html" class=""><span class="no">4</span>数学として言えること</a></li><li><a href="sec-back.html" class=""><span class="no">5</span>現象に戻す</a></li><li><a href="sec-rotation.html" class=""><span class="no">6</span>全方向の観測量と回転</a></li><li><a href="sec-silver.html" class=""><span class="no">7</span>なぜ銀なのか</a></li><li><a href="sec-particles.html" class=""><span class="no">8</span>粒子の種類と時空の対称性</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">量子力学</a><ol><li><a href="sec-phenomenon.html" class=""><span class="no">1</span>現象：Stern–Gerlach の実験</a></li><li><a href="sec-classical.html" class=""><span class="no">2</span>古典的な説明ではうまくいかないこと</a></li><li><a href="sec-translation.html" class="cur"><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-theorems.html" class=""><span class="no">4</span>数学として言えること</a></li><li><a href="sec-back.html" class=""><span class="no">5</span>現象に戻す</a></li><li><a href="sec-rotation.html" class=""><span class="no">6</span>全方向の観測量と回転</a></li><li><a href="sec-silver.html" class=""><span class="no">7</span>なぜ銀なのか</a></li><li><a href="sec-particles.html" class=""><span class="no">8</span>位置とスピンはどこから来るか</a></li><li><a href="sec-time.html" class=""><span class="no">9</span>波としての粒子と時間発展</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a></div>
 <h1 id="sec:translation"><span class="secno" data-lv="0">3</span> 数学への翻訳</h1>
 <p><span class="anchor"></span></p>
@@ -37,12 +37,15 @@ M([\psi])=\|P_+\psi\|^2\,\delta_{(+,[P_+\psi])}+\|P_-\psi\|^2\,\delta_{(-,[P_-\p
 <div class="env ex" data-num="11"><p class="env-head"><span class="env-name">注意 11</span><span class="env-title">（位置の空間）</span></p>
 <p>位置の空間は、本来は <span class="math inline">\(L^2(\mathbb{R}^3)\)</span> である。必要なのは分かれた先の区別だけなので、互いに直交する 2 つのベクトルで代表させた。合流させずに磁石を続けるときは、磁石 1 個につき <span class="math inline">\(\mathcal{K}\)</span> を 1 つずつテンソルする。</p>
 </div>
-<div class="env def" data-num="12"><p class="env-head"><span class="env-name">定義 12</span><span class="env-title">（<span class="math inline">\(z\)</span>, <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> 方向の観測量）</span></p>
+<div class="env ex" data-num="12"><p class="env-head"><span class="env-name">注意 12</span><span class="env-title">（<span class="math inline">\(V\)</span> はユニタリではない）</span></p>
+<p>磁石を通る間の時間発展は、本当は <span class="math inline">\(\mathcal{H}\otimes L^2(\mathbb{R}^3)\)</span> の上のユニタリ作用素 <span class="math inline">\(U_{\mathrm{mag}}\)</span> で表される。<span class="math inline">\(V\)</span> は、磁石に入る前の位置の状態 <span class="math inline">\(\varphi_0\)</span> を固定して、<span class="math inline">\(V\psi=U_{\mathrm{mag}}(\psi\otimes\varphi_0)\)</span> としたものを近似的に表している。そのため、<span class="math inline">\(V\)</span> は内積を保つが、全射ではなく、ユニタリではない。合流も、本当は全体の空間のユニタリ作用素であり、<span class="math inline">\(V^{-1}\)</span> はそれを <span class="math inline">\(V\)</span> の像に制限したものにあたる。像の外で何が起こるかは、装置の作りによる。</p>
+</div>
+<div class="env def" data-num="13"><p class="env-head"><span class="env-name">定義 13</span><span class="env-title">（<span class="math inline">\(z\)</span>, <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> 方向の観測量）</span></p>
 <p><span class="anchor" id="def:pauli"></span> 三つの方向の観測量を、次のエルミート行列で表す。 <span class="math display">\[\sigma_z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\qquad
 \sigma_x=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\qquad
 \sigma_y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}.\]</span> これらをパウリ行列という。</p>
 </div>
-<div class="env ex" data-num="13"><p class="env-head"><span class="env-name">解釈 13</span><span class="env-title">（行列の選び方）</span></p>
+<div class="env ex" data-num="14"><p class="env-head"><span class="env-name">解釈 14</span><span class="env-title">（行列の選び方）</span></p>
 <p><span class="math inline">\([z]\)</span> で <span class="math inline">\(+\)</span> に出た状態を <span class="math inline">\(e_1\)</span> とする。<span class="math inline">\(\sigma_x\)</span> の固有ベクトル <span class="math inline">\((e_1\pm e_2)/\sqrt2\)</span> は、実験 B の「半分ずつ」に合うように選んだ。<span class="math inline">\(\sigma_y\)</span> も同じで、<span class="math inline">\(z\)</span> と <span class="math inline">\(x\)</span> のどちらに対しても半分ずつになる。<span class="math inline">\(e_2\)</span> の位相の取り方などの自由は残っており、その中で標準的なものを選んだ。一般の方向の観測量が、回転の作用から決まることは <a class="ref" href="sec-rotation.html#sec:rotation">6</a> 節で述べる。</p>
 </div>
 
