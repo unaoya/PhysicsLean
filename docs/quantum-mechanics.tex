@@ -106,7 +106,7 @@ E & $[x]$ で分け、止めも合流もさせず、それぞれを $[z]$ に通
 \section{数学への翻訳}\label{sec:translation}
 
 %% BLOCK id=WCRL kind=prose role=main topic=translation-policy basis=reading
-この節の定義は、証明するものではなく、現象をこのように表すという約束である。空間は $\mathcal{H}=\mathbb{C}^2$ とし、標準的なエルミート内積 $\langle\ ,\ \rangle$ を入れる。内積は第 2 の変数について線型とする。標準基底を $e_1,e_2$ と書く。何を測るか（観測量）、ビームを分けること（磁石）、結果を得ること（測定）を区別する。
+この節の定義は、証明するものではなく、現象をこのように表すという約束である。原子は空間の中を動くので、状態を完全に表すには位置も要る。しばらくは位置を省いて磁石としての状態だけを見ることにし、その空間を $\mathcal{H}=\mathbb{C}^2$ とする。位置も含めた空間は \ref{sec:particles} 節で扱う。$\mathcal{H}$ には標準的なエルミート内積 $\langle\ ,\ \rangle$ を入れる。内積は第 2 の変数について線型とする。標準基底を $e_1,e_2$ と書く。何を測るか（観測量）、ビームを分けること（磁石）、結果を得ること（測定）を区別する。
 %% END WCRL
 
 %% BLOCK id=W2EP kind=def topic=state basis=reading uses=WCRL
@@ -643,14 +643,18 @@ $R\in SO(3)$, $v,a\in\mathbb{R}^3$, $\tau\in\mathbb{R}$ による時空 $\mathbb
 \end{definition}
 %% END KC6P
 
-%% BLOCK id=E6HA kind=prose role=main topic=particle-assumptions basis=reading uses=KC6P,W2EP
-物理の仮定は、次の三つである。
+%% BLOCK id=07D7 kind=prose role=main topic=why-group-acts basis=reading uses=KC6P,W2EP
+この群が状態の空間に作用するのは、装置を動かせるからである。原子を用意する装置を $a$ だけずらして置けば、$a$ だけずれた状態が用意できる。向きを変えて置くこと、一定の速度で動かしながら使うこと、時間をずらして使うことも同じである。用意する装置と測定器を一緒に動かせば、結果の確率は変わらない。法則が場所や向きや時刻などによらないからである。したがって、この作用は確率を保つ。
+%% END 07D7
+
+%% BLOCK id=E6HA kind=prose role=main topic=particle-assumptions basis=reading uses=KC6P,W2EP,07D7
+そこで、物理の仮定として次の三つを置く。
 \begin{enumerate}
 \item 原子 1 個の状態は、あるヒルベルト空間 $\mathcal{H}$ の直線で表される。
 \item ガリレイ群が、確率を保って $\mathbb{P}(\mathcal{H})$ に連続に作用する。
 \item その作用は既約である。これを、1 個の粒子であることの表現とみなす。
 \end{enumerate}
-$\mathcal{H}$ がどのような空間かは、ここでは仮定しない。位置もスピンも、まだ現れていない。
+$\mathcal{H}$ がどのような空間かは、ここでは仮定しない。位置もスピンも、まだ現れていない。このうち、状態をヒルベルト空間の直線で表すことと、対称性が確率を保つことが、量子力学の枠組みからの仮定である。ガリレイ群を選ぶことは、時空についての仮定である。状態がベクトルではなく直線なので、次に見るように、作用には位相の自由が残る。
 %% END E6HA
 
 %% BLOCK id=DBH2 kind=prose role=main topic=galilei-relations basis=reading uses=E6HA,NE54
@@ -668,6 +672,16 @@ $T$, $B$, $\pi$, $W$ は、それぞれ単独では普通のユニタリ表現�
 $W_t$ は、群の元としては $\tau=-t$ にあたる。出来事を時間 $\tau$ だけ遅らせると、時刻 $0$ の状態は、もとの時刻 $-\tau$ の状態になるからである。
 \end{remark}
 %% END 8SP6
+
+%% BLOCK id=G8BC kind=interp role=main topic=shift-and-motion basis=hand-calc uses=DBH2,07D7
+\begin{interpretation}[ずらすことと、動くこと]
+$T_a$ は、原子が動くことではなく、$a$ だけずらして用意した状態を与える操作である。原子が実際に動くことを表すのは、時間の経過 $W_t$ である。二つは、関係式を書き直した
+\[
+W_tB_v=e^{-im_0t|v|^2/2\hbar}\,B_vT_{tv}W_t
+\]
+によって結びつく。速度を $v$ だけ変えてから時間 $t$ がたつと、速度を変えずに時間 $t$ がたった場合に比べて、速度が $v$ だけ違うほかに、位置が $tv$ だけずれている。
+\end{interpretation}
+%% END G8BC
 
 %% BLOCK id=UXCD kind=def topic=momentum basis=reading uses=DBH2
 \begin{definition}[運動量]\label{def:momentum}
@@ -743,6 +757,8 @@ $T_a$, $B_v$ と位相の全体は、$\mathbb{R}^3\times\mathbb{R}^3$ の $U(1)$
 
 %% BLOCK id=Y3XT kind=interp role=main topic=particle-back basis=reading uses=JEEQ,T32Q,NHU8,AVPZ
 \begin{interpretation}[現象に戻す]
+ここまでの話は、三つに分けられる。\textbf{仮定}は、状態の空間についての三つの物理の仮定である。\textbf{結論}は、命題 \ref{prop:particle} の空間と作用の形であり、数学として導かれる。\textbf{同定}は、結論に現れた数 $m_0$ を質量、$k/2$ をスピン、$E_0$ を静止しているときのエネルギーと読むことであり、再び物理である。
+
 位置とスピンは、仮定ではなく結論として現れた。スピンは、位置の回転 $\pi_0(R)$ では説明しきれない、残りの回転の作用である。無限小の作用で書けば、全体の角運動量は、位置の空間の角運動量とスピン角運動量の和になる。
 
 $k$ がいくつであるかは、対称性からは決まらず、実験で決める。銀の原子は $k=1$ である。銀の原子は多くの粒子からできているが、内部がエネルギーの最も低い状態にとどまる限り、一つの既約表現として扱える。その $k$ の値の由来が \ref{sec:silver} 節の内容である。磁石の写像 $V$ で使った空間 $\mathcal{K}$ は、この $L^2(\mathbb{R}^3)$ の中の、分かれた 2 本のビームに対応する 2 次元の部分空間を取り出したものである。
