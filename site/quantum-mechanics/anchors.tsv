@@ -1,1 +1,13 @@
-sec:first	sec-first.html
+def:device	sec-translation.html
+def:measurement	sec-translation.html
+def:pauli	sec-translation.html
+def:state	sec-translation.html
+prop:certain	sec-theorems.html
+prop:expectation	sec-theorems.html
+prop:probability	sec-theorems.html
+prop:table	sec-theorems.html
+prop:two	sec-theorems.html
+sec:classical	sec-classical.html
+sec:phenomenon	sec-phenomenon.html
+sec:theorems	sec-theorems.html
+sec:translation	sec-translation.html

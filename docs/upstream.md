@@ -14,3 +14,4 @@
 - 版を進めたら、この表のコミットを直す。
 - コードを写す時は、`ATTRIBUTION.md` に元の先・コミット・パスを書く。
 - `_upstream/physlib` の送り先（`origin`）は [unaoya/physlib](https://github.com/unaoya/physlib)、取り込み元（`upstream`）は本家。ビルドは `tools/physlib-build.command`。
+- Physlib に送る時は、先に `AI-POLICY.md`、`AGENTS.md`、`docs/ReviewGuidelines.md` を読む。AI の利用は認められているが、内容の保証、文献の確認、査読者とのやりとりは人が行う決まりである。

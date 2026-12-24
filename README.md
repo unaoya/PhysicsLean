@@ -4,7 +4,7 @@
 
 - [物理の Lean 形式化の調査](docs/physics-lean-survey.md)（2026-12-24）：Physlib と外部のリポジトリの分野別の状況、読むときの注意、取り組めそうなこと
 - [参照している外部のリポジトリ](docs/upstream.md)：`_upstream` に置いたクローンとコミット
-- [量子力学の公開ノート](docs/quantum-mechanics.tex)：枠だけで、本文は未定。PDF は `docs/` で `latexmk quantum-mechanics.tex`、HTML はルートで `sh tools/build_site.sh`
+- [量子力学の公開ノート](docs/quantum-mechanics.tex)：執筆中。最初の題材は Stern–Gerlach の実験と ℂ²。PDF は `docs/` で `latexmk quantum-mechanics.tex`、HTML はルートで `sh tools/build_site.sh`
 - [共同作業の手順](作業/運用.md)：作業の記録や下書きは手元だけに置き、このリポジトリには含めない
 - [Lean の設定](lean/README.md)：ひな形のまま（Lean・Mathlib v4.37.0-rc1）。まだビルドしていない
 

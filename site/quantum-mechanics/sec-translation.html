@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 数学への翻訳 — 量子力学</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">量子力学</a><ol><li><a href="sec-phenomenon.html" class=""><span class="no">1</span>現象：Stern–Gerlach の実験</a></li><li><a href="sec-classical.html" class=""><span class="no">2</span>古典的な説明ではうまくいかないこと</a></li><li><a href="sec-translation.html" class="cur"><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-theorems.html" class=""><span class="no">4</span>数学として言えること</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a></div>
+<h1 id="sec:translation"><span class="secno" data-lv="0">3</span> 数学への翻訳</h1>
+<p><span class="anchor"></span></p>
+<p>この節の定義は、証明するものではなく、現象をこのように表すという約束である。空間は <span class="math inline">\(\mathcal{H}=\mathbb{C}^2\)</span> とし、標準的なエルミート内積 <span class="math inline">\(\langle\ ,\ \rangle\)</span> を入れる。内積は第 2 の変数について線型とする。標準基底を <span class="math inline">\(e_1,e_2\)</span> と書く。</p>
+<div class="env def" data-num="3" id="def:state"><p class="env-head"><span class="env-name">定義 3</span><span class="env-title">（状態）</span></p>
+<p> 原子の状態を、<span class="math inline">\(\mathcal{H}\)</span> の中の直線、すなわち <span class="math inline">\(\mathbb{P}(\mathcal{H})\)</span> の点で表す。計算では、その直線を張る単位ベクトル <span class="math inline">\(\psi\)</span> を使う。</p>
+</div>
+<div class="env def" data-num="4" id="def:device"><p class="env-head"><span class="env-name">定義 4</span><span class="env-title">（装置）</span></p>
+<p> 結果が <span class="math inline">\(+\)</span> と <span class="math inline">\(-\)</span> の 2 つである装置を、直交直和分解 <span class="math inline">\(\mathcal{H}=L_+\oplus L_-\)</span> で表す。<span class="math inline">\(L_\pm\)</span> はどちらも 1 次元とする。<span class="math inline">\(L_\pm\)</span> への直交射影を <span class="math inline">\(P_\pm\)</span> とする。</p>
+</div>
+<div class="env def" data-num="5" id="def:measurement"><p class="env-head"><span class="env-name">定義 5</span><span class="env-title">（測定）</span></p>
+<p> 状態 <span class="math inline">\(\psi\)</span> の原子を装置 <span class="math inline">\(\mathcal{H}=L_+\oplus L_-\)</span> に通すと、確率 <span class="math inline">\(\|P_\pm\psi\|^2\)</span> で結果 <span class="math inline">\(\pm\)</span> が出る。結果が <span class="math inline">\(\pm\)</span> であった原子の状態は、<span class="math inline">\(P_\pm\psi\)</span> の張る直線になる。</p>
+</div>
+<div class="env ex" data-num="6"><p class="env-head"><span class="env-name">解釈 6</span><span class="env-title">（装置を表す三つの方法）</span></p>
+<p>装置を与えることは、直交直和分解 <span class="math inline">\(\mathcal{H}=L_+\oplus L_-\)</span>、直交射影の組 <span class="math inline">\((P_+,P_-)\)</span>、固有値が <span class="math inline">\(1\)</span> と <span class="math inline">\(-1\)</span> のエルミート行列 <span class="math inline">\(A=P_+-P_-\)</span> のどれを与えることとも同じである。<span class="math inline">\(L_\pm\)</span> は <span class="math inline">\(A\)</span> の固有値 <span class="math inline">\(\pm1\)</span> の固有空間である。</p>
+</div>
+<div class="env ex" data-num="7"><p class="env-head"><span class="env-name">注意 7</span><span class="env-title">（状態と装置の役割の違い）</span></p>
+<p>装置は <span class="math inline">\(\mathcal{H}\)</span> の元ではない。確率論でいえば、状態は確率測度、装置は確率変数にあたる。結果の分布は、状態だけでも装置だけでも決まらず、<strong>状態と装置の組</strong>に対して決まる。<span class="math inline">\(L_+\)</span> の元は、装置そのものではなく、その装置で確実に <span class="math inline">\(+\)</span> が出る状態である。</p>
+</div>
+<div class="env ex" data-num="8"><p class="env-head"><span class="env-name">注意 8</span><span class="env-title">（状態についての注意）</span></p>
+<p><span class="math inline">\(\psi\)</span> は、<span class="math inline">\(\mathbb{R}^3\)</span> のベクトル <span class="math inline">\(\mu\)</span> とは別のものである。また、<span class="math inline">\(\psi\)</span> は一般には <span class="math inline">\(L_+\)</span> にも <span class="math inline">\(L_-\)</span> にも入らず、両方の成分を持つ。どちらかに入るのは、測定の後である。</p>
+</div>
+<div class="env def" data-num="9"><p class="env-head"><span class="env-name">定義 9</span><span class="env-title">（<span class="math inline">\(z\)</span>, <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> 方向の装置）</span></p>
+<p><span class="anchor" id="def:pauli"></span> 三つの方向の装置を、次のエルミート行列で表す。 <span class="math display">\[\sigma_z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\qquad
+\sigma_x=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\qquad
+\sigma_y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}.\]</span> これらをパウリ行列という。</p>
+</div>
+<div class="env ex" data-num="10"><p class="env-head"><span class="env-name">解釈 10</span><span class="env-title">（行列の選び方）</span></p>
+<p><span class="math inline">\([z]\)</span> で <span class="math inline">\(+\)</span> に出た状態を <span class="math inline">\(e_1\)</span> とする。<span class="math inline">\([x]\)</span> の固有ベクトル <span class="math inline">\((e_1\pm e_2)/\sqrt2\)</span> は、実験 B の「半分ずつ」に合うように選んだ。<span class="math inline">\([y]\)</span> も同じで、<span class="math inline">\(z\)</span> と <span class="math inline">\(x\)</span> のどちらに対しても半分ずつになる。一般の方向の装置をどう決めるかは、まだ扱っていない。</p>
+</div>
+
+<div class="pager"><span><a href="sec-classical.html">← 2 古典的な説明ではうまくいかないこと</a></span><span><a href="sec-theorems.html">4 数学として言えること →</a></span></div></main></div></body></html>

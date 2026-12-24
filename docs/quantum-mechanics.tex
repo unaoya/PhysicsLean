@@ -1,4 +1,4 @@
-% 公開用のテキスト（空の枠）。docs/_template.tex を 2026-12-24 に写したもの。本文は未定。
+% 量子力学のノート。docs/_template.tex を 2026-12-24 に写したもの。
 % コンパイル：このフォルダで latexmk quantum-mechanics.tex
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage[haranoaji]{luatexja-preset}
@@ -42,7 +42,7 @@
 
 \title{量子力学}
 \author{}
-\date{2026-12-24（準備中）}
+\date{2026-12-24（執筆中）}
 
 % ブロックの id で引く参照（別の文書のブロックも引ける）。表は tools/block_tags.py brefs が作る（<文書>.brefs.tex）
 \makeatletter\DeclareRobustCommand{\bref}[1]{\@ifundefined{bref@#1}{\textbf{[??#1]}}{\@nameuse{bref@#1}}}\makeatother
@@ -53,14 +53,192 @@
 
 %% BLOCK id=P4ZN kind=box role=main topic=provenance basis=reading
 \begin{tcolorbox}[colback=white,colframe=gray]
-準備中である。本文はまだない。書き手の分担、AI の利用、確認した範囲は、本文とともにここに記す。
+物理の予備知識を仮定せず、数学の言葉で量子力学を整理する勉強用のノートである。現象を数学に翻訳し、数学として言えることを確かめ、それを現象に戻す、という順で書く。いまは、最初の題材について、数学として言えることまでを書いた。
+
+梅崎と Claude の対話をもとに、Claude が文章にした。命題と証明は Claude が計算して確かめたもので、梅崎の確認はこれからである。実験についての記述は、まだ文献と照らしていない。
 \end{tcolorbox}
 %% END P4ZN
 
-\section{準備中}\label{sec:first}
+\section{現象：Stern--Gerlach の実験}\label{sec:phenomenon}
 
-%% BLOCK id=DNR0 kind=prose role=main topic=intro basis=reading
-本文はこれから書く。
-%% END DNR0
+%% BLOCK id=H39T kind=prose role=main topic=sg-device basis=reading
+銀の原子は小さな磁石としてふるまう。磁石の向きと強さを表すベクトルを $\mu\in\mathbb{R}^3$ とする。炉から出した銀の原子のビームを、向きはほぼ $z$ 方向で、強さが高さとともに変わる磁場 $B_z\approx B_0+bz$ の中に通す。原子は $z$ 方向に $b\mu_z$ の力を受けて曲がるので、出てきた位置から $\mu_z$ が読み取れる。この装置を $[z]$ と書く。磁石をビームの軸のまわりに回せば、ほかの方向についての装置、たとえば $[x]$ が得られる。
+%% END H39T
+
+%% BLOCK id=BWLA kind=remark role=main topic=sg-force basis=hand-calc uses=H39T
+\begin{remark}[力が生じる理由]
+原子のエネルギーは $-\mu\cdot B$ なので、力はその勾配から決まり、磁場が一様なら $0$ である。原子を曲げるのは、磁場の強さではなく、場所による強さの違いである。
+\end{remark}
+%% END BWLA
+
+%% BLOCK id=APFQ kind=prose role=main topic=sg-results basis=reading uses=H39T
+結果は次のとおりである。ビームは連続的に広がらず、\textbf{2 本に分かれる}。装置をどの方向に向けても同じである。2 本のそれぞれを $+$ と $-$ と呼ぶ。片方のビームを壁でふさぎ、もう片方だけを次の装置に通すこともできる。最初の $[z]$ で $+$ に出た原子だけを使って、続けて測ると、次のようになる。
+%% END APFQ
+
+%% BLOCK id=VVPQ kind=table role=main topic=sg-sequence basis=reading uses=APFQ
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+ & $[z]$ で $+$ に出た後の手順 & 最後の結果 \\
+\midrule
+A & もう一度 $[z]$ に通す & すべて $+$ \\
+B & $[x]$ に通す & $+$ と $-$ が半分ずつ \\
+C & $[x]$ に通し、$+$ の側だけを $[z]$ に通す & $+$ と $-$ が半分ずつ \\
+D & $[x]$ で分け、どちらもふさがずに合流させて、$[z]$ に通す & すべて $+$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+%% END VVPQ
+
+%% BLOCK id=J5WJ kind=remark role=main topic=sg-idealization basis=reading uses=VVPQ
+\begin{remark}[理想化]
+実際の跡には幅があるが、間が埋まらずに 2 つに分かれる。A から D は理想化した形で述べた。
+\end{remark}
+%% END J5WJ
+
+\section{古典的な説明ではうまくいかないこと}\label{sec:classical}
+
+%% BLOCK id=J7CJ kind=prose role=main topic=classical-failure basis=hand-calc uses=APFQ,VVPQ
+原子が決まったベクトル $\mu$ を持ち、その向きがばらばらなら、$\mu_z$ は連続的に分布し、ビームは帯状に広がるはずである。また、D で原子が $[x]$ の $+$ と $-$ のどちらかの道を通り、ほかの道が開いているかどうかに影響されないとすると、最後に $-$ となる確率は、道ごとの確率の和 $\frac12\cdot\frac12+\frac12\cdot\frac12=\frac12$ になるはずである。どちらも実際と合わない。
+%% END J7CJ
+
+\section{数学への翻訳}\label{sec:translation}
+
+%% BLOCK id=WCRL kind=prose role=main topic=translation-policy basis=reading
+この節の定義は、証明するものではなく、現象をこのように表すという約束である。空間は $\mathcal{H}=\mathbb{C}^2$ とし、標準的なエルミート内積 $\langle\ ,\ \rangle$ を入れる。内積は第 2 の変数について線型とする。標準基底を $e_1,e_2$ と書く。
+%% END WCRL
+
+%% BLOCK id=W2EP kind=def topic=state basis=reading uses=WCRL
+\begin{definition}[状態]\label{def:state}
+原子の状態を、$\mathcal{H}$ の中の直線、すなわち $\mathbb{P}(\mathcal{H})$ の点で表す。計算では、その直線を張る単位ベクトル $\psi$ を使う。
+\end{definition}
+%% END W2EP
+
+%% BLOCK id=HNF5 kind=def topic=device basis=reading uses=WCRL
+\begin{definition}[装置]\label{def:device}
+結果が $+$ と $-$ の 2 つである装置を、直交直和分解 $\mathcal{H}=L_+\oplus L_-$ で表す。$L_\pm$ はどちらも 1 次元とする。$L_\pm$ への直交射影を $P_\pm$ とする。
+\end{definition}
+%% END HNF5
+
+%% BLOCK id=CMX8 kind=def topic=measurement basis=reading uses=W2EP,HNF5
+\begin{definition}[測定]\label{def:measurement}
+状態 $\psi$ の原子を装置 $\mathcal{H}=L_+\oplus L_-$ に通すと、確率 $\|P_\pm\psi\|^2$ で結果 $\pm$ が出る。結果が $\pm$ であった原子の状態は、$P_\pm\psi$ の張る直線になる。
+\end{definition}
+%% END CMX8
+
+%% BLOCK id=5FMT kind=interp role=main topic=device-data basis=hand-calc uses=HNF5
+\begin{interpretation}[装置を表す三つの方法]
+装置を与えることは、直交直和分解 $\mathcal{H}=L_+\oplus L_-$、直交射影の組 $(P_+,P_-)$、固有値が $1$ と $-1$ のエルミート行列 $A=P_+-P_-$ のどれを与えることとも同じである。$L_\pm$ は $A$ の固有値 $\pm1$ の固有空間である。
+\end{interpretation}
+%% END 5FMT
+
+%% BLOCK id=Q9P4 kind=remark role=main topic=probability-analogy basis=reading uses=W2EP,HNF5,CMX8
+\begin{remark}[状態と装置の役割の違い]
+装置は $\mathcal{H}$ の元ではない。確率論でいえば、状態は確率測度、装置は確率変数にあたる。結果の分布は、状態だけでも装置だけでも決まらず、\textbf{状態と装置の組}に対して決まる。$L_+$ の元は、装置そのものではなく、その装置で確実に $+$ が出る状態である。
+\end{remark}
+%% END Q9P4
+
+%% BLOCK id=ZKA4 kind=remark role=main topic=state-not-vector basis=reading uses=W2EP,CMX8
+\begin{remark}[状態についての注意]
+$\psi$ は、$\mathbb{R}^3$ のベクトル $\mu$ とは別のものである。また、$\psi$ は一般には $L_+$ にも $L_-$ にも入らず、両方の成分を持つ。どちらかに入るのは、測定の後である。
+\end{remark}
+%% END ZKA4
+
+%% BLOCK id=SEW8 kind=def topic=pauli basis=reading uses=HNF5
+\begin{definition}[$z$, $x$, $y$ 方向の装置]\label{def:pauli}
+三つの方向の装置を、次のエルミート行列で表す。
+\[
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}.
+\]
+これらをパウリ行列という。
+\end{definition}
+%% END SEW8
+
+%% BLOCK id=9XWS kind=interp role=main topic=pauli-choice basis=hand-calc uses=SEW8,VVPQ
+\begin{interpretation}[行列の選び方]
+$[z]$ で $+$ に出た状態を $e_1$ とする。$[x]$ の固有ベクトル $(e_1\pm e_2)/\sqrt2$ は、実験 B の「半分ずつ」に合うように選んだ。$[y]$ も同じで、$z$ と $x$ のどちらに対しても半分ずつになる。一般の方向の装置をどう決めるかは、まだ扱っていない。
+\end{interpretation}
+%% END 9XWS
+
+\section{数学として言えること}\label{sec:theorems}
+
+%% BLOCK id=TWJB kind=thm topic=probability-welldefined basis=hand-calc uses=CMX8
+\begin{proposition}[確率が定まること]\label{prop:probability}
+単位ベクトル $\psi$ に対して $\|P_+\psi\|^2+\|P_-\psi\|^2=1$ が成り立つ。それぞれの値は、$\psi$ の張る直線だけで決まる。
+\end{proposition}
+%% END TWJB
+
+%% BLOCK id=UEZN kind=proof topic=probability-welldefined basis=hand-calc uses=TWJB
+\begin{proof}
+$\psi=P_+\psi+P_-\psi$ は直交する分解なので、前半は三平方の定理である。同じ直線を張る単位ベクトルは絶対値 $1$ の定数倍だけ違い、$\|P_\pm\psi\|$ はそれで変わらない。
+\end{proof}
+%% END UEZN
+
+%% BLOCK id=NUWH kind=thm topic=certain-result basis=hand-calc uses=CMX8,SEW8
+\begin{proposition}[結果が確実に決まる状態]\label{prop:certain}
+状態 $\psi$ で結果が確実に $\pm$ となるのは、$\psi\in L_\pm$ のとき、かつそのときに限る。特に、$[x]$, $[y]$, $[z]$ のうち二つ以上の結果が確実に決まる状態は存在しない。
+\end{proposition}
+%% END NUWH
+
+%% BLOCK id=EM8A kind=proof topic=certain-result basis=hand-calc uses=NUWH
+\begin{proof}
+$\|P_\pm\psi\|=1=\|\psi\|$ は $P_\pm\psi=\psi$ と同値である。後半は、三つのパウリ行列の固有空間である 6 本の直線、すなわち $e_1$, $e_2$, $e_1\pm e_2$, $e_1\pm ie_2$ の張る直線が、互いに異なることから従う。
+\end{proof}
+%% END EM8A
+
+%% BLOCK id=NE8S kind=thm topic=two-outcomes basis=hand-calc
+\begin{proposition}[結果は高々 2 個]\label{prop:two}
+$\mathcal{H}=\mathbb{C}^2$ 上のエルミート行列 $A$ は、スカラー行列であるか、異なる実数 $a_1,a_2$ と 1 次元の部分空間への直交射影 $P_1,P_2$ によって $A=a_1P_1+a_2P_2$, $P_1+P_2=1$ と書ける。
+\end{proposition}
+%% END NE8S
+
+%% BLOCK id=E3JY kind=proof topic=two-outcomes basis=hand-calc uses=NE8S
+\begin{proof}
+エルミート行列は、実数の固有値を持ち、ユニタリ行列で対角化される。二つの固有値が等しければスカラー行列、異なれば固有空間への直交射影を $P_1,P_2$ とすればよい。
+\end{proof}
+%% END E3JY
+
+%% BLOCK id=CS8Y kind=interp role=main topic=eigenvalue-label basis=reading uses=NE8S,HNF5
+\begin{interpretation}[固有値の意味]
+固有値は測定結果の値を表す。確率を決めるのは固有空間への分解のほうであり、$\pm1$ は二つの結果に付けた目盛りである。スカラー行列は、どの状態でも同じ値が出る装置にあたる。2 本に分かれるという実験結果は、$\mathcal{H}$ が 2 次元であることに対応している。
+\end{interpretation}
+%% END CS8Y
+
+%% BLOCK id=5S3W kind=thm topic=probability-table basis=hand-calc uses=CMX8,SEW8
+\begin{proposition}[三つの方向の確率]\label{prop:table}
+$\psi=ae_1+be_2$, $|a|^2+|b|^2=1$ とする。各装置で $+$ が出る確率は次のとおりである。
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+装置 & $L_\pm$ を張るベクトル & $+$ の確率 \\
+\midrule
+$[z]$ & $e_1,\ e_2$ & $|a|^2$ \\
+$[x]$ & $(e_1\pm e_2)/\sqrt2$ & $|a+b|^2/2$ \\
+$[y]$ & $(e_1\pm ie_2)/\sqrt2$ & $|a-ib|^2/2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+%% END 5S3W
+
+%% BLOCK id=2PH7 kind=proof topic=probability-table basis=hand-calc uses=5S3W
+\begin{proof}
+$L_+$ を張る単位ベクトルを $f$ とすると $P_+\psi=\langle f,\psi\rangle f$ なので、確率は $|\langle f,\psi\rangle|^2$ である。内積が第 1 の変数について共役線型であることに注意して計算すればよい。
+\end{proof}
+%% END 2PH7
+
+%% BLOCK id=U857 kind=thm topic=expectation basis=hand-calc uses=CMX8,5FMT
+\begin{proposition}[期待値]\label{prop:expectation}
+装置を $A=P_+-P_-$ で表し、結果を $\pm1$ とみなすと、状態 $\psi$ での期待値は $\langle\psi,A\psi\rangle$ である。
+\end{proposition}
+%% END U857
+
+%% BLOCK id=8WLK kind=proof topic=expectation basis=hand-calc uses=U857
+\begin{proof}
+$P_\pm$ は直交射影なので $\|P_\pm\psi\|^2=\langle\psi,P_\pm\psi\rangle$ であり、$\|P_+\psi\|^2-\|P_-\psi\|^2=\langle\psi,(P_+-P_-)\psi\rangle$ となる。
+\end{proof}
+%% END 8WLK
 
 \end{document}
