@@ -1,0 +1,42 @@
+.DS_Store
+__pycache__/
+# TeX の途中ファイル（latexmk は docs/.build/ に出して、終わったら消す）
+docs/.build/
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc
+docs/*.fls
+docs/*.fdb_latexmk
+docs/*.synctex.gz
+# ひな形から作った PDF は公開しない
+docs/_template.pdf
+# 公開しない作業の記録
+private/
+# Lean のビルドの成果物
+lean/.lake/
+# 手元の設定、語彙、道具の調整記録、配信用の一時フォルダ
+CLAUDE.md
+tools/PROVENANCE.md
+docs/doc-topics.tsv
+.vscode/
+_site/
+
+# BEGIN local research
+# 共同作業の中身は同じ Mac 上だけで共有する。共通の手順と空のひな形だけを許可。
+/作業/*
+!/作業/運用.md
+!/作業/ひな形/
+/作業/ひな形/*
+!/作業/ひな形/README.md
+!/作業/ひな形/連絡帳.md
+!/作業/ひな形/作業一覧.md
+!/作業/ひな形/議題.md
+!/作業/ひな形/個別の記録.md
+!/作業/ひな形/まとめ.md
+!/作業/ひな形/数学の問い.md
+!/作業/ひな形/共同対話.md
+# 移行前の場所に書き込まれた記録も保護する。
+/docs/drafts/
+/animations/依頼.md
+# END local research

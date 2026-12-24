@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>共同作業のダッシュボード</title>
+<style>
+:root{--ink:#173936;--muted:#516965;--line:#d8e2dd;--paper:#fff;--teal:#006753;--warm:#9b491c}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f5f7f3;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;overflow-wrap:anywhere}
+header{background:#113d37;color:white;padding:23px 0 62px}.wrap,main{width:min(1160px,93%);margin:auto}.row,.head,.tools,nav,.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.head,.foot{justify-content:space-between}h1{font-size:clamp(24px,4vw,34px);font-weight:650;letter-spacing:.04em;margin:16px 0 3px}header p{color:#c3e2d9;margin:0;font-size:14px}
+.brand{display:flex;gap:11px;align-items:center;letter-spacing:.11em;font-weight:600;font-size:13px}#clock{font-size:12px;color:#bef2dd;font-variant-numeric:tabular-nums}
+main{margin-top:-38px;padding-bottom:60px}button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 13px;min-height:42px;max-width:100%}button,summary,select{cursor:pointer}button:hover,summary:hover{background:#e7f3ed}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #37b495;outline-offset:2px}
+#people{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}#people button{padding:17px 19px;text-align:left;border-radius:16px;box-shadow:0 4px 14px #1d493009;min-width:0}#people button.on{box-shadow:inset 0 0 0 2px var(--teal)}.role{display:flex;align-items:center;gap:9px;font-weight:650;font-size:16px}.mark{width:10px;height:10px;border-radius:50%;background:#0c8471;display:inline-block}.chat{background:#d97849}.claude-code{background:#6660a5}.counts{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px}.counts b{font-size:26px;font-weight:550;line-height:1.3;margin-right:6px}.counts span,.hint,.muted,.foot{color:var(--muted);font-size:13px}.urgent{color:var(--warm)}.notice{padding:11px 14px;background:#fff2dd;color:#803f14;border-radius:10px;margin-top:12px}
+nav{margin:21px 0 14px;gap:18px;border-bottom:1px solid var(--line)}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;font-weight:600;padding:10px 4px;color:var(--muted)}nav .on{border-color:var(--teal);color:var(--teal)}nav span{font-weight:500;font-size:13px;margin-left:6px}
+.tools{gap:8px}.tools input{flex:1;min-width:160px}.hint{margin:12px 0}#list{display:grid;gap:9px}details{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}summary{list-style:none;display:grid;grid-template-columns:68px minmax(0,1fr) 156px 144px 14px;align-items:center;gap:16px;padding:16px 19px}summary::-webkit-details-marker{display:none}summary:after{content:"＋";color:var(--teal)}details[open]>summary:after{content:"−"}details[open]>summary{background:#eef6f0}
+strong{font-size:15px;line-height:1.6}small{display:block;color:var(--muted);font-size:13px;line-height:1.65;margin-top:4px}.id{font:600 14px/1.5 ui-monospace,monospace;color:#42655e}.state{display:inline-block;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:600;background:#ddf3eb;color:#00624c}.pending{color:#884013;background:#ffebd7}.quiet{color:#536563;background:#eff2ef}.who{font-size:14px;font-weight:600}.who i{margin-right:7px}.detail{padding:17px 24px;border-top:1px solid var(--line)}.detail p{margin:3px 0 14px}.detail button{display:block;font-size:14px;text-align:left;margin-top:7px;width:100%}.body{white-space:pre-wrap;line-height:1.9;max-width:84ch}.message summary{grid-template-columns:105px minmax(0,1fr) 195px 14px}.translation summary{grid-template-columns:170px minmax(0,1fr) 145px 14px}.foot{margin-top:26px;gap:6px}#busy{font-size:13px;color:var(--muted);margin-top:15px}.mini{font-size:13px;color:var(--teal)}.empty{padding:38px;text-align:center;color:var(--muted);background:white;border-radius:10px}.detail h3{font-size:14px;margin:18px 0 7px}.line{padding:8px 0;border-bottom:1px solid var(--line)}.bar{height:8px;display:flex;border-radius:8px;overflow:hidden;margin:15px 0 7px}.bar i{display:block}
+@media(max-width:810px){summary,.message summary,.translation summary{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:13px 15px}summary:after{display:none}.title{grid-area:2/1/3/-1}.who{grid-column:1/-1}.state{font-size:12px}.detail{padding:14px}.counts{gap:8px}.counts b{font-size:21px}#people{gap:7px}#people button{padding:12px}.role{font-size:14px}}
+@media(max-width:560px){.wrap,main{width:94%}header{padding-top:14px}h1{margin-top:9px}#people{grid-template-columns:1fr;gap:4px}#people button{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:9px}.counts{margin:0;gap:12px}.counts b{font-size:17px;margin-right:3px}.counts span{font-size:12px}nav{gap:12px;margin-top:12px}nav button{font-size:14px;padding:8px 2px}nav span{margin-left:4px}.tools input{flex-basis:100%}select{flex:1;font-size:13px;min-width:0;padding:7px}.head{gap:4px}.foot{display:block}.tools button{font-size:13px}.message .id{font-size:12px}}
+.detail button{overflow-wrap:anywhere;max-width:100%}
+@media(max-width:560px){nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}nav button{text-align:center}}
+</style></head>
+<body><header><div class="wrap"><div class="head"><div class="brand"><svg width="33" height="28" viewBox="0 0 36 30" aria-hidden="true"><path d="M6 23L18 6L30 23Z" fill="none" stroke="#9ecbc0" stroke-width="2"/><circle cx="6" cy="23" r="5" fill="#8fe1cb"/><circle cx="18" cy="6" r="5" fill="#ffba86"/><circle cx="30" cy="23" r="5" fill="#beb8ff"/></svg>共同作業</div><div id="clock" role="status"></div></div>
+<h1>今、誰の手番？</h1><p>担当を選ぶと、その人の仕事と届いた連絡を絞り込めます。</p></div></header>
+<main><div id="people"></div><div id="notice"></div><div id="busy"></div><nav id="nav" aria-label="表示の切替"></nav>
+<div class="tools"><input id="search" type="search" placeholder="課題番号・依頼番号・題名・キーワードで検索" aria-label="検索"><select id="person" aria-label="担当"></select><select id="filter" aria-label="状態"></select><button id="clear">解除</button></div>
+<div id="info" class="hint"></div><div id="list"></div><div class="foot"><span>この Mac のみ　·　開いても既読や承認はつきません。</span><span id="mode"></span></div></main>
+<script>
+let D=/*STATE*/null;
+const $=s=>document.getElementById(s),live=location.protocol==='http:',esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const name=k=>esc(D.names[k]||k),people=['codex','chat','claude-code'],dot=k=>'<i class="mark '+(people.includes(k)?k:'')+'"></i>';
+const opts=arr=>arr.map(([k,s])=>'<option value="'+esc(k)+'">'+esc(s)+'</option>').join('');
+let tab=location.hash==='#issues'?'issues':'tasks',user='',filter='',units=[],openSet=new Set();
+const date=p=>p.time.slice(4,6)+'/'+p.time.slice(6,8)+' '+p.time.slice(9,11)+':'+p.time.slice(11,13);
+const badge=(s,w=false,quiet=false)=>'<span class="state '+(quiet?'quiet':w?'pending':'')+'">'+esc(s)+'</span>';
+const link=p=>'<button data-msg="'+esc(p.key)+'">'+date(p)+'　'+name(p.sender)+' → '+name(p.target)+'　'+esc(p.title)+'</button>';
+const byKey=k=>D.posts.find(p=>p.key===k);
+const unread=t=>t.replies.filter(k=>byKey(k).unread.length).length;
+const nRegistered=t=>t.units.filter(k=>D.units[k]?.state==='確認済み').length;
+const issues=()=>D.issues||[];
+const jump=(id,title)=>'<button data-jump="'+esc(id)+'">'+esc(id)+'　'+esc(title)+' →</button>';
+function issue(i){
+ const progress=i.ids.length?'依頼完了 '+i.count+' / '+i.ids.length:'依頼なし';
+ const related=i.ids.map(id=>{
+   const t=D.tasks.find(t=>t.id===id);
+   return t?jump(id,t.title+'　'+t.state+(t.who==='-'?'':'・'+(D.names[t.who]||t.who))):'<p>'+esc(id)+' 未登録</p>';
+ }).join('');
+ return '<details id="'+i.id+'"><summary><span class="id">'+i.id+'</span><div class="title"><strong>'+esc(i.title)+'</strong><small>'+esc(i.category)+'　'+esc(i.date)+'</small></div><div>'+badge(i.state,i.state==='保留',i.state==='解決')+'</div><div class="who">'+progress+(i.check?'<small>解決を確認</small>':'')+'</div></summary>'+
+ '<div class="detail"><h3>解決を判断する目安</h3><p>'+esc(i.goal||'まだ決めていません')+'</p><h3>関連する依頼</h3>'+(related||'まだ作業を割り振っていません。')+
+ (i.note?'<h3>出典・確認の記録</h3><p>'+esc(i.note)+'</p>':'')+'</div></details>';
+}
+function task(t){
+ const n=unread(t),r=t.units.length,summary=t.action||t.title;
+ return '<details id="'+t.id+'"><summary><span class="id">'+t.id+'</span><div class="title"><strong>'+esc(summary)+'</strong><small>'+esc(t.action?t.title:t.route)+'</small></div><div>'+badge(t.state,/要|待ち|照合結果|返信/.test(t.state),t.done)+'<small>'+(r?'照合登録 '+nRegistered(t)+' / '+r+'　':'')+(n?'未読 '+n+'通':t.replies.length+'通')+'</small></div><div class="who">'+(t.who==='-'?'':dot(t.who)+' ')+name(t.who)+'</div></summary>'+
+ '<div class="detail"><div class="muted">'+esc(t.date)+'　'+esc(t.route)+'</div><p>'+esc(t.title)+'</p>'+
+ (t.issues?.length?'<h3>関連する課題</h3>'+issues().filter(i=>t.issues.includes(i.id)).map(i=>jump(i.id,i.title)).join(''):'')+
+ (r?'<button data-units="'+t.id+'">照合状況を見る　'+esc(t.units.join(' ・ '))+'</button>':'')+
+ (t.history.length?'<h3>進捗の記録</h3>'+t.history.map(h=>'<div class="line">'+date(byKey(h.key))+'　'+esc(h.state)+' → '+name(h.who)+'　'+esc(h.action)+'</div>').join(''):'')+
+ '<h3>関連する連絡</h3>'+(t.replies.length?t.replies.slice().reverse().map(k=>link(byKey(k))).join(''):'この依頼番号にひもづく投稿はありません。')+
+ '<h3>依頼表の記録</h3>'+esc(t.ref)+'</div></details>';
+}
+function msg(p){
+ const readers=p.read.map(name).join('、'),unread=p.unread.map(name).join('、');
+ return '<details class="message" id="'+esc(p.key)+'"><summary><span class="id">'+date(p)+'</span><div class="title"><strong>'+esc(p.title)+'</strong><small>'+name(p.sender)+' → '+name(p.target)+'　'+esc(p.ids.join('・'))+'</small></div><div>'+badge(unread?'未読　'+unread:'既読',!!unread)+'<small>返信 '+p.answers.length+'件</small></div></summary><div class="detail"><p class="mini">既読　'+(readers||'なし')+'　／　未読　'+(unread||'なし')+'</p><div class="body">'+esc(p.body)+'</div>'+(byKey(p.parent)?'<h3>元の連絡</h3>'+link(byKey(p.parent)):'')+(p.answers.length?'<h3>返信</h3>'+p.answers.map(k=>link(byKey(k))).join(''):'')+'</div></details>'
+}
+function unit([k,u]){
+ return '<details class="translation" id="unit-'+esc(k)+'"><summary><span class="id">'+esc(k)+'</span><div class="title">'+esc(u.title)+'</div><div>'+badge(u.state,u.state==='要再確認',u.state==='未訳')+'</div></summary><div class="detail">'+esc(u.errors.join(' ')||'自動照合の指摘なし')+'<p>日英の照合一覧で「'+esc(k)+'」を検索してください。</p></div></details>';
+}
+function render(){
+ $('clock').textContent=(live?'● 自動更新　':'保存時点　')+D.time;
+ $('people').innerHTML=people.map(k=>{
+ const n=D.posts.filter(p=>p.unread.includes(k)).length;
+ return '<button data-user="'+k+'" class="'+(user===k?'on':'')+'" aria-pressed="'+(user===k)+'"><span class="role">'+dot(k)+name(k)+'</span><span class="counts"><span><b>'+D.tasks.filter(t=>!t.done&&t.who===k).length+'</b>件担当</span><span><b class="'+(n?'urgent':'')+'">'+n+'</b>未読</span></span></button>'}).join('');
+ $('notice').innerHTML=D.problems.map(s=>'<div class="notice">'+esc(s)+'</div>').join('');
+ $('busy').innerHTML=D.active.map(a=>'<div>作業中　'+esc(a[0])+'　'+esc(a[1])+'　'+esc(a[3])+'〜</div>').join('');
+ const all=Object.entries(D.units),states=['要再確認','確認待ち','翻訳中','確認済み','未訳'];
+ $('nav').innerHTML=[['issues','課題一覧',issues().length],['tasks','依頼一覧',D.tasks.length],['posts','連絡帳',D.posts.length],['units','英訳照合',all.length]].map(([k,n,c])=>'<button data-tab="'+k+'" class="'+(k===tab?'on':'')+'">'+n+'<span>'+c+'</span></button>').join('');
+ $('person').hidden=tab==='units'||tab==='issues';$('person').innerHTML=opts([['',tab==='posts'?'全員宛を含むすべて':'全担当'],...Object.entries(D.names).filter(([k])=>k!=='all')]);$('person').value=user;
+ const filters=tab==='issues'?[['','全状態'],['todo','未解決'],['free','依頼なし'],['check','解決を確認'],...['未整理','検討中','保留','解決'].map(k=>[k,k])]:tab==='tasks'?[['','全状態'],['todo','未完了'],['new','未読あり'],['done','完了']]:tab==='posts'?[['','すべて'],['new','未読'],['answer','返信あり']]:[['','全状態'],...states.map(k=>[k,k])];
+ $('filter').innerHTML=opts(filters);$('filter').value=filter;
+ const text=$('search').value.trim().toLowerCase(),match=x=>JSON.stringify(x).toLowerCase().includes(text);
+ let rows,draw,info;
+ if(tab==='issues'){
+ rows=issues().filter(i=>match(i)&&(!filter||filter===i.state||(filter==='free'&&!i.ids.length)||(filter==='todo'&&i.state!=='解決')||(filter==='check'&&i.check)));
+ draw=issue;
+ info='課題は担当が決まる前から記録できます。関連する依頼がすべて完了しても、解決は別に確認します。';
+ }else if(tab==='tasks'){
+ rows=D.tasks.filter(t=>(!user||t.who===user)&&(!filter||(filter==='new'?unread(t):filter==='done'?t.done:!t.done))&&match(t));draw=task;
+ info='依頼を開くと関連する連絡が読めます。複数の依頼に関係する未読も、上の担当別集計では一通です。'
+ }else if(tab==='posts'){
+ rows=D.posts.filter(p=>(!user||p.read.includes(user)||p.unread.includes(user))&&(!filter||(filter==='new'?(user?p.unread.includes(user):p.unread.length):p.answers.length))&&match(p));draw=msg;
+ info='担当で絞ると、その人宛と全員宛の連絡が並びます。'
+ }else{
+ rows=all.filter(([k,u])=>(!units.length||units.includes(k))&&(!filter||filter===u.state)&&match([k,u])).sort((a,b)=>states.indexOf(a[1].state)-states.indexOf(b[1].state));draw=unit;
+ info=(units.length?'選択した依頼の対象　':'全体　')+states.map(k=>k+' '+all.filter(([id,u])=>(!units.length||units.includes(id))&&u.state===k).length).join('　')
+ }
+ $('info').textContent=rows.length+'件　'+info;
+ $('list').innerHTML=rows.map(draw).join('')||'<div class="empty">該当する項目はありません。</div>';
+ for(const k of openSet)if($(k))$(k).open=true;
+}
+function reset(){filter='';user='';units=[];$('search').value='';openSet.clear()}
+$('search').oninput=render;$('person').onchange=e=>{user=e.target.value;render()};$('filter').onchange=e=>{filter=e.target.value;render()};
+$('list').addEventListener('toggle',e=>{if(e.target.isConnected)e.target.open?openSet.add(e.target.id):openSet.delete(e.target.id)},true);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.jump){
+   reset();tab=d.jump.startsWith('I')?'issues':'tasks';openSet.add(d.jump);render();
+   const to=$(d.jump);if(to){to.querySelector('summary').focus();to.scrollIntoView({block:'center'})}return
+ }
+ if(d.msg||d.units){
+ reset();tab=d.msg?'posts':'units';if(d.units)units=D.tasks.find(t=>t.id===d.units).units;
+ render();if(d.msg)$(d.msg).open=true;$(d.msg||'nav').scrollIntoView({block:'start'});return
+ }
+ if(d.tab){const old=user;reset();tab=d.tab;if(tab!=='units'&&tab!=='issues')user=old}
+ if(d.user){const old=user;reset();user=old===d.user?'':d.user;if(tab==='units'||tab==='issues')tab='tasks'}
+ if(b.id==='clear')reset();render()
+});
+$('mode').textContent=live?'約 4 秒ごとに変更を確認':'自動更新は「作業一覧.command」から';
+render();
+if(live)setInterval(async()=>{try{
+ const r=await fetch('state',{cache:'no-store'});if(!r.ok)throw Error();
+ const next=await r.json();if(JSON.stringify(next)!==JSON.stringify(D)){D=next;render()}
+ $('clock').textContent='● 自動更新　'+D.time;
+}catch{$('clock').textContent='更新停止　最終取得 '+D.time}},4000)
+</script></body></html>

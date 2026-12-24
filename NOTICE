@@ -1,0 +1,13 @@
+PhysicsLean: a study of physics formalization in Lean
+Copyright 2026 Naoya Umezaki
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+tools/, docs/{sgkthm.sty,latexmkrc,_template.tex} and .github/workflows/pages.yml are copied, via the SPC4 and
+KodairaVanishing repositories, from the study/ folder of grh-lean (Copyright (c) 2026 Naoya Umezaki, Apache License, Version 2.0);
+most of them were modified. See ATTRIBUTION.md for the source commits and the list of modified files.
+
+lean/ depends on Lean 4 and Mathlib (Apache License, Version 2.0), pinned at the tag v4.37.0-rc1.
+If code from other projects is later copied into this repository, it will
+keep its copyright and license notices, modified files will be marked as such, and each copied file will be
+listed in ATTRIBUTION.md with the source repository and commit.

@@ -1,0 +1,18 @@
+# docs/ の TeX から PDF を作る設定。このフォルダで `latexmk` と打つと、@default_files の全部を作る。
+# 一つだけなら `latexmk <名前>.tex`。grh-lean の study/notes/latexmkrc を、SPC4・KodairaVanishing を経て写して直したもの（ATTRIBUTION.md）。
+#
+# TeX と PDF はこのフォルダの直下に置く。途中のファイル（.aux・.log・.toc など）は .build/ に出し、
+# PDF ができたら .build/ ごと消す。失敗した時は .build/ を残す（原因は .build/<名前>.log を見る）。
+
+$pdf_mode = 4;    # lualatex
+$lualatex = 'lualatex -interaction=nonstopmode -file-line-error %O %S';
+$aux_dir = '.build';
+$emulate_aux = 1;
+@default_files = ('quantum-mechanics.tex');   # 文書を足したら、ここに並べる（例：('<文書の名前>.tex')）
+
+END {
+    if ($? == 0 && !$cleanup_mode && -d $aux_dir) {
+        use File::Path qw(remove_tree);
+        remove_tree($aux_dir);
+    }
+}

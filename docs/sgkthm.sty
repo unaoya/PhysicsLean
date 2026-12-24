@@ -1,0 +1,86 @@
+% sgkthm.sty — 2026年の講座テキスト共通の定理環境
+% grh-lean の study/notes/sgkthm.sty を、直さずに写したもの（ATTRIBUTION.md）。
+%
+% 使い方：プリアンブルで \usepackage{sgkthm}。
+%   各講座の latexmkrc で TEXINPUTS に 2026年/common/ を加えてあるので、
+%   講座のディレクトリで latexmk を実行すれば読み込まれる。
+%   lualatex を直接実行するときは
+%     TEXINPUTS=../common//: lualatex …
+%   のように TEXINPUTS を指定する。
+%
+% 定義する環境（番号は「回.番号」で通し番号）：
+%   定理系（紺・太線）  theorem, proposition, lemma, corollary, fact*
+%   定義（青緑・太線）  definition
+%   演習（茶橙・太線）  exercise
+%   例など（灰・細線）  example, remark, question, observation
+%   解答の要点（薄橙・細線、小さい字）  answer
+% 環境は左に縦線を引くだけで、背景や囲み枠はない。ページをまたいでよい。
+% 証明（proof）には線を付けない。
+% 色と線の太さは下の \definecolor と \sgk@bar の行で変える。
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sgkthm}[2026/11/26 2026年講座テキスト共通の定理環境]
+\RequirePackage{amsthm}
+\RequirePackage{xcolor}
+\RequirePackage[most]{tcolorbox}
+
+%--- 色 ---
+\definecolor{thmcol}{RGB}{28,62,120}   % 定理・命題・補題・系・事実
+\definecolor{defcol}{RGB}{0,110,110}   % 定義
+\definecolor{excol}{RGB}{125,125,125}  % 例・注意・問い・観察
+\definecolor{exercol}{RGB}{170,85,20}  % 演習
+\definecolor{anscol}{RGB}{215,170,130} % 解答の要点
+
+%--- 見出しを線と同じ色にする（本文は立体） ---
+\newtheoremstyle{colthm}{0pt}{0pt}{\normalfont}{}{\bfseries\color{thmcol}}{.}{0.6em}{}
+\newtheoremstyle{coldef}{0pt}{0pt}{\normalfont}{}{\bfseries\color{defcol}}{.}{0.6em}{}
+\newtheoremstyle{colex}{0pt}{0pt}{\normalfont}{}{\bfseries\color{excol}}{.}{0.6em}{}
+\newtheoremstyle{colexer}{0pt}{0pt}{\normalfont}{}{\bfseries\color{exercol}}{.}{0.6em}{}
+
+\theoremstyle{coldef}
+\newtheorem{definition}{定義}[section]
+\theoremstyle{colex}
+\newtheorem{example}[definition]{例}
+\newtheorem{remark}[definition]{注意}
+\newtheorem{question}[definition]{問い}
+\newtheorem{observation}[definition]{観察}
+\theoremstyle{colexer}
+\newtheorem{exercise}[definition]{演習}
+\theoremstyle{colthm}
+\newtheorem{theorem}[definition]{定理}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem*{fact}{事実（証明は扱わない）}
+\theoremstyle{plain}
+\renewcommand{\proofname}{証明}
+% 番号は「第…回」を入れず「回.番号」
+\renewcommand{\thedefinition}{\arabic{section}.\arabic{definition}}
+
+\newenvironment{answer}{\par\noindent\small{\bfseries\color{exercol}解答の要点.}\ }{\par}
+
+%--- 左の縦線（背景・ほかの枠線なし、ページをまたいでよい） ---
+\tcbset{sgkbar/.style 2 args={blanker,breakable,
+  left=3.2mm,right=0pt,top=0.6mm,bottom=0.6mm,
+  before skip=0.9\baselineskip,after skip=0.9\baselineskip,
+  borderline west={#1}{0pt}{#2},
+  before upper=\sgk@nofloat}}
+% 枠の中では float は使えないので、figure/table をその場に置く版に置き換える
+% （例の中に \begin{figure}[H] を書いている箇所があるため）
+\newcommand{\sgk@nofloat}{%
+  \renewenvironment{figure}[1][]{\par\medskip\centering\def\@captype{figure}}{\par\medskip}%
+  \renewenvironment{table}[1][]{\par\medskip\centering\def\@captype{table}}{\par\medskip}}
+\newcommand{\sgk@bar}[3]{\tcolorboxenvironment{#1}{sgkbar={#3}{#2}}}
+\sgk@bar{theorem}{thmcol}{1.6pt}
+\sgk@bar{proposition}{thmcol}{1.6pt}
+\sgk@bar{lemma}{thmcol}{1.6pt}
+\sgk@bar{corollary}{thmcol}{1.6pt}
+\sgk@bar{fact}{thmcol}{1.6pt}
+\sgk@bar{definition}{defcol}{1.6pt}
+\sgk@bar{exercise}{exercol}{1.6pt}
+\sgk@bar{example}{excol}{0.8pt}
+\sgk@bar{remark}{excol}{0.8pt}
+\sgk@bar{question}{excol}{0.8pt}
+\sgk@bar{observation}{excol}{0.8pt}
+\sgk@bar{answer}{anscol}{0.8pt}
+
+\endinput

@@ -1,0 +1,46 @@
+# site/ の HTML と docs/ の PDF を GitHub Pages に公開する。grh-lean の .github/workflows/pages.yml を写して直したもの（ATTRIBUTION.md）。
+# サイトの中身：入口のページ（site/index.html。手で書く）、site/<文書>/（tools/build_site.sh が TeX から作る）、pdf/（docs の PDF）。
+# まだ使っていない：GitHub にリポジトリを作り、Settings → Pages で GitHub Actions を選んだ後に動く。
+name: Deploy PhysicsLean site to GitHub Pages
+
+on:
+  # 2026-12-15　新しいプロジェクトでは手動実行のみ。
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+# 二つの仕事に分ける（grh-lean で、アップロードの直後にデプロイすると失敗することがあった。2026-12-04）
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/pdf
+          cp -R site/. _site/
+          # 公開する PDF は、名前で指定する（下書き・ひな形は公開しない）。文書を足したら、ここに並べる
+          for f in quantum-mechanics; do cp "docs/$f.pdf" _site/pdf/; done
+          touch _site/.nojekyll
+          find _site -type f | sort
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

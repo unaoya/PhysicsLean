@@ -1,0 +1,78 @@
+% 2026-12-15　MathProjectTemplate で著者欄と見本を変更。
+% SPC4 の文書のひな形。新しい文書は、これを写して <名前>.tex にする（_template.tex そのものは公開しない）。
+% grh-lean の study/notes/endgame-grh.tex の前文から、Lean のコードに沿う部分を残して写し、直したもの（ATTRIBUTION.md）。
+% コンパイル：このフォルダで latexmk <名前>.tex
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,cd}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+% Lean の名前と場所（対応する宣言が在る時だけ使う。書き方の決まりの 3 節。公開していない）
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\src}[1]{{\small\textsf{\detokenize{#1}}}}
+\newcommand{\leanhead}[2]{\leavevmode\par\nobreak\vspace{-0.2\baselineskip}%
+  {\small\raggedright\noindent Lean の宣言：#1\par\nobreak
+  \def\leanheadtmp{#2}\ifx\leanheadtmp\empty\else\noindent Lean の場所：{\src{#2}}\par\fi}\nobreak\smallskip\noindent\ignorespaces}
+% 論文の中の場所（論文が正本。書き方の決まりの 3 節。公開していない）
+\newcommand{\paperref}[1]{{\small［論文 #1］}}
+% 本論文と [F] のほかの文献（巻末の参考文献の短い名前。書き方の決まりの 3 節。公開していない）
+\newcommand{\litref}[1]{{\small［#1］}}
+
+% 定理環境：すうがくぶんか講座の共通の様式（sgkthm.sty。このフォルダに写しを置いた）。番号は文書全体の通し
+\usepackage{sgkthm}
+\counterwithout{definition}{section}
+\renewcommand{\thedefinition}{\arabic{definition}}
+% 解釈：定理・定義のすぐ後に置く。人がどう考えるとよいかを書く
+\makeatletter
+\theoremstyle{colex}
+\newtheorem{interpretation}[definition]{解釈}
+\tcolorboxenvironment{interpretation}{sgkbar={0.8pt}{excol}}
+\theoremstyle{plain}
+\makeatother
+
+\title{（題）}
+\author{（書き手を記入）}
+\date{（作成日を記入）}
+
+% ブロックの id で引く参照（別の文書のブロックも引ける）。表は tools/block_tags.py brefs が作る（<文書>.brefs.tex）
+\makeatletter\DeclareRobustCommand{\bref}[1]{\@ifundefined{bref@#1}{\textbf{[??#1]}}{\@nameuse{bref@#1}}}\makeatother
+\makeatletter\DeclareRobustCommand{\brefs}[1]{\@ifundefined{brefs@#1}{\bref{#1}}{\@nameuse{brefs@#1}}}\makeatother
+\InputIfFileExists{\jobname.brefs.tex}{}{}
+\begin{document}
+\maketitle
+
+%% BLOCK id=TMP1 kind=box role=main topic=provenance basis=reading
+\begin{tcolorbox}[colback=white,colframe=gray]
+（書き手の分担、AI の利用、計算や証明を確認した範囲を記入する。）
+（出典とこの文書で加えた説明の違いを記す。）
+\end{tcolorbox}
+%% END TMP1
+
+\section{見本の節}\label{sec:sample}
+
+%% BLOCK id=TMP2 kind=def topic=sample basis=paper-statement
+\begin{definition}[見本の定義]\label{def:sample}
+\paperref{（出典と番号を記入）}
+（仮定、記号、定義を記入する。）
+\end{definition}
+%% END TMP2
+
+%% BLOCK id=TMP3 kind=interp role=main topic=sample uses=TMP2 basis=reading
+\begin{interpretation}[見本の解釈]
+定義~\ref{def:sample} の使い方を、具体例とともに記す。
+\end{interpretation}
+%% END TMP3
+
+\end{document}

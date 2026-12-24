@@ -1,0 +1,66 @@
+% 公開用のテキスト（空の枠）。docs/_template.tex を 2026-12-24 に写したもの。本文は未定。
+% コンパイル：このフォルダで latexmk quantum-mechanics.tex
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,cd}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+% Lean の名前と場所（対応する宣言が在る時だけ使う。書き方の決まりの 3 節。公開していない）
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\src}[1]{{\small\textsf{\detokenize{#1}}}}
+\newcommand{\leanhead}[2]{\leavevmode\par\nobreak\vspace{-0.2\baselineskip}%
+  {\small\raggedright\noindent Lean の宣言：#1\par\nobreak
+  \def\leanheadtmp{#2}\ifx\leanheadtmp\empty\else\noindent Lean の場所：{\src{#2}}\par\fi}\nobreak\smallskip\noindent\ignorespaces}
+% 論文の中の場所（論文が正本。書き方の決まりの 3 節。公開していない）
+\newcommand{\paperref}[1]{{\small［論文 #1］}}
+% 本論文と [F] のほかの文献（巻末の参考文献の短い名前。書き方の決まりの 3 節。公開していない）
+\newcommand{\litref}[1]{{\small［#1］}}
+
+% 定理環境：すうがくぶんか講座の共通の様式（sgkthm.sty。このフォルダに写しを置いた）。番号は文書全体の通し
+\usepackage{sgkthm}
+\counterwithout{definition}{section}
+\renewcommand{\thedefinition}{\arabic{definition}}
+% 解釈：定理・定義のすぐ後に置く。人がどう考えるとよいかを書く
+\makeatletter
+\theoremstyle{colex}
+\newtheorem{interpretation}[definition]{解釈}
+\tcolorboxenvironment{interpretation}{sgkbar={0.8pt}{excol}}
+\theoremstyle{plain}
+\makeatother
+
+\title{量子力学}
+\author{}
+\date{2026-12-24（準備中）}
+
+% ブロックの id で引く参照（別の文書のブロックも引ける）。表は tools/block_tags.py brefs が作る（<文書>.brefs.tex）
+\makeatletter\DeclareRobustCommand{\bref}[1]{\@ifundefined{bref@#1}{\textbf{[??#1]}}{\@nameuse{bref@#1}}}\makeatother
+\makeatletter\DeclareRobustCommand{\brefs}[1]{\@ifundefined{brefs@#1}{\bref{#1}}{\@nameuse{brefs@#1}}}\makeatother
+\InputIfFileExists{\jobname.brefs.tex}{}{}
+\begin{document}
+\maketitle
+
+%% BLOCK id=P4ZN kind=box role=main topic=provenance basis=reading
+\begin{tcolorbox}[colback=white,colframe=gray]
+準備中である。本文はまだない。書き手の分担、AI の利用、確認した範囲は、本文とともにここに記す。
+\end{tcolorbox}
+%% END P4ZN
+
+\section{準備中}\label{sec:first}
+
+%% BLOCK id=DNR0 kind=prose role=main topic=intro basis=reading
+本文はこれから書く。
+%% END DNR0
+
+\end{document}
