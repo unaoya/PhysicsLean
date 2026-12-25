@@ -1,31 +1,31 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>4 数学として言えること — 古典力学</title><link rel="stylesheet" href="style.css">
+<title>5 枠組みから言えること — 古典力学</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">古典力学</a><ol><li><a href="sec-overview.html" class=""><span class="no">1</span>全体の見取り図</a></li><li><a href="sec-cm-phenomenon.html" class=""><span class="no">2</span>現象</a></li><li><a href="sec-cm-translation.html" class=""><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-cm-theorems.html" class="cur"><span class="no">4</span>数学として言えること</a></li><li><a href="sec-cm-back.html" class=""><span class="no">5</span>現象に戻す</a></li><li><a href="sec-cm-forms.html" class=""><span class="no">6</span>三つの書き方</a></li><li><a href="sec-cm-quantum.html" class=""><span class="no">7</span>量子力学との対応</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">古典力学</a><ol><li><a href="sec-overview.html" class=""><span class="no">1</span>全体の見取り図</a></li><li><a href="sec-cm-phenomenon.html" class=""><span class="no">2</span>現象</a></li><li><a href="sec-cm-fall.html" class=""><span class="no">3</span>例：自由落下</a></li><li><a href="sec-cm-translation.html" class=""><span class="no">4</span>枠組み：数学への翻訳</a></li><li><a href="sec-cm-theorems.html" class="cur"><span class="no">5</span>枠組みから言えること</a></li><li><a href="sec-cm-back.html" class=""><span class="no">6</span>枠組みだけでは決まらないこと</a></li><li><a href="sec-cm-galilei.html" class=""><span class="no">7</span>対称性：ガリレイ群</a></li><li><a href="sec-cm-line.html" class=""><span class="no">8</span>直線の上の粒子</a></li><li><a href="sec-cm-space.html" class=""><span class="no">9</span>空間の中の粒子</a></li><li><a href="sec-cm-forms.html" class=""><span class="no">10</span>三つの書き方</a></li><li><a href="sec-cm-quantum.html" class=""><span class="no">11</span>量子力学との対応</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a></div>
-<h1 id="sec:cm-theorems"><span class="secno" data-lv="0">4</span> 数学として言えること</h1>
+<h1 id="sec:cm-theorems"><span class="secno" data-lv="0">5</span> 枠組みから言えること</h1>
 <p><span class="anchor"></span></p>
-<div class="env thm" data-num="4" id="prop:cm-hamilton"><p class="env-head"><span class="env-name">命題 4</span><span class="env-title">（ハミルトン方程式）</span></p>
+<div class="env thm" data-num="6" id="prop:cm-hamilton"><p class="env-head"><span class="env-name">命題 6</span><span class="env-title">（ハミルトン方程式）</span></p>
 <p> <span class="math inline">\(M=T^*\mathbb{R}^n\)</span> とし、位置 <span class="math inline">\(q=(q_1,\dots,q_n)\)</span> と余接ベクトル <span class="math inline">\(p=(p_1,\dots,p_n)\)</span> を座標とする。<span class="math inline">\(\omega=\sum_i dq_i\wedge dp_i\)</span> とすると、<span class="math inline">\(X_H\)</span> の流れは次の方程式で決まる。 <span class="math display">\[\dot q_i=\frac{\partial H}{\partial p_i},\qquad \dot p_i=-\frac{\partial H}{\partial q_i}\]</span></p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> <span class="math inline">\(X_H\)</span> の成分を <span class="math inline">\((\dot q,\dot p)\)</span> と書くと、<span class="math inline">\(\omega(X_H,\ \cdot\ )=\sum_i(\dot q_i\,dp_i-\dot p_i\,dq_i)\)</span> である。これを <span class="math inline">\(dH=\sum_i\bigl(\frac{\partial H}{\partial q_i}dq_i+\frac{\partial H}{\partial p_i}dp_i\bigr)\)</span> と比べればよい。 ◻</p>
 </div>
-<div class="env ex" data-num="5"><p class="env-head"><span class="env-name">注意 5</span><span class="env-title">（<span class="math inline">\(p\)</span> はまだ「質量 <span class="math inline">\(\times\)</span> 速度」ではない）</span></p>
+<div class="env ex" data-num="7"><p class="env-head"><span class="env-name">注意 7</span><span class="env-title">（<span class="math inline">\(p\)</span> はまだ「質量 <span class="math inline">\(\times\)</span> 速度」ではない）</span></p>
 <p>速度は <span class="math inline">\(\dot q=\partial H/\partial p\)</span> なので、<span class="math inline">\(p\)</span> と速度の関係は、<span class="math inline">\(H\)</span> を決めてはじめて決まる。<a class="ref" href="sec-cm-phenomenon.html#sec:cm-phenomenon">2</a> 節では、位置と速度で状態が決まると述べた。枠組みでは、位置と <span class="math inline">\(p\)</span> を使う。二つの言い方が対応するのは、各 <span class="math inline">\(q\)</span> で <span class="math inline">\(p\mapsto\partial H/\partial p\)</span> が一対一になるときである。</p>
 </div>
-<div class="env def" data-num="6"><p class="env-head"><span class="env-name">定義 6</span><span class="env-title">（ポアソン括弧）</span></p>
-<p><span class="anchor" id="def:cm-poisson"></span> 一般の <span class="math inline">\((M,\omega)\)</span> に戻る。関数 <span class="math inline">\(f\)</span> に対しても <span class="math inline">\(\omega(X_f,\ \cdot\ )=df\)</span> でベクトル場 <span class="math inline">\(X_f\)</span> を定め、 <span class="math display">\[\{f,g\}=\omega(X_f,X_g)=df(X_g)\]</span> とおく。<span class="math inline">\(T^*\mathbb{R}^n\)</span> では <span class="math display">\[\{f,g\}=\sum_i\Bigl(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i}-\frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\Bigr)\]</span> であり、特に <span class="math inline">\(\{q_i,p_j\}=\delta_{ij}\)</span> である。</p>
+<div class="env def" data-num="8"><p class="env-head"><span class="env-name">定義 8</span><span class="env-title">（ポアソン括弧）</span></p>
+<p><span class="anchor" id="def:cm-poisson"></span> 一般の <span class="math inline">\((M,\omega)\)</span> に戻る。関数 <span class="math inline">\(f\)</span> に対しても <span class="math inline">\(\omega(X_f,\ \cdot\ )=df\)</span> でベクトル場 <span class="math inline">\(X_f\)</span> を定め、 <span class="math display">\[\{f,u\}=\omega(X_f,X_u)=df(X_u)\]</span> とおく。<span class="math inline">\(T^*\mathbb{R}^n\)</span> では <span class="math display">\[\{f,u\}=\sum_i\Bigl(\frac{\partial f}{\partial q_i}\frac{\partial u}{\partial p_i}-\frac{\partial f}{\partial p_i}\frac{\partial u}{\partial q_i}\Bigr)\]</span> であり、特に <span class="math inline">\(\{q_i,p_j\}=\delta_{ij}\)</span> である。</p>
 </div>
-<div class="env thm" data-num="7" id="prop:cm-energy"><p class="env-head"><span class="env-name">命題 7</span><span class="env-title">（時間変化とエネルギーの保存）</span></p>
+<div class="env thm" data-num="9" id="prop:cm-energy"><p class="env-head"><span class="env-name">命題 9</span><span class="env-title">（時間変化とエネルギーの保存）</span></p>
 <p> 測れる量 <span class="math inline">\(f\)</span> の、時間発展に沿った変化は <span class="math display">\[\frac{df}{dt}=\{f,H\}\]</span> である。特に、<span class="math inline">\(H\)</span> の値は時間がたっても変わらない。</p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> <span class="math inline">\(X_H\)</span> の流れに沿った <span class="math inline">\(f\)</span> の微分は <span class="math inline">\(df(X_H)=\{f,H\}\)</span> である。<span class="math inline">\(\omega\)</span> は反対称なので <span class="math inline">\(\{H,H\}=0\)</span> である。 ◻</p>
 </div>
-<div class="env thm" data-num="8" id="prop:cm-noether"><p class="env-head"><span class="env-name">命題 8</span><span class="env-title">（対称性と保存量）</span></p>
+<div class="env thm" data-num="10" id="prop:cm-noether"><p class="env-head"><span class="env-name">命題 10</span><span class="env-title">（対称性と保存量）</span></p>
 <p> 関数 <span class="math inline">\(f\)</span> について、次の三つは同値である。</p>
 <ol>
 <li><p><span class="math inline">\(f\)</span> の値は、時間がたっても変わらない。</p></li>
@@ -34,22 +34,22 @@
 </ol>
 </div>
 <div class="proof">
-<p><em>Proof.</em> はじめの二つの同値は、命題 <a class="ref" href="#prop:cm-energy">7</a> による。<span class="math inline">\(X_f\)</span> の流れに沿った <span class="math inline">\(H\)</span> の変化は <span class="math inline">\(dH(X_f)=\{H,f\}=-\{f,H\}\)</span> なので、後の二つも同値である。 ◻</p>
+<p><em>Proof.</em> はじめの二つの同値は、命題 <a class="ref" href="#prop:cm-energy">9</a> による。<span class="math inline">\(X_f\)</span> の流れに沿った <span class="math inline">\(H\)</span> の変化は <span class="math inline">\(dH(X_f)=\{H,f\}=-\{f,H\}\)</span> なので、後の二つも同値である。 ◻</p>
 </div>
-<div class="env ex" data-num="9"><p class="env-head"><span class="env-name">解釈 9</span><span class="env-title">（ネーターの定理）</span></p>
-<p><span class="math inline">\(f\)</span> の生む流れが <span class="math inline">\(H\)</span> を変えないとき、その流れは法則の対称性である。命題は、対称性と、時間によらない量とが対応することを言っている。これは、ハミルトン形式で書いたネーターの定理である。次の対称性の層で使う。</p>
+<div class="env ex" data-num="11"><p class="env-head"><span class="env-name">解釈 11</span><span class="env-title">（ネーターの定理）</span></p>
+<p><span class="math inline">\(f\)</span> の生む流れが <span class="math inline">\(H\)</span> を変えないとき、その流れは法則の対称性である。命題は、対称性と、時間によらない量とが対応することを言っている。これは、ハミルトン形式で書いたネーターの定理である。解釈 <a class="ref" href="sec-cm-fall.html#int:cm-two-symmetries">2</a> で見た横方向の <span class="math inline">\(p_1,p_2\)</span> の保存は、その例である。</p>
 </div>
-<div class="env thm" data-num="10"><p class="env-head"><span class="env-name">命題 10</span><span class="env-title">（リウヴィルの定理）</span></p>
+<div class="env thm" data-num="12"><p class="env-head"><span class="env-name">命題 12</span><span class="env-title">（リウヴィルの定理）</span></p>
 <p><span class="anchor" id="prop:cm-liouville"></span> 時間発展は <span class="math inline">\(\omega\)</span> を保つ。したがって、<span class="math inline">\(\dim M=2n\)</span> とすると、体積の形式 <span class="math inline">\(\omega^n\)</span> も保つ。</p>
 </div>
 <div class="proof">
-<p><em>Proof.</em> 解釈 <a class="ref" href="sec-cm-translation.html#int:cm-why">2</a> の計算と <span class="math inline">\(d\omega=0\)</span> から、<span class="math inline">\(L_{X_H}\omega=0\)</span> である。 ◻</p>
+<p><em>Proof.</em> 解釈 <a class="ref" href="sec-cm-translation.html#int:cm-why">4</a> の計算と <span class="math inline">\(d\omega=0\)</span> から、<span class="math inline">\(L_{X_H}\omega=0\)</span> である。 ◻</p>
 </div>
-<div class="env thm" data-num="11" id="prop:cm-jacobi"><p class="env-head"><span class="env-name">命題 11</span><span class="env-title">（関数のなすリー代数）</span></p>
+<div class="env thm" data-num="13" id="prop:cm-jacobi"><p class="env-head"><span class="env-name">命題 13</span><span class="env-title">（関数のなすリー代数）</span></p>
 <p> <span class="math inline">\(M\)</span> の上の滑らかな関数の全体は、ポアソン括弧によってリー代数になる。</p>
 </div>
 <div class="proof">
-<p><em>Proof.</em> 双線型性と反対称性は定義からわかる。ヤコビ恒等式を示す。<span class="math inline">\(L_{X_f}\omega=0\)</span> なので、 <span class="math display">\[\iota_{[X_f,X_g]}\omega=L_{X_f}(\iota_{X_g}\omega)-\iota_{X_g}(L_{X_f}\omega)=L_{X_f}dg=d\{g,f\}\]</span> となり、<span class="math inline">\([X_f,X_g]=X_{\{g,f\}}\)</span> である。関数 <span class="math inline">\(u\)</span> について <span class="math inline">\(X_fu=\{u,f\}\)</span> なので、両辺を <span class="math inline">\(u\)</span> に施すと <span class="math display">\[\{\{u,g\},f\}-\{\{u,f\},g\}=\{u,\{g,f\}\}\]</span> となる。これはヤコビ恒等式である。 ◻</p>
+<p><em>Proof.</em> 双線型性と反対称性は定義からわかる。ヤコビ恒等式を示す。<span class="math inline">\(L_{X_f}\omega=0\)</span> なので、 <span class="math display">\[\iota_{[X_f,X_u]}\omega=L_{X_f}(\iota_{X_u}\omega)-\iota_{X_u}(L_{X_f}\omega)=L_{X_f}du=d\{u,f\}\]</span> となり、<span class="math inline">\([X_f,X_u]=X_{\{u,f\}}\)</span> である。関数 <span class="math inline">\(w\)</span> について <span class="math inline">\(X_fw=\{w,f\}\)</span> なので、両辺を <span class="math inline">\(w\)</span> に施すと <span class="math display">\[\{\{w,u\},f\}-\{\{w,f\},u\}=\{w,\{u,f\}\}\]</span> となる。これはヤコビ恒等式である。 ◻</p>
 </div>
 
-<div class="pager"><span><a href="sec-cm-translation.html">← 3 数学への翻訳</a></span><span><a href="sec-cm-back.html">5 現象に戻す →</a></span></div></main></div></body></html>
+<div class="pager"><span><a href="sec-cm-translation.html">← 4 枠組み：数学への翻訳</a></span><span><a href="sec-cm-back.html">6 枠組みだけでは決まらないこと →</a></span></div></main></div></body></html>

@@ -53,7 +53,7 @@
 
 %% BLOCK id=YXX4 kind=box role=main topic=cm-provenance basis=reading
 \begin{tcolorbox}[colback=white,colframe=gray]
-数学の言葉で古典力学を整理する勉強用のノートである。物理の予備知識は仮定しない。目標は、ニュートンの三法則が、どの仮定から出るのかをはっきりさせることである。いまは、三つに分けた話の最初である「枠組み」までを書いた。
+数学の言葉で古典力学を整理する勉強用のノートである。物理の予備知識は仮定しない。目標は、ニュートンの三法則が、どの仮定から出るのかをはっきりさせることである。三つに分けた話のうち、いまは「枠組み」と、「対称性」の 1 個の粒子の場合までを書いた。
 
 梅崎と Claude の対話をもとに、Claude が下書きと文章を作った。命題と証明は Claude が手で計算して確かめたもので、文献とは照らしていない。梅崎の確認は、全体についてこれからである。
 \end{tcolorbox}
@@ -78,7 +78,7 @@
 層 & 決めること & そこから出るもの \\
 \midrule
 枠組み & 状態の空間と、時間発展の決まり方 & エネルギーの保存 \\
-対称性 & ガリレイ群の作用 & 慣性の法則、質量、作用反作用の法則 \\
+対称性 & ガリレイ群の作用 & 質量、慣性の法則、作用反作用の法則 \\
 入力 & どのような力が働くか & 運動方程式 \\
 \bottomrule
 \end{tabular}
@@ -86,7 +86,7 @@
 %% END 9TE3
 
 %% BLOCK id=ENVS kind=prose role=main topic=cm-scope basis=reading uses=9TE3
-この表は見通しであり、このノートで扱うのは、まだ枠組みの層だけである。三法則は、枠組みだけからは一つも出ない。何が言えて何が言えないかを、\ref{sec:cm-back} 節でまとめる。
+この表は見通しである。三法則は、枠組みだけからは一つも出ない。1 個の粒子についての対称性からは、\ref{sec:cm-space} 節で慣性の法則が出る。作用反作用の法則と、入力の層は、まだ扱っていない。
 %% END ENVS
 
 \section{現象}\label{sec:cm-phenomenon}
@@ -95,10 +95,43 @@
 ボールを投げる。手を離した瞬間の位置だけでは、その後の動きは決まらない。同じ場所から、上にも横にも投げられるからである。位置と\textbf{速度}の両方がわかれば、その後の動きは決まり、加速度まで指定する必要はない。また、同じ投げ方をすれば、今日でも明日でも同じように飛ぶ。摩擦や空気抵抗が無視できるときは、動いている間ずっと変わらない量がある。これをエネルギーという。
 %% END JXQR
 
-\section{数学への翻訳}\label{sec:cm-translation}
+\section{例：自由落下}\label{sec:cm-fall}
+
+%% BLOCK id=31AZ kind=prose role=main topic=cm-fall basis=hand-calc uses=JXQR
+高さ $h$ から物を静かに離す。上向きを正とすると、時間 $t$ がたった後の高さは $h-gt^2/2$、速度は $-gt$ である。$g$ は重力加速度である。
+
+一般の枠組みを述べる前に、これを先に書いてみる。高さ $q$ と、質量 $m$ と速度の積 $p$ との組 $(q,p)$ で状態を表し、状態の空間を $M=\mathbb{R}^2$ とする。エネルギーを
+\[
+H(q,p)=\frac{p^2}{2m}+mgq
+\]
+とおく。第一項は運動エネルギー、第二項は位置エネルギーである。ここでは、$p$ と $H$ の形を知っているものとして使う。それらがどこから来るのかは、\ref{sec:cm-line} 節で述べる。
+
+動きは $\dot q=p/m$, $\dot p=-mg$ で決まり、$(h,0)$ から始めると $(h-gt^2/2,\,-mgt)$ となる。これは $M$ の中で、放物線 $p^2/2m+mgq=mgh$ の上を進む。すなわち、$H$ の値が一定の曲線の上を動く。
+%% END 31AZ
+
+%% BLOCK id=00BU kind=interp role=main topic=cm-fall-form basis=hand-calc uses=31AZ
+\begin{interpretation}[エネルギーから動きを決める規則]\label{int:cm-fall}
+$H$ の微分 $dH=mg\,dq+\frac pm\,dp$ の成分は $(mg,\,p/m)$ であり、動きの向きは $(p/m,\,-mg)$ である。成分を入れ替えて、片方の符号を変えたものになっている。この規則を表すのが、2 形式 $\omega=dq\wedge dp$ である。この例では、次の三つのことが見える。
+\begin{enumerate}
+\item $dH$ から、動きの向きがただ一つに決まる。
+\item 動く向きに沿った $H$ の変化は $mg\cdot\frac pm+\frac pm\cdot(-mg)=0$ であり、エネルギーは変わらない。もし成分 $(mg,\,p/m)$ の向きにそのまま動くなら、$H$ は増え続ける。
+\item 時間 $t$ の後、$(q,p)$ は $(q+pt/m-gt^2/2,\ p-mgt)$ に移る。初めの状態を少しずつ変えて作った小さな四角形は、平行四辺形に傾くが、この写像の微分の行列式は $1$ なので、面積は変わらない。
+\end{enumerate}
+\end{interpretation}
+%% END 00BU
+
+%% BLOCK id=WUJF kind=interp role=main topic=cm-fall-symmetry basis=hand-calc uses=31AZ
+\begin{interpretation}[二段階の対称性]\label{int:cm-two-symmetries}
+横にも動ける場合を考え、位置 $q=(q_1,q_2,q_3)$ と $p=(p_1,p_2,p_3)$ について $H=|p|^2/2m+mgq_3$ とする。位置をずらす平行移動は、どの向きでも $\omega=\sum_idq_i\wedge dp_i$ を変えない。横の平行移動は $H$ も変えず、それに応じて $p_1,p_2$ は一定である。縦の平行移動は $H$ を変え、$\dot p_3=-mg$ となって $p_3$ は一定でない。
+
+対称性には、このように二つの段階がある。$\omega$ を保つことは状態の空間の対称性であり、さらに $H$ も保つことは運動の対称性である。保存量を生むのは、後のほうである。
+\end{interpretation}
+%% END WUJF
+
+\section{枠組み：数学への翻訳}\label{sec:cm-translation}
 
 %% BLOCK id=AWT8 kind=prose role=main topic=cm-determinism basis=reading uses=JXQR
-この節では、二つの仮定を置く。これらは証明するものではなく、現象をこのように表すという約束である。
+例で見たことを、一般の形で述べる。この節では、二つの仮定を置く。これらは証明するものではなく、現象をこのように表すという約束である。
 
 \textbf{仮定 1（状態と決定性）。} ある時刻の状態の全体は、滑らかな多様体 $M$ をなす。時刻 $0$ の状態が $x$ なら、時間 $t$ がたった後の状態は $\Phi_t(x)$ と決まり、
 \[
@@ -125,7 +158,7 @@ $\Phi$ は、$M$ への $\mathbb{R}$ の滑らかな作用である。第二の�
 
 %% BLOCK id=762J kind=interp role=main topic=cm-why-symplectic basis=hand-calc uses=881W
 \begin{interpretation}[なぜシンプレクティック形式なのか]\label{int:cm-why}
-関数 $H$ から時間発展を決める仕組みに次の三つを求めると、この形が自然に出てくる。
+解釈 \ref{int:cm-fall} で見た三つのことを、関数 $H$ から時間発展を決める仕組みに一般に求めると、この形が自然に出てくる。
 \begin{enumerate}
 \item $dH$ は余接ベクトル、ベクトル場の値は接ベクトルなので、$dH$ から $X_H$ を決めるには、各点で余接空間と接空間の間の線型同型が要る。それを与えるのが、\textbf{非退化}な双線型形式 $\omega$ である。
 \item どのような $H$ でも、$H$ 自身は時間がたっても変わらないとする。$dH(X_H)=\omega(X_H,X_H)$ であり、$X_H$ は各点で接空間のすべてのベクトルになりうるので、これは $\omega$ が\textbf{反対称}であることと同値である。
@@ -138,13 +171,29 @@ L_{X_H}\omega=d(\iota_{X_H}\omega)+\iota_{X_H}d\omega=ddH+\iota_{X_H}d\omega=\io
 \end{interpretation}
 %% END 762J
 
+%% BLOCK id=QRTC kind=table role=main topic=cm-requirements basis=reading uses=762J
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+物理の要請 & 数学 \\
+\midrule
+いまの状態で未来が決まる & $M$ の上の流れ \\
+一つの量（エネルギー）が動き方を決める & 非退化な $\omega$ \\
+そのエネルギーが保存する & $\omega$ が反対称 \\
+状態の空間の構造が時刻によらない & $d\omega=0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+左の列を認めるかどうかは物理であり、その正しさは、結果が現象と合うことで判断する。右の列へ移るところは数学である。$\dim M=2$ のときは $d\omega=0$ が自動的に成り立つので、最後の条件が効くのは 4 次元以上である。
+%% END QRTC
+
 %% BLOCK id=E7W5 kind=remark role=main topic=cm-restrictions basis=reading uses=AWT8,881W
 \begin{remark}[扱わない場合]
 流れ $\Phi_t$ が、すべての $t$ で定義されることを仮定した。力によっては、有限の時間で無限の遠くへ飛び去ることがある。また、外から動かす場合のように、$H$ が時間によって変わる場合は扱っていない。
 \end{remark}
 %% END E7W5
 
-\section{数学として言えること}\label{sec:cm-theorems}
+\section{枠組みから言えること}\label{sec:cm-theorems}
 
 %% BLOCK id=XPKW kind=thm topic=cm-hamilton-eq basis=hand-calc uses=881W
 \begin{proposition}[ハミルトン方程式]\label{prop:cm-hamilton}
@@ -171,11 +220,11 @@ $X_H$ の成分を $(\dot q,\dot p)$ と書くと、$\omega(X_H,\ \cdot\ )=\sum_
 \begin{definition}[ポアソン括弧]\label{def:cm-poisson}
 一般の $(M,\omega)$ に戻る。関数 $f$ に対しても $\omega(X_f,\ \cdot\ )=df$ でベクトル場 $X_f$ を定め、
 \[
-\{f,g\}=\omega(X_f,X_g)=df(X_g)
+\{f,u\}=\omega(X_f,X_u)=df(X_u)
 \]
 とおく。$T^*\mathbb{R}^n$ では
 \[
-\{f,g\}=\sum_i\Bigl(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i}-\frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\Bigr)
+\{f,u\}=\sum_i\Bigl(\frac{\partial f}{\partial q_i}\frac{\partial u}{\partial p_i}-\frac{\partial f}{\partial p_i}\frac{\partial u}{\partial q_i}\Bigr)
 \]
 であり、特に $\{q_i,p_j\}=\delta_{ij}$ である。
 \end{definition}
@@ -216,7 +265,7 @@ $X_H$ の流れに沿った $f$ の微分は $df(X_H)=\{f,H\}$ である。$\ome
 
 %% BLOCK id=TPVV kind=interp role=main topic=cm-noether-reading basis=reading uses=Z7KN
 \begin{interpretation}[ネーターの定理]
-$f$ の生む流れが $H$ を変えないとき、その流れは法則の対称性である。命題は、対称性と、時間によらない量とが対応することを言っている。これは、ハミルトン形式で書いたネーターの定理である。次の対称性の層で使う。
+$f$ の生む流れが $H$ を変えないとき、その流れは法則の対称性である。命題は、対称性と、時間によらない量とが対応することを言っている。これは、ハミルトン形式で書いたネーターの定理である。解釈 \ref{int:cm-two-symmetries} で見た横方向の $p_1,p_2$ の保存は、その例である。
 \end{interpretation}
 %% END TPVV
 
@@ -242,17 +291,17 @@ $M$ の上の滑らかな関数の全体は、ポアソン括弧によってリ�
 \begin{proof}
 双線型性と反対称性は定義からわかる。ヤコビ恒等式を示す。$L_{X_f}\omega=0$ なので、
 \[
-\iota_{[X_f,X_g]}\omega=L_{X_f}(\iota_{X_g}\omega)-\iota_{X_g}(L_{X_f}\omega)=L_{X_f}dg=d\{g,f\}
+\iota_{[X_f,X_u]}\omega=L_{X_f}(\iota_{X_u}\omega)-\iota_{X_u}(L_{X_f}\omega)=L_{X_f}du=d\{u,f\}
 \]
-となり、$[X_f,X_g]=X_{\{g,f\}}$ である。関数 $u$ について $X_fu=\{u,f\}$ なので、両辺を $u$ に施すと
+となり、$[X_f,X_u]=X_{\{u,f\}}$ である。関数 $w$ について $X_fw=\{w,f\}$ なので、両辺を $w$ に施すと
 \[
-\{\{u,g\},f\}-\{\{u,f\},g\}=\{u,\{g,f\}\}
+\{\{w,u\},f\}-\{\{w,f\},u\}=\{w,\{u,f\}\}
 \]
 となる。これはヤコビ恒等式である。
 \end{proof}
 %% END F645
 
-\section{現象に戻す}\label{sec:cm-back}
+\section{枠組みだけでは決まらないこと}\label{sec:cm-back}
 
 %% BLOCK id=XKHT kind=prose role=main topic=cm-what-follows basis=reading uses=AWT8,A4XX
 枠組みだけから言えるのは、いまの状態が決まれば未来が決まることと、エネルギーが保存することである。状態の空間 $M$ が何であるか、$H$ がどのような関数であるかは、枠組みからは決まらない。特に、$H=|p|^2/2m$ という形も、$p$ が質量と速度の積であることも、まだ出ていない。
@@ -260,7 +309,7 @@ $M$ の上の滑らかな関数の全体は、ポアソン括弧によってリ�
 
 %% BLOCK id=VSYE kind=interp role=main topic=cm-quartic basis=hand-calc uses=XPKW,XKHT
 \begin{interpretation}[現実と違う自由な粒子]
-$T^*\mathbb{R}^3$ の上で、自由な粒子の $H$ としては $|p|^2/2m$ のほかに、たとえば $H=|p|^4$ も枠組みの上では許される。このとき $\dot p=0$, $\dot q=4|p|^2p$ なので、$p$ も速度も一定で、等速直線運動はする。しかし、$p$ と速度が比例せず、現実と違う。このような $H$ を排除するのが、次の対称性の層、特に、一定の速度を足しても法則が変わらないという仮定である。
+$T^*\mathbb{R}^3$ の上で、自由な粒子の $H$ としては $|p|^2/2m$ のほかに、たとえば $H=|p|^4$ も枠組みの上では許される。このとき $\dot p=0$, $\dot q=4|p|^2p$ なので、$p$ も速度も一定で、等速直線運動はする。しかし、$p$ と速度が比例せず、現実と違う。このような $H$ を排除するのが、次の節からの対称性の仮定、特に、一定の速度を足しても法則が変わらないという仮定である。
 \end{interpretation}
 %% END VSYE
 
@@ -269,6 +318,256 @@ $T^*\mathbb{R}^3$ の上で、自由な粒子の $H$ としては $|p|^2/2m$ の
 速度 $v$ に比例して減速する 1 次元の運動 $\dot q=v$, $\dot v=-\gamma v$（$\gamma>0$）では、$dq\wedge dv$ で測った面積が $e^{-\gamma t}$ 倍に縮む。したがって、この流れは $dq\wedge dv$ を保たず、位置と速度をそのまま使う枠組みには入らない。ニュートンの運動方程式は、このような力も同じ形で書けるという点で広い。
 \end{remark}
 %% END F3AV
+
+\section{対称性：ガリレイ群}\label{sec:cm-galilei}
+
+%% BLOCK id=EX88 kind=prose role=main topic=cm-symmetry-aim basis=reading uses=XKHT
+枠組みでは、$M$ も $H$ も決まらなかった。そこで、位置、運動量、質量、$H$ を前もって与えず、シンプレクティック多様体に群が作用することだけを仮定して、それらを導く。
+%% END EX88
+
+%% BLOCK id=XZKL kind=def topic=cm-galilei-group basis=hand-calc
+\begin{definition}[ガリレイ群]\label{def:cm-galilei}
+時空 $\mathbb{R}^n\times\mathbb{R}$ の点 $(x,t)$ は、出来事の場所と時刻を表す。$R\in SO(n)$, $v,a\in\mathbb{R}^n$, $s\in\mathbb{R}$ による変換
+\[
+(x,t)\longmapsto(Rx+vt+a,\ t+s)
+\]
+の全体 $G$ をガリレイ群という。$R$ は回転、$v$ は速度の変更、$a$ は平行移動、$s$ は時間のずれを表す。
+\end{definition}
+%% END XZKL
+
+%% BLOCK id=P99V kind=remark role=main topic=cm-galilei-structure basis=hand-calc uses=XZKL
+\begin{remark}[群の構造]
+平行移動と速度の変更の全体は、可換な正規部分群 $\mathbb{R}^{2n}$ をなし、$G=\mathbb{R}^{2n}\rtimes(SO(n)\times\mathbb{R})$ である。回転 $R$ による共役は $(a,v)$ を $(Ra,Rv)$ に、時間のずれ $s$ による共役は $(a-sv,\,v)$ に移す。時間のずれと速度の変更は可換ではなく、順序を入れ替えると、平行移動の分だけ違う。
+\end{remark}
+%% END P99V
+
+%% BLOCK id=28Y2 kind=prose role=main topic=cm-symmetry-assumptions basis=reading uses=XZKL,881W
+次のことを仮定する。
+\begin{enumerate}
+\item 状態の空間は、連結かつ単連結なシンプレクティック多様体 $(M,\omega)$ である。
+\item ガリレイ群 $G$ が、$\omega$ を保って $M$ に滑らかに作用する。
+\item その作用は推移的である。すなわち、どの状態も、ほかのどの状態から群の作用で得られる。これを、1 個の粒子であることの表現とみなす。
+\end{enumerate}
+平行移動 $a$ の作用を $T_a$、速度の変更 $v$ の作用を $B_v$ と書く。時間のずれ $s$ の作用は、仮定 1 の時間発展によって $\Phi_{-s}$ とする。出来事を $s$ だけ遅らせると、時刻 $0$ の状態は、もとの時刻 $-s$ の状態になるからである。単連結という仮定は、次に述べる関数の存在に使う。
+%% END 28Y2
+
+%% BLOCK id=SRWB kind=interp role=main topic=cm-spacetime-vs-states basis=reading uses=28Y2
+\begin{interpretation}[時空と状態の空間]
+時空と $M$ は別のものである。時空は出来事の集合で、初めに固定する。$M$ は粒子の状態の集合で、どのようなものかはまだわからない。同じ群 $G$ が両方に作用する。平行移動や速度の変更という名前は、時空への作用から来ている。与えているのは抽象的な群だけではなく、群と時空への作用の組であり、ここに物理の入力がある。
+\end{interpretation}
+%% END SRWB
+
+%% BLOCK id=GEP2 kind=thm topic=cm-flow-function basis=hand-calc uses=28Y2,3X3B
+\begin{proposition}[作用が関数を与える]\label{prop:cm-flow-function}
+$M$ の上の、$\omega$ を保つ流れを生むベクトル場 $X$ に対して、$\omega(X,\ \cdot\ )=df$ となる関数 $f$ が、定数の差を除いてただ一つ存在する。
+\end{proposition}
+%% END GEP2
+
+%% BLOCK id=XKGG kind=proof topic=cm-flow-function basis=hand-calc uses=GEP2
+\begin{proof}
+流れが $\omega$ を保つので、$0=L_X\omega=d(\iota_X\omega)+\iota_Xd\omega=d(\iota_X\omega)$ であり、$\iota_X\omega$ は閉 $1$ 形式である。$M$ は単連結なので、これは $df$ と書ける。$M$ は連結なので、$f$ は定数の差を除いて一つである。
+\end{proof}
+%% END XKGG
+
+%% BLOCK id=FVKZ kind=def topic=cm-generators basis=reading uses=GEP2
+\begin{definition}[運動量とエネルギー]\label{def:cm-generators}
+次の流れを生む関数を、それぞれ右の記号で表す。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+流れ & 関数 & 名前 \\
+\midrule
+$i$ 方向の平行移動 $T_{\varepsilon e_i}$ & $P_i$ & 運動量 \\
+$i$ 方向の速度を減らす変更 $B_{-\varepsilon e_i}$ & $K_i$ & \\
+時間発展 $\Phi_\varepsilon$ & $H$ & エネルギー \\
+\bottomrule
+\end{tabular}
+\end{center}
+$\varepsilon$ は流れの時間、$e_i$ は $i$ 方向の単位ベクトルである。どの関数も、定数を足す自由がある。
+\end{definition}
+%% END FVKZ
+
+%% BLOCK id=RRSE kind=remark role=main topic=cm-generators-reading basis=reading uses=FVKZ,881W
+\begin{remark}[仮定 2 との関係]
+仮定 2 では $H$ から流れを決めた。ここでは逆に、流れから関数を決めている。運動量とは平行移動を生む関数、エネルギーとは時間発展を生む関数のことである。この段階では、これらは $M$ の上の関数の名前にすぎない。$P$ が質量と速度の積であることも、$H$ の形も、まだわからない。$K_i$ で速度を減らす向きをとるのは、後の式の符号をそろえるためである。
+\end{remark}
+%% END RRSE
+
+\section{直線の上の粒子}\label{sec:cm-line}
+
+%% BLOCK id=R3N0 kind=prose role=main topic=cm-line-setting basis=reading uses=28Y2,FVKZ
+はじめに $n=1$ とする。回転はなく、$G$ は 3 次元である。関数は $P,K,H$ の三つである。
+%% END R3N0
+
+%% BLOCK id=4BSN kind=thm topic=cm-line-constants basis=hand-calc uses=FVKZ,F645
+\begin{proposition}[二つの定数]\label{prop:cm-constants}
+$n=1$ とする。$P$ に定数を足して調整すると、実数 $m,F$ があって
+\[
+\{K,P\}=m,\qquad \{P,H\}=F,\qquad \{K,H\}=P
+\]
+となる。$m$ と $F$ は、$M$ とその上の作用だけで決まる。
+\end{proposition}
+%% END 4BSN
+
+%% BLOCK id=5GV8 kind=proof topic=cm-line-constants basis=hand-calc uses=4BSN
+\begin{proof}
+平行移動と速度の変更は可換なので、$[X_K,X_P]=0$ である。命題 \ref{prop:cm-jacobi} の証明から、これは $\{P,K\}$ の生むベクトル場なので、$d\{P,K\}=0$ である。$M$ は連結なので、$\{K,P\}$ は定数である。平行移動と時間発展も可換なので、同じく $\{P,H\}$ も定数である。関数に定数を足しても括弧は変わらないので、$m$ と $F$ は作用だけで決まる。
+
+速度の変更 $B_{-\varepsilon}$ を時間のずれ $-t$ で共役にすると、群の構造から $\Phi_tB_{-\varepsilon}\Phi_{-t}=T_{-t\varepsilon}B_{-\varepsilon}$ となる。左辺の流れを生む関数は $K\circ\Phi_{-t}$、右辺の流れを生む関数は $K-tP$ なので、二つの差は $M$ の上で定数である。$t=0$ で微分すると $-\{K,H\}=-P+(\text{定数})$ となる。この定数を $P$ に含めればよい。
+\end{proof}
+%% END 5GV8
+
+%% BLOCK id=Z5A8 kind=def topic=cm-mass basis=reading uses=4BSN
+\begin{definition}[質量]\label{def:cm-mass}
+$m=\{K,P\}$ を\textbf{質量}という。
+\end{definition}
+%% END Z5A8
+
+%% BLOCK id=MVWW kind=thm topic=cm-line-space basis=hand-calc uses=4BSN,Z5A8
+\begin{proposition}[状態の空間]\label{prop:cm-line-space}
+$n=1$, $m\ne0$ とし、$q=K/m$, $p=P$ とおく。このとき $(q,p)\colon M\to\mathbb{R}^2$ は微分同相であり、$\omega=dq\wedge dp$ である。平行移動と速度の変更は、次のように作用する。
+\[
+T_a\colon(q,p)\longmapsto(q+a,\ p),\qquad B_v\colon(q,p)\longmapsto(q,\ p+mv)
+\]
+\end{proposition}
+%% END MVWW
+
+%% BLOCK id=NV9X kind=proof topic=cm-line-space basis=hand-calc uses=MVWW
+\begin{proof}
+$\{q,p\}=1$ である。関数 $f$ の $X_u$ に沿った変化は $\{f,u\}$ なので、$T_a$ は $q$ を $a$ だけ増やして $p$ を変えず、$B_{-\varepsilon}$ は $q$ を変えずに $p$ を $m\varepsilon$ だけ減らす。これが作用の式である。
+
+$\omega(X_q,X_p)=\{q,p\}=1$ なので、$X_q$ と $X_p$ は各点で一次独立であり、$\dim M\ge2$ である。3 次元の群が推移的に作用するので $\dim M\le3$ であり、シンプレクティック多様体の次元は偶数なので、$\dim M=2$ である。
+
+$X_K$ と $X_P$ が各点で接空間を張るので、平行移動と速度の変更のなす群 $\mathbb{R}^2$ の軌道は開集合である。$M$ は連結なので、軌道は一つである。一方、この群は、上の式によって $(q,p)$ の平面 $\mathbb{R}^2$ に単純推移的に作用する。$(q,p)\colon M\to\mathbb{R}^2$ は二つの作用と両立するので、全射である。また、二つの点 $y$ と $y'=T_aB_vy$ の値が等しければ $a=v=0$ なので、単射である。$dq$ と $dp$ は各点で一次独立なので、微分同相である。
+
+最後に、2 次元なので、$\omega$ は $dq\wedge dp$ の関数倍である。$X_q,X_p$ を代入すると、どちらの値も $1$ なので、二つは等しい。
+\end{proof}
+%% END NV9X
+
+%% BLOCK id=TJNZ kind=thm topic=cm-line-energy basis=hand-calc uses=MVWW,4BSN
+\begin{proposition}[エネルギーの形]\label{prop:cm-line-energy}
+$n=1$, $m\ne0$ とする。ある定数 $E_0$ によって
+\[
+H=\frac{p^2}{2m}-Fq+E_0
+\]
+となる。したがって、運動は $\dot q=p/m$, $\dot p=F$ で決まり、$m\ddot q=F$ が成り立つ。
+\end{proposition}
+%% END TJNZ
+
+%% BLOCK id=V08G kind=proof topic=cm-line-energy basis=hand-calc uses=TJNZ
+\begin{proof}
+命題 \ref{prop:cm-line-space} の座標で $K=mq$, $P=p$ なので、命題 \ref{prop:cm-constants} の二つの式は
+\[
+p=\{K,H\}=m\frac{\partial H}{\partial p},\qquad F=\{P,H\}=-\frac{\partial H}{\partial q}
+\]
+となる。これを積分すれば $H$ の式が得られる。後半はハミルトン方程式である。
+\end{proof}
+%% END V08G
+
+%% BLOCK id=FNWH kind=interp role=main topic=cm-line-back basis=hand-calc uses=TJNZ,MVWW,31AZ,VSYE
+\begin{interpretation}[現象に戻す]
+仮定したのは、群が作用するシンプレクティック多様体だけである。そこから、状態の空間が $\mathbb{R}^2$ であることと、$H$ の形が出た。残る自由は、数 $m$, $F$, $E_0$ だけである。$E_0$ は運動に影響しない。$p=m\dot q$ なので、$p^2/2m=m\dot q^2/2$ はふつうの運動エネルギーであり、$-Fq$ は一定の力 $F$ の位置エネルギーである。
+
+$F=0$ のときが、自由な粒子である。$H=p^4$ のような $H$ は排除された。$F=-mg$ とすると、\ref{sec:cm-fall} 節の自由落下になる。ただし、一定の力 $F$ が許されるのは、直線の上では向きを変える回転を考えないからである。次の節で見るように、3 次元では、回転の対称性によって $F=0$ となる。また、場所によって変わる力は、平行移動の対称性と両立しないので、直線の上でもここからは出ない。
+\end{interpretation}
+%% END FNWH
+
+%% BLOCK id=WWGN kind=interp role=main topic=cm-names basis=hand-calc uses=MVWW,TJNZ,SRWB
+\begin{interpretation}[名前は、ふつうの意味と合っているか]\label{int:cm-names}
+位置、速度、質量、運動量という名前が、ふつうの意味と合うことは、確かめるべきことである。
+\begin{enumerate}
+\item 位置は、平行移動 $a$ で $a$ だけ増え、時刻 $0$ での速度の変更で変わらない量である。そのような関数は、定数の差を除いて $q=K/m$ しかない。二つの差は、平行移動と速度の変更で変わらない関数であり、その作用が推移的なので定数だからである。残る定数は、原点の取り方である。
+\item 速度は、位置の時間微分 $\dot q$ である。これは $H$ を使ってはじめて意味を持つ。$p=m\dot q$、すなわち「運動量は質量と速度の積である」ことは、ここで結論として得られる。
+\item 質量 $m$ は、速度を $v$ だけ増やすと運動量が $mv$ だけ増えるという比例定数である。$m>0$ とするのは、物理の入力である。以下でもそうする。
+\end{enumerate}
+状態 $y\in M$ からは、時空の中の曲線 $t\mapsto(q(\Phi_t(y)),\,t)$ が決まる。これが、その粒子の軌跡である。
+\end{interpretation}
+%% END WWGN
+
+%% BLOCK id=DHMZ kind=remark role=main topic=cm-heisenberg basis=hand-calc uses=P99V,SRWB
+\begin{remark}[時空への作用を忘れると]
+$n=1$ のガリレイ群は、対角成分が $1$ の 3 次の上三角行列の群、すなわちハイゼンベルク群と同型である。
+\[
+\begin{pmatrix}1&v&a\\0&1&s\\0&0&1\end{pmatrix}
+\begin{pmatrix}x\\t\\1\end{pmatrix}=
+\begin{pmatrix}x+vt+a\\t+s\\1\end{pmatrix}
+\]
+抽象的な群としては、$v$ と $s$ の役割を入れ替える自己同型があり、速度の変更と時間のずれを区別できない。区別しているのは、時空への作用である。$n\ge2$ では、回転で $v$ は動き、$s$ は動かないので、群だけでも区別できる。
+\end{remark}
+%% END DHMZ
+
+\section{空間の中の粒子}\label{sec:cm-space}
+
+%% BLOCK id=8EMN kind=prose role=main topic=cm-space-setting basis=reading uses=28Y2,FVKZ
+$n=3$ とする。同じ議論に、回転が加わる。$SO(3)$ はコンパクトなので、平均をとって定数を選び直し、$K=(K_1,K_2,K_3)$ が回転でベクトルとして移るようにしておく。
+%% END 8EMN
+
+%% BLOCK id=3U7T kind=thm topic=cm-space-constants basis=hand-calc uses=8EMN,4BSN
+\begin{proposition}[回転と定数]\label{prop:cm-space-constants}
+$n=3$ とする。$P_i$ に定数を足して調整すると、$P=(P_1,P_2,P_3)$ も回転でベクトルとして移り、ある実数 $m$ があって
+\begin{gather*}
+\{K_i,P_j\}=m\,\delta_{ij},\qquad \{K_i,K_j\}=0,\qquad \{P_i,P_j\}=0,\\
+\{K_i,H\}=P_i,\qquad \{P_i,H\}=0
+\end{gather*}
+となる。
+\end{proposition}
+%% END 3U7T
+
+%% BLOCK id=PP1H kind=proof topic=cm-space-constants basis=hand-calc uses=3U7T
+\begin{proof}
+$n=1$ の場合と同じく、$\{K_i,P_j\}$, $\{K_i,K_j\}$, $\{P_i,P_j\}$, $\{P_i,H\}$ は定数であり、$\{K_i,H\}$ と $P_i$ の差も定数である。この差を $P_i$ に含めて $P_i=\{K_i,H\}$ とする。時間発展と回転は可換なので、$H$ は回転で定数だけ変わりうるが、その定数は $SO(3)$ から $\mathbb{R}$ への準同型を与えるので $0$ である。よって $P$ も回転でベクトルとして移る。
+
+回転は $\omega$ を保つので、これらの定数は、行列やベクトルとして回転で変わらない。$SO(3)$ のすべての元と可換な 3 次行列はスカラー行列なので、$\{K_i,P_j\}=m\delta_{ij}$ となる。反対称なスカラー行列は $0$ なので、$\{K_i,K_j\}$ と $\{P_i,P_j\}$ は $0$ である。回転で変わらないベクトルは $0$ なので、$\{P_i,H\}=0$ である。
+\end{proof}
+%% END PP1H
+
+%% BLOCK id=UBQ2 kind=thm topic=cm-space-classification basis=hand-calc uses=3U7T
+\begin{proposition}[1 個の粒子の状態の空間とエネルギー]\label{prop:cm-space}
+$n=3$, $m\ne0$ とし、$q=K/m$, $p=P$ とおく。このとき、シンプレクティック多様体として
+\[
+M\cong T^*\mathbb{R}^3\times N,\qquad \omega=\sum_idq_i\wedge dp_i+\omega_N
+\]
+である。$N$ は 1 点であるか、回転群が推移的に作用する球面 $S^2$ である。また、ある定数 $E_0$ によって
+\[
+H=\frac{|p|^2}{2m}+E_0
+\]
+となる。
+\end{proposition}
+%% END UBQ2
+
+%% BLOCK id=M71F kind=proof topic=cm-space-classification basis=hand-calc uses=UBQ2
+\begin{proof}
+\textbf{直積に分かれること。} $n=1$ の場合と同じく、平行移動と速度の変更は $T_a\colon(q,p)\mapsto(q+a,p)$, $B_v\colon(q,p)\mapsto(q,p+mv)$ と働き、これらのなす群 $\mathbb{R}^6$ は、値の空間 $\mathbb{R}^6$ に単純推移的に作用する。$N=\{q=0,\ p=0\}\subset M$ とおくと、$N$ の点を $T_aB_v$ で動かす写像 $\mathbb{R}^6\times N\to M$ は微分同相である。$dq_i=\omega(X_{q_i},\ \cdot\ )$, $dp_i=\omega(X_{p_i},\ \cdot\ )$ なので、$N$ の接空間は、$X_{q_i},X_{p_i}$ の張る空間の $\omega$ に関する直交補空間である。よって $\omega$ は $N$ の各点で二つの成分の和に分かれる。$T_a,B_v$ は $\omega$ を保つので、これは $M$ の全体で成り立ち、$\omega_N$ は $N$ の上のシンプレクティック形式である。
+
+\textbf{エネルギーの形。} $u=H-|p|^2/2m$ とおくと、$\{K_i,u\}=P_i-p_i=0$, $\{P_i,u\}=0$, $\{H,u\}=0$ である。$H$ も $|p|^2$ も回転で変わらない。よって $u$ は $G$ の作用で変わらず、作用は推移的なので、定数である。
+
+\textbf{$N$ の形。} $H$ の形から、時間発展は $q$ だけを $tp/m$ だけ動かし、$N$ の成分を変えない。$T_a,B_v$ も同じである。$q,p$ はベクトルとして移るので、回転は $N$ を保つ。$G$ の作用は $M$ に推移的なので、回転群は $N$ に推移的に作用する。$M$ が連結なので $N$ も連結であり、$N=SO(3)/L$ と書ける。その次元は偶数なので、$0$ か $2$ である。$0$ なら 1 点である。$2$ なら $L$ は $SO(2)$ か $O(2)$ と同型で、$N$ は $S^2$ か射影平面である。射影平面は向きを付けられず、シンプレクティック形式を持たないので、$N=S^2$ である。
+\end{proof}
+%% END M71F
+
+%% BLOCK id=KS50 kind=interp role=main topic=cm-inertia basis=hand-calc uses=UBQ2,WWGN,C220
+\begin{interpretation}[現象に戻す：慣性の法則]
+ハミルトン方程式は $\dot q=p/m$, $\dot p=0$ となる。粒子は、静止を続けるか、等速直線運動を続ける。これが\textbf{慣性の法則}である。運動量が質量と速度の積であることも、$n=1$ の場合と同じく結論として出る。
+
+ただし、何もない所から慣性の法則が出たわけではない。静止した粒子と、一定の速度で動く粒子とに同じ法則が成り立つことは、速度の変更が作用するという仮定に含まれている。仮定の内容が、群の作用という形に整理されたのである。
+\end{interpretation}
+%% END KS50
+
+%% BLOCK id=52XV kind=interp role=main topic=cm-classical-spin basis=reading uses=UBQ2
+\begin{interpretation}[残りの成分 $N$]
+$N$ が 1 点なら、状態は位置と運動量だけで決まる。$N=S^2$ は、位置と運動量のほかに、大きさの決まった向きを持つ粒子を表し、スピンの古典的な対応物とみなせる。以下では、$N$ が 1 点の場合を考える。
+\end{interpretation}
+%% END 52XV
+
+%% BLOCK id=GKC2 kind=interp role=main topic=cm-input basis=reading uses=UBQ2,FNWH,WUJF
+\begin{interpretation}[対称性から出ないもの]
+3 次元の空間で、重力のような力は、ガリレイ群の対称性からは出ない。自由落下の
+\[
+H=\frac{|p|^2}{2m}+mgq_3
+\]
+では、$|p|^2/2m$ の部分が対称性から来ており、$mgq_3$ の部分は手で入れたものである。これが、次の「入力」の層である。二つの粒子を考えて作用反作用の法則を出すことも、まだ行っていない。
+\end{interpretation}
+%% END GKC2
 
 \section{三つの書き方}\label{sec:cm-forms}
 
@@ -299,7 +598,7 @@ $T^*\mathbb{R}^3$ の上で、自由な粒子の $H$ としては $|p|^2/2m$ の
 \section{量子力学との対応}\label{sec:cm-quantum}
 
 %% BLOCK id=NTJ7 kind=prose role=main topic=cm-quantum-intro basis=reading uses=3X3B
-枠組みの層は、量子力学と次のように対応する。$\hbar$ はプランク定数を $2\pi$ で割ったもの、$\langle A\rangle$ は $A$ の期待値である。
+枠組みと対称性の二つの層は、量子力学と次のように対応する。$\hbar$ はプランク定数を $2\pi$ で割ったもの、$\langle A\rangle$ は $A$ の期待値である。
 %% END NTJ7
 
 %% BLOCK id=L5YS kind=table role=main topic=cm-quantum-table basis=reading uses=NTJ7,A4XX
@@ -312,9 +611,15 @@ $T^*\mathbb{R}^3$ の上で、自由な粒子の $H$ としては $|p|^2/2m$ の
 状態は点 $x$ & 状態は直線 $[\psi]$ \\
 測れる量は関数 $f$ & 観測量は自己共役作用素 $A$ \\
 $f$ の値は $f(x)$ に決まる & $A$ の測定値は確率分布になる \\
-$\{f,g\}$ & $[A,B]/(i\hbar)$ \\
+$\{f,u\}$ & $[A,B]/(i\hbar)$ \\
 $df/dt=\{f,H\}$ & $d\langle A\rangle/dt=\langle[A,H]\rangle/(i\hbar)$ \\
 $X_H$ の流れ & $e^{-itH/\hbar}$ \\
+\midrule
+ガリレイ群が $\omega$ を保って作用する & ガリレイ群の射影ユニタリ表現 \\
+1 個の粒子：作用が推移的 & 1 個の粒子：表現が既約 \\
+質量は、括弧 $\{K_i,P_j\}$ に現れる定数 & 質量は、位相のずれに現れる定数 \\
+$T^*\mathbb{R}^3\times N$、$N$ は 1 点か $S^2$ & $L^2(\mathbb{R}^3)\otimes\operatorname{Sym}^k\mathbb{C}^2$ \\
+推移的なので、不変な関数は定数 & シューアの補題 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -323,6 +628,8 @@ $X_H$ の流れ & $e^{-itH/\hbar}$ \\
 %% BLOCK id=5APA kind=interp role=main topic=cm-quantum-difference basis=reading uses=L5YS
 \begin{interpretation}[違い]
 決定的に違うのは、測定の値についての行である。古典力学では、状態が決まれば、すべての測れる量が同時に決まった値を持つ。量子力学では、状態が決まっても、決まるのは一般に値の確率分布だけである。
+
+質量の現れ方は似ている。古典力学では、関数が定数の差を除いてしか決まらないので、可換な変換から $0$ でない括弧 $\{K_i,P_j\}$ が生じうる。量子力学では、状態が直線なので、可換な変換を表す作用素が位相の分だけずれうる。
 \end{interpretation}
 %% END 5APA
 

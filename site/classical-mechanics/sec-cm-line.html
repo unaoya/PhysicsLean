@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8 直線の上の粒子 — 古典力学</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">古典力学</a><ol><li><a href="sec-overview.html" class=""><span class="no">1</span>全体の見取り図</a></li><li><a href="sec-cm-phenomenon.html" class=""><span class="no">2</span>現象</a></li><li><a href="sec-cm-fall.html" class=""><span class="no">3</span>例：自由落下</a></li><li><a href="sec-cm-translation.html" class=""><span class="no">4</span>枠組み：数学への翻訳</a></li><li><a href="sec-cm-theorems.html" class=""><span class="no">5</span>枠組みから言えること</a></li><li><a href="sec-cm-back.html" class=""><span class="no">6</span>枠組みだけでは決まらないこと</a></li><li><a href="sec-cm-galilei.html" class=""><span class="no">7</span>対称性：ガリレイ群</a></li><li><a href="sec-cm-line.html" class="cur"><span class="no">8</span>直線の上の粒子</a></li><li><a href="sec-cm-space.html" class=""><span class="no">9</span>空間の中の粒子</a></li><li><a href="sec-cm-forms.html" class=""><span class="no">10</span>三つの書き方</a></li><li><a href="sec-cm-quantum.html" class=""><span class="no">11</span>量子力学との対応</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a></div>
+<h1 id="sec:cm-line"><span class="secno" data-lv="0">8</span> 直線の上の粒子</h1>
+<p><span class="anchor"></span></p>
+<p>はじめに <span class="math inline">\(n=1\)</span> とする。回転はなく、<span class="math inline">\(G\)</span> は 3 次元である。関数は <span class="math inline">\(P,K,H\)</span> の三つである。</p>
+<div class="env thm" data-num="22" id="prop:cm-constants"><p class="env-head"><span class="env-name">命題 22</span><span class="env-title">（二つの定数）</span></p>
+<p> <span class="math inline">\(n=1\)</span> とする。<span class="math inline">\(P\)</span> に定数を足して調整すると、実数 <span class="math inline">\(m,F\)</span> があって <span class="math display">\[\{K,P\}=m,\qquad \{P,H\}=F,\qquad \{K,H\}=P\]</span> となる。<span class="math inline">\(m\)</span> と <span class="math inline">\(F\)</span> は、<span class="math inline">\(M\)</span> とその上の作用だけで決まる。</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> 平行移動と速度の変更は可換なので、<span class="math inline">\([X_K,X_P]=0\)</span> である。命題 <a class="ref" href="sec-cm-theorems.html#prop:cm-jacobi">13</a> の証明から、これは <span class="math inline">\(\{P,K\}\)</span> の生むベクトル場なので、<span class="math inline">\(d\{P,K\}=0\)</span> である。<span class="math inline">\(M\)</span> は連結なので、<span class="math inline">\(\{K,P\}\)</span> は定数である。平行移動と時間発展も可換なので、同じく <span class="math inline">\(\{P,H\}\)</span> も定数である。関数に定数を足しても括弧は変わらないので、<span class="math inline">\(m\)</span> と <span class="math inline">\(F\)</span> は作用だけで決まる。</p>
+<p>速度の変更 <span class="math inline">\(B_{-\varepsilon}\)</span> を時間のずれ <span class="math inline">\(-t\)</span> で共役にすると、群の構造から <span class="math inline">\(\Phi_tB_{-\varepsilon}\Phi_{-t}=T_{-t\varepsilon}B_{-\varepsilon}\)</span> となる。左辺の流れを生む関数は <span class="math inline">\(K\circ\Phi_{-t}\)</span>、右辺の流れを生む関数は <span class="math inline">\(K-tP\)</span> なので、二つの差は <span class="math inline">\(M\)</span> の上で定数である。<span class="math inline">\(t=0\)</span> で微分すると <span class="math inline">\(-\{K,H\}=-P+(\text{定数})\)</span> となる。この定数を <span class="math inline">\(P\)</span> に含めればよい。 ◻</p>
+</div>
+<div class="env def" data-num="23" id="def:cm-mass"><p class="env-head"><span class="env-name">定義 23</span><span class="env-title">（質量）</span></p>
+<p> <span class="math inline">\(m=\{K,P\}\)</span> を<strong>質量</strong>という。</p>
+</div>
+<div class="env thm" data-num="24" id="prop:cm-line-space"><p class="env-head"><span class="env-name">命題 24</span><span class="env-title">（状態の空間）</span></p>
+<p> <span class="math inline">\(n=1\)</span>, <span class="math inline">\(m\ne0\)</span> とし、<span class="math inline">\(q=K/m\)</span>, <span class="math inline">\(p=P\)</span> とおく。このとき <span class="math inline">\((q,p)\colon M\to\mathbb{R}^2\)</span> は微分同相であり、<span class="math inline">\(\omega=dq\wedge dp\)</span> である。平行移動と速度の変更は、次のように作用する。 <span class="math display">\[T_a\colon(q,p)\longmapsto(q+a,\ p),\qquad B_v\colon(q,p)\longmapsto(q,\ p+mv)\]</span></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">\(\{q,p\}=1\)</span> である。関数 <span class="math inline">\(f\)</span> の <span class="math inline">\(X_u\)</span> に沿った変化は <span class="math inline">\(\{f,u\}\)</span> なので、<span class="math inline">\(T_a\)</span> は <span class="math inline">\(q\)</span> を <span class="math inline">\(a\)</span> だけ増やして <span class="math inline">\(p\)</span> を変えず、<span class="math inline">\(B_{-\varepsilon}\)</span> は <span class="math inline">\(q\)</span> を変えずに <span class="math inline">\(p\)</span> を <span class="math inline">\(m\varepsilon\)</span> だけ減らす。これが作用の式である。</p>
+<p><span class="math inline">\(\omega(X_q,X_p)=\{q,p\}=1\)</span> なので、<span class="math inline">\(X_q\)</span> と <span class="math inline">\(X_p\)</span> は各点で一次独立であり、<span class="math inline">\(\dim M\ge2\)</span> である。3 次元の群が推移的に作用するので <span class="math inline">\(\dim M\le3\)</span> であり、シンプレクティック多様体の次元は偶数なので、<span class="math inline">\(\dim M=2\)</span> である。</p>
+<p><span class="math inline">\(X_K\)</span> と <span class="math inline">\(X_P\)</span> が各点で接空間を張るので、平行移動と速度の変更のなす群 <span class="math inline">\(\mathbb{R}^2\)</span> の軌道は開集合である。<span class="math inline">\(M\)</span> は連結なので、軌道は一つである。一方、この群は、上の式によって <span class="math inline">\((q,p)\)</span> の平面 <span class="math inline">\(\mathbb{R}^2\)</span> に単純推移的に作用する。<span class="math inline">\((q,p)\colon M\to\mathbb{R}^2\)</span> は二つの作用と両立するので、全射である。また、二つの点 <span class="math inline">\(y\)</span> と <span class="math inline">\(y&#39;=T_aB_vy\)</span> の値が等しければ <span class="math inline">\(a=v=0\)</span> なので、単射である。<span class="math inline">\(dq\)</span> と <span class="math inline">\(dp\)</span> は各点で一次独立なので、微分同相である。</p>
+<p>最後に、2 次元なので、<span class="math inline">\(\omega\)</span> は <span class="math inline">\(dq\wedge dp\)</span> の関数倍である。<span class="math inline">\(X_q,X_p\)</span> を代入すると、どちらの値も <span class="math inline">\(1\)</span> なので、二つは等しい。 ◻</p>
+</div>
+<div class="env thm" data-num="25" id="prop:cm-line-energy"><p class="env-head"><span class="env-name">命題 25</span><span class="env-title">（エネルギーの形）</span></p>
+<p> <span class="math inline">\(n=1\)</span>, <span class="math inline">\(m\ne0\)</span> とする。ある定数 <span class="math inline">\(E_0\)</span> によって <span class="math display">\[H=\frac{p^2}{2m}-Fq+E_0\]</span> となる。したがって、運動は <span class="math inline">\(\dot q=p/m\)</span>, <span class="math inline">\(\dot p=F\)</span> で決まり、<span class="math inline">\(m\ddot q=F\)</span> が成り立つ。</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> 命題 <a class="ref" href="#prop:cm-line-space">24</a> の座標で <span class="math inline">\(K=mq\)</span>, <span class="math inline">\(P=p\)</span> なので、命題 <a class="ref" href="#prop:cm-constants">22</a> の二つの式は <span class="math display">\[p=\{K,H\}=m\frac{\partial H}{\partial p},\qquad F=\{P,H\}=-\frac{\partial H}{\partial q}\]</span> となる。これを積分すれば <span class="math inline">\(H\)</span> の式が得られる。後半はハミルトン方程式である。 ◻</p>
+</div>
+<div class="env ex" data-num="26"><p class="env-head"><span class="env-name">解釈 26</span><span class="env-title">（現象に戻す）</span></p>
+<p>仮定したのは、群が作用するシンプレクティック多様体だけである。そこから、状態の空間が <span class="math inline">\(\mathbb{R}^2\)</span> であることと、<span class="math inline">\(H\)</span> の形が出た。残る自由は、数 <span class="math inline">\(m\)</span>, <span class="math inline">\(F\)</span>, <span class="math inline">\(E_0\)</span> だけである。<span class="math inline">\(E_0\)</span> は運動に影響しない。<span class="math inline">\(p=m\dot q\)</span> なので、<span class="math inline">\(p^2/2m=m\dot q^2/2\)</span> はふつうの運動エネルギーであり、<span class="math inline">\(-Fq\)</span> は一定の力 <span class="math inline">\(F\)</span> の位置エネルギーである。</p>
+<p><span class="math inline">\(F=0\)</span> のときが、自由な粒子である。<span class="math inline">\(H=p^4\)</span> のような <span class="math inline">\(H\)</span> は排除された。<span class="math inline">\(F=-mg\)</span> とすると、<a class="ref" href="sec-cm-fall.html#sec:cm-fall">3</a> 節の自由落下になる。ただし、一定の力 <span class="math inline">\(F\)</span> が許されるのは、直線の上では向きを変える回転を考えないからである。次の節で見るように、3 次元では、回転の対称性によって <span class="math inline">\(F=0\)</span> となる。また、場所によって変わる力は、平行移動の対称性と両立しないので、直線の上でもここからは出ない。</p>
+</div>
+<div class="env ex" data-num="27"><p class="env-head"><span class="env-name">解釈 27</span><span class="env-title">（名前は、ふつうの意味と合っているか）</span></p>
+<p><span class="anchor" id="int:cm-names"></span> 位置、速度、質量、運動量という名前が、ふつうの意味と合うことは、確かめるべきことである。</p>
+<ol>
+<li><p>位置は、平行移動 <span class="math inline">\(a\)</span> で <span class="math inline">\(a\)</span> だけ増え、時刻 <span class="math inline">\(0\)</span> での速度の変更で変わらない量である。そのような関数は、定数の差を除いて <span class="math inline">\(q=K/m\)</span> しかない。二つの差は、平行移動と速度の変更で変わらない関数であり、その作用が推移的なので定数だからである。残る定数は、原点の取り方である。</p></li>
+<li><p>速度は、位置の時間微分 <span class="math inline">\(\dot q\)</span> である。これは <span class="math inline">\(H\)</span> を使ってはじめて意味を持つ。<span class="math inline">\(p=m\dot q\)</span>、すなわち「運動量は質量と速度の積である」ことは、ここで結論として得られる。</p></li>
+<li><p>質量 <span class="math inline">\(m\)</span> は、速度を <span class="math inline">\(v\)</span> だけ増やすと運動量が <span class="math inline">\(mv\)</span> だけ増えるという比例定数である。<span class="math inline">\(m&gt;0\)</span> とするのは、物理の入力である。以下でもそうする。</p></li>
+</ol>
+<p>状態 <span class="math inline">\(y\in M\)</span> からは、時空の中の曲線 <span class="math inline">\(t\mapsto(q(\Phi_t(y)),\,t)\)</span> が決まる。これが、その粒子の軌跡である。</p>
+</div>
+<div class="env ex" data-num="28"><p class="env-head"><span class="env-name">注意 28</span><span class="env-title">（時空への作用を忘れると）</span></p>
+<p><span class="math inline">\(n=1\)</span> のガリレイ群は、対角成分が <span class="math inline">\(1\)</span> の 3 次の上三角行列の群、すなわちハイゼンベルク群と同型である。 <span class="math display">\[\begin{pmatrix}1&amp;v&amp;a\\0&amp;1&amp;s\\0&amp;0&amp;1\end{pmatrix}
+\begin{pmatrix}x\\t\\1\end{pmatrix}=
+\begin{pmatrix}x+vt+a\\t+s\\1\end{pmatrix}\]</span> 抽象的な群としては、<span class="math inline">\(v\)</span> と <span class="math inline">\(s\)</span> の役割を入れ替える自己同型があり、速度の変更と時間のずれを区別できない。区別しているのは、時空への作用である。<span class="math inline">\(n\ge2\)</span> では、回転で <span class="math inline">\(v\)</span> は動き、<span class="math inline">\(s\)</span> は動かないので、群だけでも区別できる。</p>
+</div>
+
+<div class="pager"><span><a href="sec-cm-galilei.html">← 7 対称性：ガリレイ群</a></span><span><a href="sec-cm-space.html">9 空間の中の粒子 →</a></span></div></main></div></body></html>

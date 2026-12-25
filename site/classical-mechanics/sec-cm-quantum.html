@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>7 量子力学との対応 — 古典力学</title><link rel="stylesheet" href="style.css">
+<title>11 量子力学との対応 — 古典力学</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">古典力学</a><ol><li><a href="sec-overview.html" class=""><span class="no">1</span>全体の見取り図</a></li><li><a href="sec-cm-phenomenon.html" class=""><span class="no">2</span>現象</a></li><li><a href="sec-cm-translation.html" class=""><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-cm-theorems.html" class=""><span class="no">4</span>数学として言えること</a></li><li><a href="sec-cm-back.html" class=""><span class="no">5</span>現象に戻す</a></li><li><a href="sec-cm-forms.html" class=""><span class="no">6</span>三つの書き方</a></li><li><a href="sec-cm-quantum.html" class="cur"><span class="no">7</span>量子力学との対応</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">古典力学</a><ol><li><a href="sec-overview.html" class=""><span class="no">1</span>全体の見取り図</a></li><li><a href="sec-cm-phenomenon.html" class=""><span class="no">2</span>現象</a></li><li><a href="sec-cm-fall.html" class=""><span class="no">3</span>例：自由落下</a></li><li><a href="sec-cm-translation.html" class=""><span class="no">4</span>枠組み：数学への翻訳</a></li><li><a href="sec-cm-theorems.html" class=""><span class="no">5</span>枠組みから言えること</a></li><li><a href="sec-cm-back.html" class=""><span class="no">6</span>枠組みだけでは決まらないこと</a></li><li><a href="sec-cm-galilei.html" class=""><span class="no">7</span>対称性：ガリレイ群</a></li><li><a href="sec-cm-line.html" class=""><span class="no">8</span>直線の上の粒子</a></li><li><a href="sec-cm-space.html" class=""><span class="no">9</span>空間の中の粒子</a></li><li><a href="sec-cm-forms.html" class=""><span class="no">10</span>三つの書き方</a></li><li><a href="sec-cm-quantum.html" class="cur"><span class="no">11</span>量子力学との対応</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a></div>
-<h1 id="sec:cm-quantum"><span class="secno" data-lv="0">7</span> 量子力学との対応</h1>
+<h1 id="sec:cm-quantum"><span class="secno" data-lv="0">11</span> 量子力学との対応</h1>
 <p><span class="anchor"></span></p>
-<p>枠組みの層は、量子力学と次のように対応する。<span class="math inline">\(\hbar\)</span> はプランク定数を <span class="math inline">\(2\pi\)</span> で割ったもの、<span class="math inline">\(\langle A\rangle\)</span> は <span class="math inline">\(A\)</span> の期待値である。</p>
+<p>枠組みと対称性の二つの層は、量子力学と次のように対応する。<span class="math inline">\(\hbar\)</span> はプランク定数を <span class="math inline">\(2\pi\)</span> で割ったもの、<span class="math inline">\(\langle A\rangle\)</span> は <span class="math inline">\(A\)</span> の期待値である。</p>
 <div class="center">
 <div class="tablewrap"><table>
 <thead>
@@ -34,7 +34,7 @@
 <td style="text-align: left;"><span class="math inline">\(A\)</span> の測定値は確率分布になる</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\{f,g\}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{f,u\}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\([A,B]/(i\hbar)\)</span></td>
 </tr>
 <tr class="even">
@@ -45,11 +45,32 @@
 <td style="text-align: left;"><span class="math inline">\(X_H\)</span> の流れ</td>
 <td style="text-align: left;"><span class="math inline">\(e^{-itH/\hbar}\)</span></td>
 </tr>
+<tr class="even">
+<td style="text-align: left;">ガリレイ群が <span class="math inline">\(\omega\)</span> を保って作用する</td>
+<td style="text-align: left;">ガリレイ群の射影ユニタリ表現</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1 個の粒子：作用が推移的</td>
+<td style="text-align: left;">1 個の粒子：表現が既約</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">質量は、括弧 <span class="math inline">\(\{K_i,P_j\}\)</span> に現れる定数</td>
+<td style="text-align: left;">質量は、位相のずれに現れる定数</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T^*\mathbb{R}^3\times N\)</span>、<span class="math inline">\(N\)</span> は 1 点か <span class="math inline">\(S^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(L^2(\mathbb{R}^3)\otimes\operatorname{Sym}^k\mathbb{C}^2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">推移的なので、不変な関数は定数</td>
+<td style="text-align: left;">シューアの補題</td>
+</tr>
 </tbody>
 </table></div>
 </div>
-<div class="env ex" data-num="15"><p class="env-head"><span class="env-name">解釈 15</span><span class="env-title">（違い）</span></p>
+<div class="env ex" data-num="35"><p class="env-head"><span class="env-name">解釈 35</span><span class="env-title">（違い）</span></p>
 <p>決定的に違うのは、測定の値についての行である。古典力学では、状態が決まれば、すべての測れる量が同時に決まった値を持つ。量子力学では、状態が決まっても、決まるのは一般に値の確率分布だけである。</p>
+<p>質量の現れ方は似ている。古典力学では、関数が定数の差を除いてしか決まらないので、可換な変換から <span class="math inline">\(0\)</span> でない括弧 <span class="math inline">\(\{K_i,P_j\}\)</span> が生じうる。量子力学では、状態が直線なので、可換な変換を表す作用素が位相の分だけずれうる。</p>
 </div>
 
-<div class="pager"><span><a href="sec-cm-forms.html">← 6 三つの書き方</a></span><span></span></div></main></div></body></html>
+<div class="pager"><span><a href="sec-cm-forms.html">← 10 三つの書き方</a></span><span></span></div></main></div></body></html>
