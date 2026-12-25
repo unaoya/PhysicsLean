@@ -53,9 +53,9 @@
 
 %% BLOCK id=YXX4 kind=box role=main topic=cm-provenance basis=reading
 \begin{tcolorbox}[colback=white,colframe=gray]
-数学の言葉で古典力学を整理する勉強用のノートである。物理の予備知識は仮定しない。目標は、ニュートンの三法則が、どの仮定から出るのかをはっきりさせることである。三つに分けた話のうち、いまは「枠組み」と、「対称性」の 1 個の粒子の場合までを書いた。
+数学の言葉で古典力学を整理する勉強用のノートである。物理の予備知識は仮定しない。目標は、ニュートンの三法則が、どの仮定から出るのかをはっきりさせることである。「枠組み」「対称性」「入力」の三つの層に分けて、三法則を順に導く。最後に、ラグランジュ形式と、振り子のような一般の配置空間を扱う。
 
-梅崎と Claude の対話をもとに、Claude が下書きと文章を作った。命題と証明は Claude が手で計算して確かめたもので、文献とは照らしていない。梅崎の確認は、全体についてこれからである。
+梅崎と Claude の対話をもとに、Claude が下書きと文章を作った。命題と証明は Claude が手で計算して確かめたもので、文献とは照らしていない。「知られている」と書いた所は、このノートでは証明していない。梅崎の確認は、全体についてこれからである。
 \end{tcolorbox}
 %% END YXX4
 
@@ -86,7 +86,7 @@
 %% END 9TE3
 
 %% BLOCK id=ENVS kind=prose role=main topic=cm-scope basis=reading uses=9TE3
-この表は見通しである。三法則は、枠組みだけからは一つも出ない。1 個の粒子についての対称性からは、\ref{sec:cm-space} 節で慣性の法則が出る。作用反作用の法則と、入力の層は、まだ扱っていない。
+三法則は、枠組みだけからは一つも出ない。慣性の法則は \ref{sec:cm-space} 節で、運動方程式は \ref{sec:cm-force} 節で、作用反作用の法則は \ref{sec:cm-two} 節で導く。慣性の法則のうち、対称性から導くのは、力を受けない物体が等速直線運動をすることである。そのような法則が成り立つ座標系があること自体は、時空とガリレイ群の作用を認めるという仮定に含まれる。
 %% END ENVS
 
 \section{現象}\label{sec:cm-phenomenon}
@@ -417,6 +417,18 @@ $n=1$ とする。$P$ に定数を足して調整すると、実数 $m,F$ があ
 \end{proof}
 %% END 5GV8
 
+%% BLOCK id=0F1D kind=interp role=main topic=cm-line-reading basis=hand-calc uses=4BSN,A4XX
+\begin{interpretation}[三つの式の読み方]\label{int:cm-reading}
+命題 \ref{prop:cm-energy} と同じ計算で、どの関数 $u$ についても、$X_u$ の流れに沿った $f$ の変化は $\{f,u\}$ である。$H$ だけが特別なのではない。すなわち $\{f,u\}$ は、$u$ の生む動かし方で動かしたとき、$f$ がどれだけの割合で変わるかを表す。命題 \ref{prop:cm-constants} の三つの式は、次のように読める。
+\begin{enumerate}
+\item $\{K,P\}=m$：平行移動すると、$K$ は一定の割合 $m$ で増える。
+\item $\{K,H\}=P$：時間がたつと、$K$ は割合 $P$ で増える。
+\item $\{P,H\}=F$：時間がたつと、$P$ は一定の割合 $F$ で増える。
+\end{enumerate}
+第一の式から、$K$ は位置の $m$ 倍とみなせる。すると第二の式は $P$ が質量と速度の積であることを、第三の式は $m\ddot q=F$ を言っている。これを以下で確かめる。
+\end{interpretation}
+%% END 0F1D
+
 %% BLOCK id=Z5A8 kind=def topic=cm-mass basis=reading uses=4BSN
 \begin{definition}[質量]\label{def:cm-mass}
 $m=\{K,P\}$ を\textbf{質量}という。
@@ -468,7 +480,7 @@ p=\{K,H\}=m\frac{\partial H}{\partial p},\qquad F=\{P,H\}=-\frac{\partial H}{\pa
 \begin{interpretation}[現象に戻す]
 仮定したのは、群が作用するシンプレクティック多様体だけである。そこから、状態の空間が $\mathbb{R}^2$ であることと、$H$ の形が出た。残る自由は、数 $m$, $F$, $E_0$ だけである。$E_0$ は運動に影響しない。$p=m\dot q$ なので、$p^2/2m=m\dot q^2/2$ はふつうの運動エネルギーであり、$-Fq$ は一定の力 $F$ の位置エネルギーである。
 
-$F=0$ のときが、自由な粒子である。$H=p^4$ のような $H$ は排除された。$F=-mg$ とすると、\ref{sec:cm-fall} 節の自由落下になる。ただし、一定の力 $F$ が許されるのは、直線の上では向きを変える回転を考えないからである。次の節で見るように、3 次元では、回転の対称性によって $F=0$ となる。また、場所によって変わる力は、平行移動の対称性と両立しないので、直線の上でもここからは出ない。
+$F=0$ のときが、自由な粒子である。$H=p^4$ のような $H$ は排除された。$F=-mg$ とすると、\ref{sec:cm-fall} 節の自由落下になる。ただし、一定の力 $F$ が許されるのは、直線の上では向きを変える回転を考えないからである。\ref{sec:cm-space} 節で見るように、3 次元では、回転の対称性によって $F=0$ となる。また、場所によって変わる力は、平行移動の対称性と両立しないので、直線の上でもここからは出ない。それは \ref{sec:cm-force} 節で扱う。
 \end{interpretation}
 %% END FNWH
 
@@ -484,6 +496,32 @@ $F=0$ のときが、自由な粒子である。$H=p^4$ のような $H$ は排�
 \end{interpretation}
 %% END WWGN
 
+%% BLOCK id=A6T3 kind=interp role=main topic=cm-constants-roles basis=hand-calc uses=4BSN,TJNZ,FVKZ
+\begin{interpretation}[定数の整理]\label{int:cm-constants-roles}
+ここまでに出た定数は、二種類に分かれる。
+
+一つは、作用を区別する定数 $m$ と $F$ である。$m\ne0$ のとき、群の作用は、同型を除いてこの二つの数で決まる。物理的な違いはここにだけある。どちらも $M$ の上の定数なので、時刻にも、場所にも、速度にもよらない。
+
+もう一つは、作用から関数を選ぶときの定数である。$P,K,H$ のそれぞれに一つずつあり、作用には影響しない。座標 $(q,p)$ で書くと
+\[
+P=p+c_1,\qquad K=mq+c_2,\qquad H=\frac{p^2}{2m}-Fq+c_3
+\]
+である。$\{K,H\}=P$ とすると $c_1=0$ に決まる。$c_2$ は位置の原点の取り方、$c_3=E_0$ はエネルギーの基準の取り方である。
+\end{interpretation}
+%% END A6T3
+
+%% BLOCK id=7EP2 kind=remark role=main topic=cm-frames basis=hand-calc uses=A6T3,P99V
+\begin{remark}[速度の基準と位置の原点]
+位置の原点は自由に選べるのに、$p=0$ となる速度が決まっているのは、絶対的な静止があるからではない。「時間だけを進める」という動かし方を選んだときに、座標系を選んでいるからである。
+
+駅を原点とする座標 $(x,t)$、駅から $100$ 進んだ所を原点とする座標 $(x-100,\,t)$、速度 $b$ の電車を原点とする座標 $(x-bt,\,t)$ を比べる。それぞれの座標で場所を止めて時間を $s$ だけ進める動きを、はじめの座標で書くと、順に
+\[
+(x,\,t+s),\qquad (x,\,t+s),\qquad (x+bs,\,t+s)
+\]
+となる。原点をずらしても動かし方は変わらないが、電車に乗ると変わる。電車の座標では、$H$ と $P$ の代わりに $H-bP$ と $P-mb$ を使うことになり、$\{K,H-bP\}=P-mb$ が成り立つ。
+\end{remark}
+%% END 7EP2
+
 %% BLOCK id=DHMZ kind=remark role=main topic=cm-heisenberg basis=hand-calc uses=P99V,SRWB
 \begin{remark}[時空への作用を忘れると]
 $n=1$ のガリレイ群は、対角成分が $1$ の 3 次の上三角行列の群、すなわちハイゼンベルク群と同型である。
@@ -495,6 +533,48 @@ $n=1$ のガリレイ群は、対角成分が $1$ の 3 次の上三角行列の
 抽象的な群としては、$v$ と $s$ の役割を入れ替える自己同型があり、速度の変更と時間のずれを区別できない。区別しているのは、時空への作用である。$n\ge2$ では、回転で $v$ は動き、$s$ は動かないので、群だけでも区別できる。
 \end{remark}
 %% END DHMZ
+
+\section{質量はどこから来るか}\label{sec:cm-mass-origin}
+
+%% BLOCK id=BNST kind=prose role=main topic=cm-without-form basis=reading uses=TJNZ
+前の節では、シンプレクティック形式 $\omega$ があることを仮定した。これは形式の選択である。そこで、$\omega$ を使わずに、群の作用だけから何が言えるかを調べる。代わりに、状態が位置と速度で決まることを、次の形で仮定する。平行移動と速度の変更のなす群 $\mathbb{R}^2$ が、$M$ に単純推移的に作用する。
+%% END BNST
+
+%% BLOCK id=1H2T kind=thm topic=cm-without-form basis=hand-calc uses=BNST,XZKL
+\begin{proposition}[作用だけから決まる運動]\label{prop:cm-without-form}
+$n=1$ とし、多様体 $M$ に $G$ が滑らかに作用し、$T_a,B_b$ のなす群 $\mathbb{R}^2$ の作用は単純推移的であるとする。このとき、$M$ の座標 $(q,v)$ と実数 $\alpha$ があって、$T_a$ は $(q+a,\,v)$ に、$B_b$ は $(q,\,v+b)$ に移し、運動は
+\[
+\dot q=v,\qquad \dot v=\alpha
+\]
+で決まる。また、$G$ の作用で変わらない $M$ の上のシンプレクティック形式は、$0$ でない定数 $m$ による $m\,dq\wedge dv$ だけである。
+\end{proposition}
+%% END 1H2T
+
+%% BLOCK id=D0F2 kind=proof topic=cm-without-form basis=hand-calc uses=1H2T,5GV8
+\begin{proof}
+点 $y_0\in M$ を選ぶと、$(q,v)\mapsto T_qB_vy_0$ は $\mathbb{R}^2$ から $M$ への微分同相であり、これを座標とする。時間発展のベクトル場を $X=A\,\partial_q+B\,\partial_v$ とおく。平行移動は時間発展と可換なので、$A,B$ は $q$ によらない。命題 \ref{prop:cm-constants} の証明で使った群の関係から $\Phi_tB_b=T_{tb}B_b\Phi_t$ である。これを $t=0$ で微分すると
+\[
+A(v+b)=A(v)+b,\qquad B(v+b)=B(v)
+\]
+となる。よって $A=v+c$ であり、$B=\alpha$ は定数である。$y_0$ を $B_{-c}y_0$ に取り替えて $v$ の基準をずらせば、$c=0$ となる。
+
+$T_a,B_b$ で変わらない $2$ 形式は、$dq\wedge dv$ の定数倍である。時間発展は $(q,v)\mapsto(q+tv+\alpha t^2/2,\ v+\alpha t)$ で、その微分の行列式は $1$ なので、これらを変えない。非退化であることは、定数が $0$ でないことと同値である。
+\end{proof}
+%% END D0F2
+
+%% BLOCK id=X1GG kind=interp role=main topic=cm-mass-origin basis=hand-calc uses=1H2T,TJNZ
+\begin{interpretation}[質量は $\omega$ の倍率]\label{int:cm-mass-scale}
+群の作用だけから、$\ddot q=\alpha$ という運動方程式が出る。しかし、現れる数は加速度 $\alpha$ だけで、質量は現れない。質量は、不変な $\omega$ を選ぶときの倍率 $m$ である。$p=mv$ とおけば $\omega=dq\wedge dp$ となり、前の節の結果に戻る。二つの数の関係は $F=m\alpha$ である。
+
+したがって、1 個の粒子の運動 $\ddot q=\alpha$ を見ているだけでは、質量はわからない。質量が運動に現れるのは、\ref{sec:cm-two} 節で見るように、二つ以上の粒子が力を及ぼし合うときである。
+\end{interpretation}
+%% END X1GG
+
+%% BLOCK id=96SU kind=remark role=main topic=cm-mass-cohomology basis=hand-calc uses=4BSN,X1GG
+\begin{remark}[群から見た質量]
+関数は定数の差を除いてしか決まらないので、$G$ のリー代数 $\mathfrak{g}$ の関係式は、ポアソン括弧では定数だけずれてよい。関数の選び直しで消せないずれは、2 次のコホモロジー $H^2(\mathfrak{g},\mathbb{R})$ の元を定める。$n=1$ ではこの空間は 2 次元で、$m$ と $F$ がその座標になる。すなわち、$m$ と $F$ という数が現れうることは、$\mathfrak{g}$ だけで決まっている。$n=3$ では 1 次元で、$m$ だけが残ることが知られている。
+\end{remark}
+%% END 96SU
 
 \section{空間の中の粒子}\label{sec:cm-space}
 
@@ -549,7 +629,7 @@ H=\frac{|p|^2}{2m}+E_0
 \begin{interpretation}[現象に戻す：慣性の法則]
 ハミルトン方程式は $\dot q=p/m$, $\dot p=0$ となる。粒子は、静止を続けるか、等速直線運動を続ける。これが\textbf{慣性の法則}である。運動量が質量と速度の積であることも、$n=1$ の場合と同じく結論として出る。
 
-ただし、何もない所から慣性の法則が出たわけではない。静止した粒子と、一定の速度で動く粒子とに同じ法則が成り立つことは、速度の変更が作用するという仮定に含まれている。仮定の内容が、群の作用という形に整理されたのである。
+ただし、何もない所から慣性の法則が出たわけではない。このような法則が成り立つ特別な座標系（慣性系）があることは、時空を固定してガリレイ群の作用を認めたときに仮定している。静止した粒子と、一定の速度で動く粒子とに同じ法則が成り立つことは、速度の変更が作用するという仮定に含まれている。仮定の内容が、群の作用という形に整理されたのである。
 \end{interpretation}
 %% END KS50
 
@@ -565,9 +645,170 @@ $N$ が 1 点なら、状態は位置と運動量だけで決まる。$N=S^2$ �
 \[
 H=\frac{|p|^2}{2m}+mgq_3
 \]
-では、$|p|^2/2m$ の部分が対称性から来ており、$mgq_3$ の部分は手で入れたものである。これが、次の「入力」の層である。二つの粒子を考えて作用反作用の法則を出すことも、まだ行っていない。
+では、$|p|^2/2m$ の部分が対称性から来ており、$mgq_3$ の部分は手で入れたものである。これが、次の節で扱う「入力」の層である。
 \end{interpretation}
 %% END GKC2
+
+\section{力の入力}\label{sec:cm-force}
+
+%% BLOCK id=AFZJ kind=prose role=main topic=cm-relax basis=hand-calc uses=TJNZ,UBQ2
+ばねにつながれた物を考える。ばねが自然の長さになる位置を $0$ とする。物をそこに静かに置くと、いつまでも止まっている。しかし、$1$ だけずらして静かに置くと、振動を始める。「待ってからずらす」のと「ずらしてから待つ」のとで、結果が違う。平行移動と時間発展が可換でないのである。ばねの端を留めた壁のような外の物があって、場所によって条件が違うからである。
+
+したがって、この系にガリレイ群は作用しない。そこで、仮定をゆるめる。状態の空間 $M=T^*\mathbb{R}^n$ と、その上の平行移動と速度の変更の作用は、前の節までに得たものをそのまま使う。$K_i=mq_i$, $P_i=p_i$ である。時間発展も、一つの関数 $H$ の生む流れであるとする。外すのは、平行移動と時間発展の関係 $\{P_i,H\}=(\text{定数})$ である。もう一つの関係 $\{K_i,H\}=P_i$ は残す。
+%% END AFZJ
+
+%% BLOCK id=3Z1F kind=thm topic=cm-potential basis=hand-calc uses=AFZJ
+\begin{proposition}[運動方程式]\label{prop:cm-potential}
+$M=T^*\mathbb{R}^n$ の上の関数 $H$ について、次の三つは同値である。
+\begin{enumerate}
+\item すべての $i$ で $\{K_i,H\}=P_i$ である。
+\item 時間発展に沿って $p=m\dot q$ である。
+\item 位置だけの関数 $V$ があって、$H=|p|^2/2m+V(q)$ である。
+\end{enumerate}
+このとき、運動は $m\ddot q=-\nabla V(q)$ で決まる。
+\end{proposition}
+%% END 3Z1F
+
+%% BLOCK id=WPAE kind=proof topic=cm-potential basis=hand-calc uses=3Z1F,XPKW
+\begin{proof}
+$\{K_i,H\}=m\,\partial H/\partial p_i=m\dot q_i$ なので、はじめの二つは同値である。$V=H-|p|^2/2m$ とおくと、第一の条件は、すべての $i$ で $\partial V/\partial p_i=0$ となること、すなわち $V$ が $q$ だけの関数であることと同値である。このとき $\dot p_i=-\partial V/\partial q_i$ であり、$p=m\dot q$ と合わせて最後の式を得る。
+\end{proof}
+%% END WPAE
+
+%% BLOCK id=N6BJ kind=interp role=main topic=cm-second-law basis=hand-calc uses=3Z1F,C220
+\begin{interpretation}[力とは何か]\label{int:cm-force}
+$-\nabla V$ が\textbf{力}であり、$V$ を位置エネルギー、または\textbf{ポテンシャル}という。命題の式が、三法則の二つめの\textbf{運動方程式}である。質量 $m$ と $|p|^2/2m$ は対称性から来ており、$V$ は物理の入力である。
+
+$\{K_i,V\}=0$ は、$V$ が速度の変更で変わらないことを言っている。$V$ が場所によれば運動量は保存しないが、$H$ は保存する。
+
+$n=1$ では、位置だけによる力はすべて $-V'(q)$ と書ける。$n\ge2$ では、$-\nabla V$ と書けることは力への条件である。摩擦や、磁場の中で電気を帯びた粒子が受ける力のように速度による力は、この命題の形には入らない。
+\end{interpretation}
+%% END N6BJ
+
+%% BLOCK id=QB33 kind=table role=main topic=cm-freedom basis=hand-calc uses=3Z1F,TJNZ
+どの条件を残すかによって、$H$ の自由度は次のように変わる。$n=1$ とし、定数の差を除く。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+残す条件 & $H$ & 決めるべきもの \\
+\midrule
+$\{K,H\}=P$ と $\{P,H\}=(\text{定数})$ & $p^2/2m-Fq$ & 数 $F$ \\
+$\{K,H\}=P$ だけ & $p^2/2m+V(q)$ & 1 変数の関数 $V$ \\
+なし（枠組みだけ） & $H(q,p)$ & 2 変数の関数 $H$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+%% END QB33
+
+%% BLOCK id=EDAT kind=interp role=main topic=cm-spring basis=hand-calc uses=3Z1F,AFZJ
+\begin{interpretation}[例：ばね]\label{int:cm-spring}
+$V=kq^2/2$（$k>0$）とすると、力は $-kq$ で、
+\[
+m\ddot q=-kq,\qquad q=A\cos\bigl(\sqrt{k/m}\;t+\delta\bigr)
+\]
+となる。状態は、楕円 $p^2/2m+kq^2/2=E$ の上を回る。力が伸びに比例することと $k$ の値は、実験でわかることで、枠組みからは出ない。
+
+一方、この形が広く現れることには理由がある。滑らかな $V$ が $V'(0)=0$, $V''(0)>0$ を満たすとき、つり合いの点 $q=0$ の近くでは
+\[
+V(q)=V(0)+\tfrac12V''(0)\,q^2+\cdots
+\]
+なので、小さな揺れは近似的に $k=V''(0)$ のばねになる。力が $0$ でない点の近くで $V$ を 1 次まで近似したものが一定の力であり、地表の近くの自由落下がその例である。
+\end{interpretation}
+%% END EDAT
+
+\section{二つの粒子と作用反作用}\label{sec:cm-two}
+
+%% BLOCK id=DAKQ kind=prose role=main topic=cm-two-phenomenon basis=reading uses=C220
+氷の上で、止まっている二人が押し合うと、互いに逆向きに動き出す。二人が及ぼし合う力は、大きさが等しく、向きが逆である。これは別々の物体にかかる二つの力の関係であり、机の上の本にかかる重力と机が本を支える力のような、一つの物体にかかる力のつり合いとは違う。
+%% END DAKQ
+
+%% BLOCK id=LH3V kind=prose role=main topic=cm-two-setting basis=hand-calc uses=3Z1F,DAKQ
+直線の上に二つの粒子があるとする。状態の空間は、それぞれの状態の空間の直積とし、
+\[
+M=T^*\mathbb{R}\times T^*\mathbb{R},\qquad
+\omega=dq_1\wedge dp_1+dq_2\wedge dp_2,\qquad
+H=\frac{p_1^2}{2m_1}+\frac{p_2^2}{2m_2}+V(q_1,q_2)
+\]
+とおく。$V$ が速度によらないことは、ここでの仮定である。平行移動と速度の変更は、二つの粒子に同時に作用する。$\omega$ が和なので、これらを生む関数も和になり、
+\[
+P=p_1+p_2,\qquad K=m_1q_1+m_2q_2,\qquad \{K,P\}=m_1+m_2,\qquad \{K,H\}=P
+\]
+である。全体の質量は、二つの質量の和になる。
+%% END LH3V
+
+%% BLOCK id=BDFC kind=thm topic=cm-action-reaction basis=hand-calc uses=LH3V
+\begin{proposition}[作用反作用の法則]\label{prop:cm-reaction}
+粒子 $1$ が受ける力を $F_1=-\partial V/\partial q_1$、粒子 $2$ が受ける力を $F_2=-\partial V/\partial q_2$ とする。次の三つは同値である。
+\begin{enumerate}
+\item 二つを同じだけずらしても $V$ は変わらない。すなわち、すべての $s$ で $V(q_1+s,\,q_2+s)=V(q_1,q_2)$ である。
+\item つねに $F_1=-F_2$ である。
+\item 全体の運動量 $P=p_1+p_2$ は、時間がたっても変わらない。
+\end{enumerate}
+このとき、$V$ は差 $q_1-q_2$ だけの関数である。
+\end{proposition}
+%% END BDFC
+
+%% BLOCK id=BGJX kind=proof topic=cm-action-reaction basis=hand-calc uses=BDFC
+\begin{proof}
+第一の式を $s$ で微分すると $\partial V/\partial q_1+\partial V/\partial q_2=0$、すなわち $F_1+F_2=0$ となる。逆に、これがすべての点で成り立てば、$V(q_1+s,q_2+s)$ は $s$ によらない。$\dot p_1=F_1$, $\dot p_2=F_2$ なので、$F_1+F_2=0$ は $\dot P=0$ と同値である。最後の主張は、第一の式で $s=-q_2$ とすればわかる。
+\end{proof}
+%% END BGJX
+
+%% BLOCK id=MLM8 kind=interp role=main topic=cm-third-law basis=hand-calc uses=BDFC,Z7KN,FNWH
+\begin{interpretation}[現象に戻す：作用反作用]\label{int:cm-reaction}
+第一の条件は、二つの粒子の外に物がなく、全体をどこに置いても法則が同じであることを表す。ポアソン括弧で書けば $\{P,H\}=0$ である。三法則の三つめは、全体の平行移動の対称性から出る。二つの粒子では、作用反作用の法則と運動量の保存は、同じ内容の言い換えである。
+
+例として、二つの粒子をばねでつなぐと、$V=k(q_1-q_2)^2/2$（自然の長さを $0$ とする）であり、力は $-k(q_1-q_2)$ と $+k(q_1-q_2)$ になる。
+
+ばねの端を壁に留めた場合や自由落下で運動量が保存しなかったのは、壁や地球を、粒子ではなく外の物として扱ったからである。それらも数えに入れれば、全体の平行移動の対称性が戻る。
+\end{interpretation}
+%% END MLM8
+
+%% BLOCK id=EYWQ kind=interp role=main topic=cm-mass-measurement basis=hand-calc uses=BDFC,X1GG
+\begin{interpretation}[質量を測る]
+はじめに二人が止まっていれば $P=0$ なので、押し合った後の速度は $m_1v_1+m_2v_2=0$ を満たす。$40$ kg の人が毎秒 $3$ m で動き出せば、$60$ kg の人は逆向きに毎秒 $2$ m で動き出す。逆に、速度の比から、質量の比 $m_1/m_2=-v_2/v_1$ がわかる。1 個の粒子の運動からは見えなかった倍率 $m$ が、二つの粒子の間では比として測れる。これが、$m$ を質量と呼ぶ理由である。
+\end{interpretation}
+%% END EYWQ
+
+%% BLOCK id=GN1K kind=interp role=main topic=cm-two-freedom basis=hand-calc uses=LH3V,BDFC,TJNZ
+\begin{interpretation}[なぜ $V$ の自由が残るのか]
+1 個の粒子では、対称性を保つ限り $H$ は決まってしまった。二つの粒子では、対称性を保ったまま $V(q_1-q_2)$ を選べる。違いは、作用が推移的かどうかにある。同じ関係式を満たす二つの $H$ の差は、平行移動と速度の変更で変わらない関数である。1 個の粒子では、この作用が推移的なので、差は定数になる。二つの粒子では、$M$ は 4 次元で、同時に動かす操作では、差 $q_1-q_2$ と相対速度 $p_1/m_1-p_2/m_2$ が変わらない。その分だけ自由が残る。対称性だけなら、$V$ は相対速度によってもよい。
+
+全体の運動を除いたエネルギーは
+\[
+H-\frac{P^2}{2(m_1+m_2)}=\frac{\mu\,\dot r^2}{2}+V,\qquad r=q_1-q_2,\quad \mu=\frac{m_1m_2}{m_1+m_2}
+\]
+である。これは $G$ の作用で変わらない量で、1 個の粒子の場合の定数 $E_0$ にあたる。
+\end{interpretation}
+%% END GN1K
+
+%% BLOCK id=7MEP kind=interp role=main topic=cm-collision basis=hand-calc uses=GN1K
+\begin{interpretation}[例：衝突]
+$V=0$ なら、二つの粒子はすり抜ける。ぶつかるとは、近づいたときだけ大きくなる $V(r)$ があることである。離れた所で $V=0$ とすると、上の式から、離れているときの $|\dot r|$ は衝突の前後で等しい。$V$ の山が $\mu\dot r^2/2$ より高ければ、$r$ は手前で止まって戻るので、$\dot r$ の符号が変わる。これがはね返りである。前後の速度の関係は $V$ の細かい形によらず、質量が等しければ、二つの粒子は速度を交換する。くっついたり熱が出たりする衝突を扱うには、物の中の多くの粒子の動きも考える必要がある。
+\end{interpretation}
+%% END 7MEP
+
+%% BLOCK id=PJF9 kind=remark role=main topic=cm-many basis=hand-calc uses=BDFC
+\begin{remark}[空間の中の粒子と、三つ以上の粒子]
+3 次元の空間でも同じ議論ができる。さらに、二つの粒子を同時に回転しても $V$ が変わらないとすると、$V$ は距離 $|q_1-q_2|$ だけの関数になり、力は二つの粒子を結ぶ直線の方向を向く。粒子が三つ以上のとき、平行移動の対称性から言えるのは、力の合計が $0$ になることだけである。二つずつの間で作用反作用の法則が成り立つには、$V$ が二つずつの項 $V_{ij}(q_i-q_j)$ の和であることが要る。
+\end{remark}
+%% END PJF9
+
+%% BLOCK id=YG3F kind=table role=main topic=cm-three-laws basis=reading uses=KS50,N6BJ,MLM8
+三法則が何から出たかをまとめる。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+法則 & 仮定したこと & 導いたこと \\
+\midrule
+慣性の法則 & 時空とガリレイ群の作用、推移性 & $\dot q=p/m$, $\dot p=0$ \\
+運動方程式 & $\{K_i,H\}=P_i$ と、入力 $V$ & $m\ddot q=-\nabla V$ \\
+作用反作用の法則 & 全体の平行移動の対称性 & $F_1=-F_2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+どれも、枠組みの二つの仮定を前提にしている。
+%% END YG3F
 
 \section{三つの書き方}\label{sec:cm-forms}
 
@@ -591,9 +832,121 @@ H=\frac{|p|^2}{2m}+mgq_3
 
 %% BLOCK id=PMQA kind=interp role=main topic=cm-why-hamilton basis=reading uses=G3TT,881W
 \begin{interpretation}[ハミルトン形式を選ぶ理由]
-ルジャンドル変換 $TQ\to T^*Q$, $(q,v)\mapsto(q,\partial L/\partial v)$ が微分同相なら、ラグランジュ形式とハミルトン形式は同値である。このノートでハミルトン形式を使うのは、状態の空間が正面に出るので群の作用をそのまま書けることと、量子力学と対応させやすいことによる。また、この形式は余接束に限らず、一般のシンプレクティック多様体で意味を持つ。ラグランジュ形式は、束縛のある系で座標を自由に選びたいときや、相対論、場の理論に向いている。必要になった所で導入する。
+ルジャンドル変換 $TQ\to T^*Q$, $(q,v)\mapsto(q,\partial L/\partial v)$ が微分同相なら、ラグランジュ形式とハミルトン形式は同値である。このノートでハミルトン形式を使うのは、状態の空間が正面に出るので群の作用をそのまま書けることと、量子力学と対応させやすいことによる。また、この形式は余接束に限らず、一般のシンプレクティック多様体で意味を持つ。ラグランジュ形式は、束縛のある系で座標を自由に選びたいときや、相対論、場の理論に向いている。次の節で、この形式でも同じ質量が現れることを確かめ、一般の $Q$ を扱う。
 \end{interpretation}
 %% END PMQA
+
+\section{ラグランジュ形式と、一般の配置空間}\label{sec:cm-lagrange}
+
+%% BLOCK id=GYSG kind=prose role=main topic=cm-lagrange-setting basis=reading uses=G3TT
+質量が、ハミルトン形式を選んだために現れたものではないことを、ラグランジュ形式で確かめる。関数 $L(q,\dot q)$ に対して、運動は $\int L\,dt$ が停留する経路、すなわち
+\[
+\frac{d}{dt}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}
+\]
+を満たす経路である。$L$ に、関数 $w(q,t)$ の時間の全微分 $\frac{d}{dt}w(q(t),t)=\partial_tw+\dot q\,\partial_qw$ を足しても、端点を止めた経路の比較は変わらないので、運動は同じである。そこで、対称性としては、$L$ が\textbf{全微分の差を除いて}変わらないことを求める。
+%% END GYSG
+
+%% BLOCK id=9KLH kind=thm topic=cm-lagrange-mass basis=hand-calc uses=GYSG
+\begin{proposition}[ラグランジュ形式での質量]\label{prop:cm-lagrange}
+$n=1$ とする。滑らかな関数 $L(q,v)$ が、平行移動 $q\mapsto q+a$ と速度の変更 $(q,v)\mapsto(q+bt,\,v+b)$ のそれぞれで、全微分の差を除いて変わらないとする。このとき、実数 $m,F$ があって、全微分の差を除いて
+\[
+L=\frac{mv^2}{2}+Fq
+\]
+である。
+\end{proposition}
+%% END 9KLH
+
+%% BLOCK id=69MC kind=proof topic=cm-lagrange-mass basis=hand-calc uses=9KLH
+\begin{proof}
+全微分 $\partial_tw+v\,\partial_qw$ は、$v$ について 1 次以下である。よって $\partial_v^2L$ は、平行移動でも速度の変更でも変わらず、定数である。これを $m$ とすると、$L=mv^2/2+\beta(q)v+\sigma(q)$ と書ける。$\beta(q)v$ は $\beta$ の原始関数の全微分なので、除いてよい。すると、平行移動についての仮定から、$\sigma(q+a)-\sigma(q)$ は、ある $w$ の全微分 $\partial_tw+v\,\partial_qw$ に等しい。$v$ の係数を比べると $\partial_qw=0$ なので、$\sigma(q+a)-\sigma(q)$ は $q$ によらない。したがって $\sigma$ は 1 次以下の関数 $Fq+c$ であり、定数 $c$ は $ct$ の全微分である。
+\end{proof}
+%% END 69MC
+
+%% BLOCK id=37NQ kind=interp role=main topic=cm-same-parameters basis=hand-calc uses=9KLH,96SU,BDFC
+\begin{interpretation}[同じ数が現れる]
+運動は $m\ddot q=F$ であり、\ref{sec:cm-line} 節と同じ二つの数が現れた。ハミルトン形式では「関数は定数の差を除いて決まる」こと、ラグランジュ形式では「全微分の差を許す」ことが、質量の現れる余地を作っている。二つの形式は $p=\partial L/\partial v=mv$, $H=pv-L$ で移り合う。
+
+外とやり取りのない $N$ 個の粒子では、$L=\sum_im_i|v_i|^2/2-V$ とし、$V$ が全体の平行移動で変わらないとする。このとき $V$ は差 $q_i-q_j$ だけの関数で、$m_i\ddot q_i=-\partial V/\partial q_i$ となる。
+\end{interpretation}
+%% END 37NQ
+
+%% BLOCK id=EESW kind=table role=main topic=cm-configuration basis=reading uses=GYSG
+次に、位置の空間を $\mathbb{R}^n$ から一般の多様体に広げる。多様体 $Q$ は、物の配置の全体を表す。これを\textbf{配置空間}という。空間そのものが曲がっているという意味ではない。
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+物 & 配置空間 $Q$ \\
+\midrule
+空間の中の $N$ 個の粒子 & $\mathbb{R}^{3N}$ \\
+振り子 & $S^1$（角度） \\
+二重振り子 & $S^1\times S^1$ \\
+球面の上を動く粒子 & $S^2$ \\
+1 点を固定して回る剛体（こま） & $SO(3)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+一般の $Q$ にはガリレイ群は作用しない。しかし、各点 $q$ の接空間 $T_qQ$ はベクトル空間なので、速度に一定のベクトルを足すことはできる。そこで、速度の変更についての条件だけを、各点で求める。
+%% END EESW
+
+%% BLOCK id=8HYE kind=thm topic=cm-metric basis=hand-calc uses=EESW
+\begin{proposition}[$L$ の形]\label{prop:cm-metric}
+$TQ$ の上の滑らかな関数 $L$ について、各点 $q$ と各 $b\in T_qQ$ で、$L(q,v+b)-L(q,v)$ が $v$ について 1 次以下の多項式であるとする。このとき
+\[
+L(q,v)=\tfrac12\,\kappa_q(v,v)+A_q(v)-V(q)
+\]
+となる。$\kappa_q$ は $T_qQ$ の上の対称双線型形式、$A$ は $Q$ の上の 1 形式、$V$ は $Q$ の上の関数である。さらに、$\kappa$ が正定値で $A=0$ なら、$\kappa$ はリーマン計量であり、運動は
+\[
+\nabla_{\dot q}\,\dot q=-\operatorname{grad}V
+\]
+で決まる。$\nabla$ と $\operatorname{grad}$ は、計量 $\kappa$ によるレヴィ・チヴィタ接続と勾配である。
+\end{proposition}
+%% END 8HYE
+
+%% BLOCK id=EDX1 kind=proof topic=cm-metric basis=hand-calc uses=8HYE
+\begin{proof}
+仮定から、$v$ についての 2 階微分は $v+b$ と $v$ で等しいので、$v$ によらない。よって $L$ は $v$ について 2 次以下の多項式である。2 次、1 次、0 次の部分が、順に $\kappa/2$, $A$, $-V$ である。
+
+$A=0$ とし、座標で $\kappa=(\kappa_{ij})$ と書くと、運動の式は
+\[
+\sum_j\kappa_{ij}\ddot q_j+\sum_{j,k}\Bigl(\frac{\partial\kappa_{ij}}{\partial q_k}-\frac12\frac{\partial\kappa_{jk}}{\partial q_i}\Bigr)\dot q_j\dot q_k=-\frac{\partial V}{\partial q_i}
+\]
+となる。$(\kappa_{ij})$ の逆行列を掛けると、左辺は $\nabla_{\dot q}\dot q$ の成分、右辺は $-\operatorname{grad}V$ の成分になる。
+\end{proof}
+%% END EDX1
+
+%% BLOCK id=P9J9 kind=interp role=main topic=cm-metric-reading basis=hand-calc uses=8HYE,3Z1F
+\begin{interpretation}[質量は計量になる]\label{int:cm-metric}
+$Q=\mathbb{R}^{3N}$ では $\kappa=\sum_im_i|dq_i|^2$ であり、質量は計量の係数である。一般の $Q$ では、質量の役割を計量 $\kappa$ が担い、力の役割を $V$ が担う。$V=0$ なら、運動は測地線になる。これは慣性の法則にあたる。$\mathbb{R}^n$ での平行移動の対称性は、$\kappa$ が場所によらないことを言っていた。
+
+1 次の項 $A$ は、2 次式という条件が許すので現れただけで、ここではまだ物理の意味を持たない。電磁気を扱うときに、磁場との関係を調べる。
+
+ハミルトン形式には、$p=\kappa_q(v,\ \cdot\ )+A_q$ によって移る。$\kappa$ が正定値なら、これは $TQ$ から $T^*Q$ への微分同相である。
+\end{interpretation}
+%% END P9J9
+
+%% BLOCK id=3VK0 kind=interp role=main topic=cm-pendulum basis=hand-calc uses=8HYE,EDAT
+\begin{interpretation}[例：振り子]\label{int:cm-pendulum}
+長さ $\ell$ の軽い棒の先に、質量 $m$ のおもりを付ける。真下から測った角度を $\theta$ とすると、$Q=S^1$ で、おもりの速さは $\ell|\dot\theta|$、高さは $-\ell\cos\theta$ である。よって
+\[
+L=\frac{m\ell^2\dot\theta^2}{2}+mg\ell\cos\theta,\qquad \ddot\theta=-\frac g\ell\sin\theta
+\]
+となる。計量は $\kappa=m\ell^2d\theta^2$、$V=-mg\ell\cos\theta$ である。棒がおもりを引く力を考えなくても、運動が決まる。揺れが小さいときは $\sin\theta$ を $\theta$ で近似でき、ばねと同じ式になる。
+\end{interpretation}
+%% END 3VK0
+
+%% BLOCK id=F6V1 kind=remark role=main topic=cm-metric-relativity basis=reading uses=P9J9
+\begin{remark}[相対論の計量との違い]
+一般相対論では、時空に計量があり、力を受けない物は測地線に沿って動く。測地線という数学は共通だが、計量の置き場所と質量の役割が違う。ここでの $\kappa$ は配置空間の計量で、質量はその係数であり、物ごとに違う。一般相対論の計量は時空の計量で、どの物にも共通であり、質量やエネルギーはそれを曲げる原因になる。
+\end{remark}
+%% END F6V1
+
+%% BLOCK id=F6H1 kind=interp role=main topic=cm-invariants basis=reading uses=9KLH
+\begin{interpretation}[対称性から $L$ を決める]
+命題 \ref{prop:cm-lagrange} の手順は、次のようにまとめられる。変数と、群の作用を決める。運動を変えない差を許して、不変な $L$ をすべて求める。残った係数を実験で決める。これは、不変元を求めるという表現論の問題である。たとえば、変数がベクトル $q\in\mathbb{R}^3$ で、$V$ が回転で変わらない多項式なら、$V$ は $|q|^2$ の多項式になる。
+
+同じ手順は、場の理論で広く使われる。ただし、対称性だけでは多くの項が残るので、次数や微分の回数の低い項に限るといった条件を加える。
+\end{interpretation}
+%% END F6H1
 
 \section{量子力学との対応}\label{sec:cm-quantum}
 
@@ -632,5 +985,15 @@ $T^*\mathbb{R}^3\times N$、$N$ は 1 点か $S^2$ & $L^2(\mathbb{R}^3)\otimes\o
 質量の現れ方は似ている。古典力学では、関数が定数の差を除いてしか決まらないので、可換な変換から $0$ でない括弧 $\{K_i,P_j\}$ が生じうる。量子力学では、状態が直線なので、可換な変換を表す作用素が位相の分だけずれうる。
 \end{interpretation}
 %% END 5APA
+
+%% BLOCK id=PV4R kind=interp role=main topic=cm-orbits basis=hand-calc uses=TJNZ,96SU,L5YS
+\begin{interpretation}[粒子の分類と表現]
+推移的な作用の分類は、線型な表現ともつながっている。$n=1$ とする。$P,K,H$ と定数 $m,F$ は、$\mathfrak{g}$ に、すべての元と可換な二つの元を付け加えたリー代数 $\hat{\mathfrak{g}}$ の関係式を満たす。そこで、状態にこれらの値を対応させる写像 $M\to\hat{\mathfrak{g}}^*$ ができる。$m\ne0$ のとき、その像は
+\[
+H=\frac{P^2}{2m}-\frac{F}{m}K+E_0
+\]
+という曲面であり、$\hat{\mathfrak{g}}^*$ への線型な作用（余随伴作用）の一つの軌道である。すなわち、1 個の粒子を分類することは、この線型表現の軌道を分類することにあたる。量子力学で既約表現を分類することが、これに対応する。
+\end{interpretation}
+%% END PV4R
 
 \end{document}

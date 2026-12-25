@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 二つの粒子と作用反作用 — 古典力学</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">古典力学</a><ol><li><a href="sec-overview.html" class=""><span class="no">1</span>全体の見取り図</a></li><li><a href="sec-cm-phenomenon.html" class=""><span class="no">2</span>現象</a></li><li><a href="sec-cm-fall.html" class=""><span class="no">3</span>例：自由落下</a></li><li><a href="sec-cm-translation.html" class=""><span class="no">4</span>枠組み：数学への翻訳</a></li><li><a href="sec-cm-theorems.html" class=""><span class="no">5</span>枠組みから言えること</a></li><li><a href="sec-cm-back.html" class=""><span class="no">6</span>枠組みだけでは決まらないこと</a></li><li><a href="sec-cm-galilei.html" class=""><span class="no">7</span>対称性：ガリレイ群</a></li><li><a href="sec-cm-line.html" class=""><span class="no">8</span>直線の上の粒子</a></li><li><a href="sec-cm-mass-origin.html" class=""><span class="no">9</span>質量はどこから来るか</a></li><li><a href="sec-cm-space.html" class=""><span class="no">10</span>空間の中の粒子</a></li><li><a href="sec-cm-force.html" class=""><span class="no">11</span>力の入力</a></li><li><a href="sec-cm-two.html" class="cur"><span class="no">12</span>二つの粒子と作用反作用</a></li><li><a href="sec-cm-forms.html" class=""><span class="no">13</span>三つの書き方</a></li><li><a href="sec-cm-lagrange.html" class=""><span class="no">14</span>ラグランジュ形式と、一般の配置空間</a></li><li><a href="sec-cm-quantum.html" class=""><span class="no">15</span>量子力学との対応</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a></div>
+<h1 id="sec:cm-two"><span class="secno" data-lv="0">12</span> 二つの粒子と作用反作用</h1>
+<p><span class="anchor"></span></p>
+<p>氷の上で、止まっている二人が押し合うと、互いに逆向きに動き出す。二人が及ぼし合う力は、大きさが等しく、向きが逆である。これは別々の物体にかかる二つの力の関係であり、机の上の本にかかる重力と机が本を支える力のような、一つの物体にかかる力のつり合いとは違う。</p>
+<p>直線の上に二つの粒子があるとする。状態の空間は、それぞれの状態の空間の直積とし、 <span class="math display">\[M=T^*\mathbb{R}\times T^*\mathbb{R},\qquad
+\omega=dq_1\wedge dp_1+dq_2\wedge dp_2,\qquad
+H=\frac{p_1^2}{2m_1}+\frac{p_2^2}{2m_2}+V(q_1,q_2)\]</span> とおく。<span class="math inline">\(V\)</span> が速度によらないことは、ここでの仮定である。平行移動と速度の変更は、二つの粒子に同時に作用する。<span class="math inline">\(\omega\)</span> が和なので、これらを生む関数も和になり、 <span class="math display">\[P=p_1+p_2,\qquad K=m_1q_1+m_2q_2,\qquad \{K,P\}=m_1+m_2,\qquad \{K,H\}=P\]</span> である。全体の質量は、二つの質量の和になる。</p>
+<div class="env thm" data-num="43" id="prop:cm-reaction"><p class="env-head"><span class="env-name">命題 43</span><span class="env-title">（作用反作用の法則）</span></p>
+<p> 粒子 <span class="math inline">\(1\)</span> が受ける力を <span class="math inline">\(F_1=-\partial V/\partial q_1\)</span>、粒子 <span class="math inline">\(2\)</span> が受ける力を <span class="math inline">\(F_2=-\partial V/\partial q_2\)</span> とする。次の三つは同値である。</p>
+<ol>
+<li><p>二つを同じだけずらしても <span class="math inline">\(V\)</span> は変わらない。すなわち、すべての <span class="math inline">\(s\)</span> で <span class="math inline">\(V(q_1+s,\,q_2+s)=V(q_1,q_2)\)</span> である。</p></li>
+<li><p>つねに <span class="math inline">\(F_1=-F_2\)</span> である。</p></li>
+<li><p>全体の運動量 <span class="math inline">\(P=p_1+p_2\)</span> は、時間がたっても変わらない。</p></li>
+</ol>
+<p>このとき、<span class="math inline">\(V\)</span> は差 <span class="math inline">\(q_1-q_2\)</span> だけの関数である。</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> 第一の式を <span class="math inline">\(s\)</span> で微分すると <span class="math inline">\(\partial V/\partial q_1+\partial V/\partial q_2=0\)</span>、すなわち <span class="math inline">\(F_1+F_2=0\)</span> となる。逆に、これがすべての点で成り立てば、<span class="math inline">\(V(q_1+s,q_2+s)\)</span> は <span class="math inline">\(s\)</span> によらない。<span class="math inline">\(\dot p_1=F_1\)</span>, <span class="math inline">\(\dot p_2=F_2\)</span> なので、<span class="math inline">\(F_1+F_2=0\)</span> は <span class="math inline">\(\dot P=0\)</span> と同値である。最後の主張は、第一の式で <span class="math inline">\(s=-q_2\)</span> とすればわかる。 ◻</p>
+</div>
+<div class="env ex" data-num="44" id="int:cm-reaction"><p class="env-head"><span class="env-name">解釈 44</span><span class="env-title">（現象に戻す：作用反作用）</span></p>
+<p> 第一の条件は、二つの粒子の外に物がなく、全体をどこに置いても法則が同じであることを表す。ポアソン括弧で書けば <span class="math inline">\(\{P,H\}=0\)</span> である。三法則の三つめは、全体の平行移動の対称性から出る。二つの粒子では、作用反作用の法則と運動量の保存は、同じ内容の言い換えである。</p>
+<p>例として、二つの粒子をばねでつなぐと、<span class="math inline">\(V=k(q_1-q_2)^2/2\)</span>（自然の長さを <span class="math inline">\(0\)</span> とする）であり、力は <span class="math inline">\(-k(q_1-q_2)\)</span> と <span class="math inline">\(+k(q_1-q_2)\)</span> になる。</p>
+<p>ばねの端を壁に留めた場合や自由落下で運動量が保存しなかったのは、壁や地球を、粒子ではなく外の物として扱ったからである。それらも数えに入れれば、全体の平行移動の対称性が戻る。</p>
+</div>
+<div class="env ex" data-num="45"><p class="env-head"><span class="env-name">解釈 45</span><span class="env-title">（質量を測る）</span></p>
+<p>はじめに二人が止まっていれば <span class="math inline">\(P=0\)</span> なので、押し合った後の速度は <span class="math inline">\(m_1v_1+m_2v_2=0\)</span> を満たす。<span class="math inline">\(40\)</span> kg の人が毎秒 <span class="math inline">\(3\)</span> m で動き出せば、<span class="math inline">\(60\)</span> kg の人は逆向きに毎秒 <span class="math inline">\(2\)</span> m で動き出す。逆に、速度の比から、質量の比 <span class="math inline">\(m_1/m_2=-v_2/v_1\)</span> がわかる。1 個の粒子の運動からは見えなかった倍率 <span class="math inline">\(m\)</span> が、二つの粒子の間では比として測れる。これが、<span class="math inline">\(m\)</span> を質量と呼ぶ理由である。</p>
+</div>
+<div class="env ex" data-num="46"><p class="env-head"><span class="env-name">解釈 46</span><span class="env-title">（なぜ <span class="math inline">\(V\)</span> の自由が残るのか）</span></p>
+<p>1 個の粒子では、対称性を保つ限り <span class="math inline">\(H\)</span> は決まってしまった。二つの粒子では、対称性を保ったまま <span class="math inline">\(V(q_1-q_2)\)</span> を選べる。違いは、作用が推移的かどうかにある。同じ関係式を満たす二つの <span class="math inline">\(H\)</span> の差は、平行移動と速度の変更で変わらない関数である。1 個の粒子では、この作用が推移的なので、差は定数になる。二つの粒子では、<span class="math inline">\(M\)</span> は 4 次元で、同時に動かす操作では、差 <span class="math inline">\(q_1-q_2\)</span> と相対速度 <span class="math inline">\(p_1/m_1-p_2/m_2\)</span> が変わらない。その分だけ自由が残る。対称性だけなら、<span class="math inline">\(V\)</span> は相対速度によってもよい。</p>
+<p>全体の運動を除いたエネルギーは <span class="math display">\[H-\frac{P^2}{2(m_1+m_2)}=\frac{\mu\,\dot r^2}{2}+V,\qquad r=q_1-q_2,\quad \mu=\frac{m_1m_2}{m_1+m_2}\]</span> である。これは <span class="math inline">\(G\)</span> の作用で変わらない量で、1 個の粒子の場合の定数 <span class="math inline">\(E_0\)</span> にあたる。</p>
+</div>
+<div class="env ex" data-num="47"><p class="env-head"><span class="env-name">解釈 47</span><span class="env-title">（例：衝突）</span></p>
+<p><span class="math inline">\(V=0\)</span> なら、二つの粒子はすり抜ける。ぶつかるとは、近づいたときだけ大きくなる <span class="math inline">\(V(r)\)</span> があることである。離れた所で <span class="math inline">\(V=0\)</span> とすると、上の式から、離れているときの <span class="math inline">\(|\dot r|\)</span> は衝突の前後で等しい。<span class="math inline">\(V\)</span> の山が <span class="math inline">\(\mu\dot r^2/2\)</span> より高ければ、<span class="math inline">\(r\)</span> は手前で止まって戻るので、<span class="math inline">\(\dot r\)</span> の符号が変わる。これがはね返りである。前後の速度の関係は <span class="math inline">\(V\)</span> の細かい形によらず、質量が等しければ、二つの粒子は速度を交換する。くっついたり熱が出たりする衝突を扱うには、物の中の多くの粒子の動きも考える必要がある。</p>
+</div>
+<div class="env ex" data-num="48"><p class="env-head"><span class="env-name">注意 48</span><span class="env-title">（空間の中の粒子と、三つ以上の粒子）</span></p>
+<p>3 次元の空間でも同じ議論ができる。さらに、二つの粒子を同時に回転しても <span class="math inline">\(V\)</span> が変わらないとすると、<span class="math inline">\(V\)</span> は距離 <span class="math inline">\(|q_1-q_2|\)</span> だけの関数になり、力は二つの粒子を結ぶ直線の方向を向く。粒子が三つ以上のとき、平行移動の対称性から言えるのは、力の合計が <span class="math inline">\(0\)</span> になることだけである。二つずつの間で作用反作用の法則が成り立つには、<span class="math inline">\(V\)</span> が二つずつの項 <span class="math inline">\(V_{ij}(q_i-q_j)\)</span> の和であることが要る。</p>
+</div>
+<p>三法則が何から出たかをまとめる。</p>
+<div class="center">
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">法則</th>
+<th style="text-align: left;">仮定したこと</th>
+<th style="text-align: left;">導いたこと</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">慣性の法則</td>
+<td style="text-align: left;">時空とガリレイ群の作用、推移性</td>
+<td style="text-align: left;"><span class="math inline">\(\dot q=p/m\)</span>, <span class="math inline">\(\dot p=0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">運動方程式</td>
+<td style="text-align: left;"><span class="math inline">\(\{K_i,H\}=P_i\)</span> と、入力 <span class="math inline">\(V\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m\ddot q=-\nabla V\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">作用反作用の法則</td>
+<td style="text-align: left;">全体の平行移動の対称性</td>
+<td style="text-align: left;"><span class="math inline">\(F_1=-F_2\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>どれも、枠組みの二つの仮定を前提にしている。</p>
+
+<div class="pager"><span><a href="sec-cm-force.html">← 11 力の入力</a></span><span><a href="sec-cm-forms.html">13 三つの書き方 →</a></span></div></main></div></body></html>
