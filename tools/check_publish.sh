@@ -27,8 +27,9 @@ if [ -z "$artifact" ] && [ -d _site ]; then artifact=_site; fi
 
 # .github/workflows/pages.yml の Assemble the site と合わせる。
 # 2026-12-24　PDF の一覧に quantum-mechanics を加えた。
+# 2026-12-25　classical-mechanics を加えた。
 set -- site/ ':(glob)docs/*.tex'
-for f in quantum-mechanics; do
+for f in quantum-mechanics classical-mechanics; do
   set -- "$@" "docs/$f.pdf"
 done
 n=0

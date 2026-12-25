@@ -8,7 +8,7 @@ $pdf_mode = 4;    # lualatex
 $lualatex = 'lualatex -interaction=nonstopmode -file-line-error %O %S';
 $aux_dir = '.build';
 $emulate_aux = 1;
-@default_files = ('quantum-mechanics.tex');   # 文書を足したら、ここに並べる（例：('<文書の名前>.tex')）
+@default_files = ('quantum-mechanics.tex', 'classical-mechanics.tex');   # 文書を足したら、ここに並べる（例：('<文書の名前>.tex')）
 
 END {
     if ($? == 0 && !$cleanup_mode && -d $aux_dir) {

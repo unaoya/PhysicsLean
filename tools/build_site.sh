@@ -12,7 +12,7 @@
 # Lean の宣言へのリンク（--edition・--source-url）は、まだ使わない（grh の宣言の表の道具が要る。写していない）。
 # 2026-12-15　日英の進捗は日本語の生成条件に含めない。
 python3 -B -I tools/bilingual.py report || echo "日英の一覧を更新できませんでした。日本語版の生成を続けます。" >&2
-DOCS="${*:-quantum-mechanics}"   # 文書を足したら、ここに名前を並べる（例：DOCS="${*:-<文書の名前>}"）
+DOCS="${*:-quantum-mechanics classical-mechanics}"   # 文書を足したら、ここに名前を並べる（例：DOCS="${*:-<文書の名前>}"）
 [ -n "$DOCS" ] || { echo "文書がまだ無い（tools/build_site.sh の DOCS に名前を足す）"; exit 0; }
 mkdir -p site
 for d in $DOCS; do

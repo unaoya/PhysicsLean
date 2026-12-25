@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 数学への翻訳 — 古典力学</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 入口のページ</a><a class="doc" href="index.html">古典力学</a><ol><li><a href="sec-overview.html" class=""><span class="no">1</span>全体の見取り図</a></li><li><a href="sec-cm-phenomenon.html" class=""><span class="no">2</span>現象</a></li><li><a href="sec-cm-translation.html" class="cur"><span class="no">3</span>数学への翻訳</a></li><li><a href="sec-cm-theorems.html" class=""><span class="no">4</span>数学として言えること</a></li><li><a href="sec-cm-back.html" class=""><span class="no">5</span>現象に戻す</a></li><li><a href="sec-cm-forms.html" class=""><span class="no">6</span>三つの書き方</a></li><li><a href="sec-cm-quantum.html" class=""><span class="no">7</span>量子力学との対応</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a></div>
+<h1 id="sec:cm-translation"><span class="secno" data-lv="0">3</span> 数学への翻訳</h1>
+<p><span class="anchor"></span></p>
+<p>この節では、二つの仮定を置く。これらは証明するものではなく、現象をこのように表すという約束である。</p>
+<p><strong>仮定 1（状態と決定性）。</strong> ある時刻の状態の全体は、滑らかな多様体 <span class="math inline">\(M\)</span> をなす。時刻 <span class="math inline">\(0\)</span> の状態が <span class="math inline">\(x\)</span> なら、時間 <span class="math inline">\(t\)</span> がたった後の状態は <span class="math inline">\(\Phi_t(x)\)</span> と決まり、 <span class="math display">\[\Phi_0=\mathrm{id},\qquad \Phi_{s+t}=\Phi_s\circ\Phi_t\]</span> が成り立つ。</p>
+<p><span class="math inline">\(\Phi\)</span> は、<span class="math inline">\(M\)</span> への <span class="math inline">\(\mathbb{R}\)</span> の滑らかな作用である。第二の式は、どの時刻から始めても法則が同じであることを含んでいる。<span class="math inline">\(\Phi_t\)</span> を <span class="math inline">\(t=0\)</span> で微分すると、<span class="math inline">\(M\)</span> の上のベクトル場になる。</p>
+<div class="env def" data-num="1" id="def:cm-observable"><p class="env-head"><span class="env-name">定義 1</span><span class="env-title">（測れる量）</span></p>
+<p> 位置やエネルギーのような測れる量を、滑らかな関数 <span class="math inline">\(f\colon M\to\mathbb{R}\)</span> で表す。状態が <span class="math inline">\(x\)</span> のとき、その値は <span class="math inline">\(f(x)\)</span> である。</p>
+</div>
+<p><strong>仮定 2（一つの関数で決まる）。</strong> <span class="math inline">\(M\)</span> には<strong>シンプレクティック形式</strong> <span class="math inline">\(\omega\)</span>、すなわち非退化な閉 <span class="math inline">\(2\)</span> 形式が定まっている。時間発展 <span class="math inline">\(\Phi_t\)</span> は、一つの関数 <span class="math inline">\(H\colon M\to\mathbb{R}\)</span> から <span class="math display">\[\omega(X_H,\ \cdot\ )=dH\]</span> によって定まるベクトル場 <span class="math inline">\(X_H\)</span> の流れである。<span class="math inline">\(H\)</span> を<strong>ハミルトニアン</strong>といい、その値を<strong>エネルギー</strong>という。</p>
+<div class="env ex" data-num="2" id="int:cm-why"><p class="env-head"><span class="env-name">解釈 2</span><span class="env-title">（なぜシンプレクティック形式なのか）</span></p>
+<p> 関数 <span class="math inline">\(H\)</span> から時間発展を決める仕組みに次の三つを求めると、この形が自然に出てくる。</p>
+<ol>
+<li><p><span class="math inline">\(dH\)</span> は余接ベクトル、ベクトル場の値は接ベクトルなので、<span class="math inline">\(dH\)</span> から <span class="math inline">\(X_H\)</span> を決めるには、各点で余接空間と接空間の間の線型同型が要る。それを与えるのが、<strong>非退化</strong>な双線型形式 <span class="math inline">\(\omega\)</span> である。</p></li>
+<li><p>どのような <span class="math inline">\(H\)</span> でも、<span class="math inline">\(H\)</span> 自身は時間がたっても変わらないとする。<span class="math inline">\(dH(X_H)=\omega(X_H,X_H)\)</span> であり、<span class="math inline">\(X_H\)</span> は各点で接空間のすべてのベクトルになりうるので、これは <span class="math inline">\(\omega\)</span> が<strong>反対称</strong>であることと同値である。</p></li>
+<li><p>どのような <span class="math inline">\(H\)</span> でも、時間発展が <span class="math inline">\(\omega\)</span> を変えないとする。カルタンの公式から <span class="math display">\[L_{X_H}\omega=d(\iota_{X_H}\omega)+\iota_{X_H}d\omega=ddH+\iota_{X_H}d\omega=\iota_{X_H}d\omega\]</span> なので、同じ理由で、これは <span class="math inline">\(\omega\)</span> が<strong>閉</strong>であること、すなわち <span class="math inline">\(d\omega=0\)</span> と同値である。</p></li>
+</ol>
+</div>
+<div class="env ex" data-num="3"><p class="env-head"><span class="env-name">注意 3</span><span class="env-title">（扱わない場合）</span></p>
+<p>流れ <span class="math inline">\(\Phi_t\)</span> が、すべての <span class="math inline">\(t\)</span> で定義されることを仮定した。力によっては、有限の時間で無限の遠くへ飛び去ることがある。また、外から動かす場合のように、<span class="math inline">\(H\)</span> が時間によって変わる場合は扱っていない。</p>
+</div>
+
+<div class="pager"><span><a href="sec-cm-phenomenon.html">← 2 現象</a></span><span><a href="sec-cm-theorems.html">4 数学として言えること →</a></span></div></main></div></body></html>

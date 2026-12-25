@@ -1,0 +1,329 @@
+% 古典力学のノート。前文は docs/quantum-mechanics.tex（docs/_template.tex の写し）と同じ。2026-12-25
+% コンパイル：このフォルダで latexmk classical-mechanics.tex
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,cd}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+% Lean の名前と場所（対応する宣言が在る時だけ使う。書き方の決まりの 3 節。公開していない）
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\src}[1]{{\small\textsf{\detokenize{#1}}}}
+\newcommand{\leanhead}[2]{\leavevmode\par\nobreak\vspace{-0.2\baselineskip}%
+  {\small\raggedright\noindent Lean の宣言：#1\par\nobreak
+  \def\leanheadtmp{#2}\ifx\leanheadtmp\empty\else\noindent Lean の場所：{\src{#2}}\par\fi}\nobreak\smallskip\noindent\ignorespaces}
+% 論文の中の場所（論文が正本。書き方の決まりの 3 節。公開していない）
+\newcommand{\paperref}[1]{{\small［論文 #1］}}
+% 本論文と [F] のほかの文献（巻末の参考文献の短い名前。書き方の決まりの 3 節。公開していない）
+\newcommand{\litref}[1]{{\small［#1］}}
+
+% 定理環境：すうがくぶんか講座の共通の様式（sgkthm.sty。このフォルダに写しを置いた）。番号は文書全体の通し
+\usepackage{sgkthm}
+\counterwithout{definition}{section}
+\renewcommand{\thedefinition}{\arabic{definition}}
+% 解釈：定理・定義のすぐ後に置く。人がどう考えるとよいかを書く
+\makeatletter
+\theoremstyle{colex}
+\newtheorem{interpretation}[definition]{解釈}
+\tcolorboxenvironment{interpretation}{sgkbar={0.8pt}{excol}}
+\theoremstyle{plain}
+\makeatother
+
+\title{古典力学}
+\author{}
+\date{2026-12-25（執筆中）}
+
+% ブロックの id で引く参照（別の文書のブロックも引ける）。表は tools/block_tags.py brefs が作る（<文書>.brefs.tex）
+\makeatletter\DeclareRobustCommand{\bref}[1]{\@ifundefined{bref@#1}{\textbf{[??#1]}}{\@nameuse{bref@#1}}}\makeatother
+\makeatletter\DeclareRobustCommand{\brefs}[1]{\@ifundefined{brefs@#1}{\bref{#1}}{\@nameuse{brefs@#1}}}\makeatother
+\InputIfFileExists{\jobname.brefs.tex}{}{}
+\begin{document}
+\maketitle
+
+%% BLOCK id=YXX4 kind=box role=main topic=cm-provenance basis=reading
+\begin{tcolorbox}[colback=white,colframe=gray]
+数学の言葉で古典力学を整理する勉強用のノートである。物理の予備知識は仮定しない。目標は、ニュートンの三法則が、どの仮定から出るのかをはっきりさせることである。いまは、三つに分けた話の最初である「枠組み」までを書いた。
+
+梅崎と Claude の対話をもとに、Claude が下書きと文章を作った。命題と証明は Claude が手で計算して確かめたもので、文献とは照らしていない。梅崎の確認は、全体についてこれからである。
+\end{tcolorbox}
+%% END YXX4
+
+\section{全体の見取り図}\label{sec:overview}
+
+%% BLOCK id=C220 kind=prose role=main topic=cm-overview basis=reading
+ニュートンの三法則とは、次の三つである。
+\begin{enumerate}
+\item 慣性の法則：力を受けない物体は、静止を続けるか、等速直線運動を続ける。
+\item 運動方程式：質量 $m$ の物体が力 $F$ を受けるとき、位置 $q$ は $m\ddot q=F$ を満たす。
+\item 作用反作用の法則：二つの物体が及ぼし合う力は、大きさが等しく、向きが逆である。
+\end{enumerate}
+これらを、次の三つの層に分けた仮定から導きたい。
+%% END C220
+
+%% BLOCK id=9TE3 kind=table role=main topic=cm-layers basis=reading uses=C220
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+層 & 決めること & そこから出るもの \\
+\midrule
+枠組み & 状態の空間と、時間発展の決まり方 & エネルギーの保存 \\
+対称性 & ガリレイ群の作用 & 慣性の法則、質量、作用反作用の法則 \\
+入力 & どのような力が働くか & 運動方程式 \\
+\bottomrule
+\end{tabular}
+\end{center}
+%% END 9TE3
+
+%% BLOCK id=ENVS kind=prose role=main topic=cm-scope basis=reading uses=9TE3
+この表は見通しであり、このノートで扱うのは、まだ枠組みの層だけである。三法則は、枠組みだけからは一つも出ない。何が言えて何が言えないかを、\ref{sec:cm-back} 節でまとめる。
+%% END ENVS
+
+\section{現象}\label{sec:cm-phenomenon}
+
+%% BLOCK id=JXQR kind=prose role=main topic=cm-phenomena basis=reading
+ボールを投げる。手を離した瞬間の位置だけでは、その後の動きは決まらない。同じ場所から、上にも横にも投げられるからである。位置と\textbf{速度}の両方がわかれば、その後の動きは決まり、加速度まで指定する必要はない。また、同じ投げ方をすれば、今日でも明日でも同じように飛ぶ。摩擦や空気抵抗が無視できるときは、動いている間ずっと変わらない量がある。これをエネルギーという。
+%% END JXQR
+
+\section{数学への翻訳}\label{sec:cm-translation}
+
+%% BLOCK id=AWT8 kind=prose role=main topic=cm-determinism basis=reading uses=JXQR
+この節では、二つの仮定を置く。これらは証明するものではなく、現象をこのように表すという約束である。
+
+\textbf{仮定 1（状態と決定性）。} ある時刻の状態の全体は、滑らかな多様体 $M$ をなす。時刻 $0$ の状態が $x$ なら、時間 $t$ がたった後の状態は $\Phi_t(x)$ と決まり、
+\[
+\Phi_0=\mathrm{id},\qquad \Phi_{s+t}=\Phi_s\circ\Phi_t
+\]
+が成り立つ。
+
+$\Phi$ は、$M$ への $\mathbb{R}$ の滑らかな作用である。第二の式は、どの時刻から始めても法則が同じであることを含んでいる。$\Phi_t$ を $t=0$ で微分すると、$M$ の上のベクトル場になる。
+%% END AWT8
+
+%% BLOCK id=UPS5 kind=def topic=cm-observable basis=reading uses=AWT8
+\begin{definition}[測れる量]\label{def:cm-observable}
+位置やエネルギーのような測れる量を、滑らかな関数 $f\colon M\to\mathbb{R}$ で表す。状態が $x$ のとき、その値は $f(x)$ である。
+\end{definition}
+%% END UPS5
+
+%% BLOCK id=881W kind=prose role=main topic=cm-hamiltonian basis=reading uses=AWT8
+\textbf{仮定 2（一つの関数で決まる）。} $M$ には\textbf{シンプレクティック形式} $\omega$、すなわち非退化な閉 $2$ 形式が定まっている。時間発展 $\Phi_t$ は、一つの関数 $H\colon M\to\mathbb{R}$ から
+\[
+\omega(X_H,\ \cdot\ )=dH
+\]
+によって定まるベクトル場 $X_H$ の流れである。$H$ を\textbf{ハミルトニアン}といい、その値を\textbf{エネルギー}という。
+%% END 881W
+
+%% BLOCK id=762J kind=interp role=main topic=cm-why-symplectic basis=hand-calc uses=881W
+\begin{interpretation}[なぜシンプレクティック形式なのか]\label{int:cm-why}
+関数 $H$ から時間発展を決める仕組みに次の三つを求めると、この形が自然に出てくる。
+\begin{enumerate}
+\item $dH$ は余接ベクトル、ベクトル場の値は接ベクトルなので、$dH$ から $X_H$ を決めるには、各点で余接空間と接空間の間の線型同型が要る。それを与えるのが、\textbf{非退化}な双線型形式 $\omega$ である。
+\item どのような $H$ でも、$H$ 自身は時間がたっても変わらないとする。$dH(X_H)=\omega(X_H,X_H)$ であり、$X_H$ は各点で接空間のすべてのベクトルになりうるので、これは $\omega$ が\textbf{反対称}であることと同値である。
+\item どのような $H$ でも、時間発展が $\omega$ を変えないとする。カルタンの公式から
+\[
+L_{X_H}\omega=d(\iota_{X_H}\omega)+\iota_{X_H}d\omega=ddH+\iota_{X_H}d\omega=\iota_{X_H}d\omega
+\]
+なので、同じ理由で、これは $\omega$ が\textbf{閉}であること、すなわち $d\omega=0$ と同値である。
+\end{enumerate}
+\end{interpretation}
+%% END 762J
+
+%% BLOCK id=E7W5 kind=remark role=main topic=cm-restrictions basis=reading uses=AWT8,881W
+\begin{remark}[扱わない場合]
+流れ $\Phi_t$ が、すべての $t$ で定義されることを仮定した。力によっては、有限の時間で無限の遠くへ飛び去ることがある。また、外から動かす場合のように、$H$ が時間によって変わる場合は扱っていない。
+\end{remark}
+%% END E7W5
+
+\section{数学として言えること}\label{sec:cm-theorems}
+
+%% BLOCK id=XPKW kind=thm topic=cm-hamilton-eq basis=hand-calc uses=881W
+\begin{proposition}[ハミルトン方程式]\label{prop:cm-hamilton}
+$M=T^*\mathbb{R}^n$ とし、位置 $q=(q_1,\dots,q_n)$ と余接ベクトル $p=(p_1,\dots,p_n)$ を座標とする。$\omega=\sum_i dq_i\wedge dp_i$ とすると、$X_H$ の流れは次の方程式で決まる。
+\[
+\dot q_i=\frac{\partial H}{\partial p_i},\qquad \dot p_i=-\frac{\partial H}{\partial q_i}
+\]
+\end{proposition}
+%% END XPKW
+
+%% BLOCK id=GUP7 kind=proof topic=cm-hamilton-eq basis=hand-calc uses=XPKW
+\begin{proof}
+$X_H$ の成分を $(\dot q,\dot p)$ と書くと、$\omega(X_H,\ \cdot\ )=\sum_i(\dot q_i\,dp_i-\dot p_i\,dq_i)$ である。これを $dH=\sum_i\bigl(\frac{\partial H}{\partial q_i}dq_i+\frac{\partial H}{\partial p_i}dp_i\bigr)$ と比べればよい。
+\end{proof}
+%% END GUP7
+
+%% BLOCK id=GFPL kind=remark role=main topic=cm-momentum-velocity basis=hand-calc uses=XPKW,JXQR
+\begin{remark}[$p$ はまだ「質量 $\times$ 速度」ではない]
+速度は $\dot q=\partial H/\partial p$ なので、$p$ と速度の関係は、$H$ を決めてはじめて決まる。\ref{sec:cm-phenomenon} 節では、位置と速度で状態が決まると述べた。枠組みでは、位置と $p$ を使う。二つの言い方が対応するのは、各 $q$ で $p\mapsto\partial H/\partial p$ が一対一になるときである。
+\end{remark}
+%% END GFPL
+
+%% BLOCK id=3X3B kind=def topic=cm-poisson basis=hand-calc uses=UPS5,881W
+\begin{definition}[ポアソン括弧]\label{def:cm-poisson}
+一般の $(M,\omega)$ に戻る。関数 $f$ に対しても $\omega(X_f,\ \cdot\ )=df$ でベクトル場 $X_f$ を定め、
+\[
+\{f,g\}=\omega(X_f,X_g)=df(X_g)
+\]
+とおく。$T^*\mathbb{R}^n$ では
+\[
+\{f,g\}=\sum_i\Bigl(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i}-\frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\Bigr)
+\]
+であり、特に $\{q_i,p_j\}=\delta_{ij}$ である。
+\end{definition}
+%% END 3X3B
+
+%% BLOCK id=A4XX kind=thm topic=cm-time-derivative basis=hand-calc uses=3X3B
+\begin{proposition}[時間変化とエネルギーの保存]\label{prop:cm-energy}
+測れる量 $f$ の、時間発展に沿った変化は
+\[
+\frac{df}{dt}=\{f,H\}
+\]
+である。特に、$H$ の値は時間がたっても変わらない。
+\end{proposition}
+%% END A4XX
+
+%% BLOCK id=27JC kind=proof topic=cm-time-derivative basis=hand-calc uses=A4XX
+\begin{proof}
+$X_H$ の流れに沿った $f$ の微分は $df(X_H)=\{f,H\}$ である。$\omega$ は反対称なので $\{H,H\}=0$ である。
+\end{proof}
+%% END 27JC
+
+%% BLOCK id=Z7KN kind=thm topic=cm-noether basis=hand-calc uses=A4XX
+\begin{proposition}[対称性と保存量]\label{prop:cm-noether}
+関数 $f$ について、次の三つは同値である。
+\begin{enumerate}
+\item $f$ の値は、時間がたっても変わらない。
+\item $\{f,H\}=0$ である。
+\item $H$ は、$X_f$ の流れに沿って変わらない。
+\end{enumerate}
+\end{proposition}
+%% END Z7KN
+
+%% BLOCK id=HURL kind=proof topic=cm-noether basis=hand-calc uses=Z7KN
+\begin{proof}
+はじめの二つの同値は、命題 \ref{prop:cm-energy} による。$X_f$ の流れに沿った $H$ の変化は $dH(X_f)=\{H,f\}=-\{f,H\}$ なので、後の二つも同値である。
+\end{proof}
+%% END HURL
+
+%% BLOCK id=TPVV kind=interp role=main topic=cm-noether-reading basis=reading uses=Z7KN
+\begin{interpretation}[ネーターの定理]
+$f$ の生む流れが $H$ を変えないとき、その流れは法則の対称性である。命題は、対称性と、時間によらない量とが対応することを言っている。これは、ハミルトン形式で書いたネーターの定理である。次の対称性の層で使う。
+\end{interpretation}
+%% END TPVV
+
+%% BLOCK id=PAFX kind=thm topic=cm-liouville basis=hand-calc uses=881W,762J
+\begin{proposition}[リウヴィルの定理]\label{prop:cm-liouville}
+時間発展は $\omega$ を保つ。したがって、$\dim M=2n$ とすると、体積の形式 $\omega^n$ も保つ。
+\end{proposition}
+%% END PAFX
+
+%% BLOCK id=RKAU kind=proof topic=cm-liouville basis=hand-calc uses=PAFX
+\begin{proof}
+解釈 \ref{int:cm-why} の計算と $d\omega=0$ から、$L_{X_H}\omega=0$ である。
+\end{proof}
+%% END RKAU
+
+%% BLOCK id=69KN kind=thm topic=cm-jacobi basis=hand-calc uses=3X3B
+\begin{proposition}[関数のなすリー代数]\label{prop:cm-jacobi}
+$M$ の上の滑らかな関数の全体は、ポアソン括弧によってリー代数になる。
+\end{proposition}
+%% END 69KN
+
+%% BLOCK id=F645 kind=proof topic=cm-jacobi basis=hand-calc uses=69KN,PAFX
+\begin{proof}
+双線型性と反対称性は定義からわかる。ヤコビ恒等式を示す。$L_{X_f}\omega=0$ なので、
+\[
+\iota_{[X_f,X_g]}\omega=L_{X_f}(\iota_{X_g}\omega)-\iota_{X_g}(L_{X_f}\omega)=L_{X_f}dg=d\{g,f\}
+\]
+となり、$[X_f,X_g]=X_{\{g,f\}}$ である。関数 $u$ について $X_fu=\{u,f\}$ なので、両辺を $u$ に施すと
+\[
+\{\{u,g\},f\}-\{\{u,f\},g\}=\{u,\{g,f\}\}
+\]
+となる。これはヤコビ恒等式である。
+\end{proof}
+%% END F645
+
+\section{現象に戻す}\label{sec:cm-back}
+
+%% BLOCK id=XKHT kind=prose role=main topic=cm-what-follows basis=reading uses=AWT8,A4XX
+枠組みだけから言えるのは、いまの状態が決まれば未来が決まることと、エネルギーが保存することである。状態の空間 $M$ が何であるか、$H$ がどのような関数であるかは、枠組みからは決まらない。特に、$H=|p|^2/2m$ という形も、$p$ が質量と速度の積であることも、まだ出ていない。
+%% END XKHT
+
+%% BLOCK id=VSYE kind=interp role=main topic=cm-quartic basis=hand-calc uses=XPKW,XKHT
+\begin{interpretation}[現実と違う自由な粒子]
+$T^*\mathbb{R}^3$ の上で、自由な粒子の $H$ としては $|p|^2/2m$ のほかに、たとえば $H=|p|^4$ も枠組みの上では許される。このとき $\dot p=0$, $\dot q=4|p|^2p$ なので、$p$ も速度も一定で、等速直線運動はする。しかし、$p$ と速度が比例せず、現実と違う。このような $H$ を排除するのが、次の対称性の層、特に、一定の速度を足しても法則が変わらないという仮定である。
+\end{interpretation}
+%% END VSYE
+
+%% BLOCK id=F3AV kind=remark role=main topic=cm-friction basis=hand-calc uses=PAFX
+\begin{remark}[摩擦]
+速度 $v$ に比例して減速する 1 次元の運動 $\dot q=v$, $\dot v=-\gamma v$（$\gamma>0$）では、$dq\wedge dv$ で測った面積が $e^{-\gamma t}$ 倍に縮む。したがって、この流れは $dq\wedge dv$ を保たず、位置と速度をそのまま使う枠組みには入らない。ニュートンの運動方程式は、このような力も同じ形で書けるという点で広い。
+\end{remark}
+%% END F3AV
+
+\section{三つの書き方}\label{sec:cm-forms}
+
+%% BLOCK id=D3DZ kind=prose role=main topic=cm-formalisms basis=reading uses=881W
+古典力学には、よく使われる書き方が三つある。位置の空間を多様体 $Q$ とする。
+%% END D3DZ
+
+%% BLOCK id=G3TT kind=table role=main topic=cm-formalism-table basis=reading uses=D3DZ
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+ & 舞台 & 与えるもの & 運動の決まり方 \\
+\midrule
+ニュートン & 位置の空間 $Q$ & 力 $F$ & $m\ddot q=F$ \\
+ラグランジュ & 接束 $TQ$ & 関数 $L$ & $\int L\,dt$ が停留する経路 \\
+ハミルトン & 余接束 $T^*Q$ & 関数 $H$ & $X_H$ の流れ \\
+\bottomrule
+\end{tabular}
+\end{center}
+%% END G3TT
+
+%% BLOCK id=PMQA kind=interp role=main topic=cm-why-hamilton basis=reading uses=G3TT,881W
+\begin{interpretation}[ハミルトン形式を選ぶ理由]
+ルジャンドル変換 $TQ\to T^*Q$, $(q,v)\mapsto(q,\partial L/\partial v)$ が微分同相なら、ラグランジュ形式とハミルトン形式は同値である。このノートでハミルトン形式を使うのは、状態の空間が正面に出るので群の作用をそのまま書けることと、量子力学と対応させやすいことによる。また、この形式は余接束に限らず、一般のシンプレクティック多様体で意味を持つ。ラグランジュ形式は、束縛のある系で座標を自由に選びたいときや、相対論、場の理論に向いている。必要になった所で導入する。
+\end{interpretation}
+%% END PMQA
+
+\section{量子力学との対応}\label{sec:cm-quantum}
+
+%% BLOCK id=NTJ7 kind=prose role=main topic=cm-quantum-intro basis=reading uses=3X3B
+枠組みの層は、量子力学と次のように対応する。$\hbar$ はプランク定数を $2\pi$ で割ったもの、$\langle A\rangle$ は $A$ の期待値である。
+%% END NTJ7
+
+%% BLOCK id=L5YS kind=table role=main topic=cm-quantum-table basis=reading uses=NTJ7,A4XX
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+古典力学 & 量子力学 \\
+\midrule
+シンプレクティック多様体 $(M,\omega)$ & ヒルベルト空間の直線の全体 $\mathbb{P}(\mathcal{H})$ \\
+状態は点 $x$ & 状態は直線 $[\psi]$ \\
+測れる量は関数 $f$ & 観測量は自己共役作用素 $A$ \\
+$f$ の値は $f(x)$ に決まる & $A$ の測定値は確率分布になる \\
+$\{f,g\}$ & $[A,B]/(i\hbar)$ \\
+$df/dt=\{f,H\}$ & $d\langle A\rangle/dt=\langle[A,H]\rangle/(i\hbar)$ \\
+$X_H$ の流れ & $e^{-itH/\hbar}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+%% END L5YS
+
+%% BLOCK id=5APA kind=interp role=main topic=cm-quantum-difference basis=reading uses=L5YS
+\begin{interpretation}[違い]
+決定的に違うのは、測定の値についての行である。古典力学では、状態が決まれば、すべての測れる量が同時に決まった値を持つ。量子力学では、状態が決まっても、決まるのは一般に値の確率分布だけである。
+\end{interpretation}
+%% END 5APA
+
+\end{document}

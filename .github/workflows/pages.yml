@@ -27,7 +27,7 @@ jobs:
           mkdir -p _site/pdf
           cp -R site/. _site/
           # 公開する PDF は、名前で指定する（下書き・ひな形は公開しない）。文書を足したら、ここに並べる
-          for f in quantum-mechanics; do cp "docs/$f.pdf" _site/pdf/; done
+          for f in quantum-mechanics classical-mechanics; do cp "docs/$f.pdf" _site/pdf/; done
           touch _site/.nojekyll
           find _site -type f | sort
       - uses: actions/configure-pages@v6
